@@ -5,7 +5,6 @@ program TestRunner;
 uses
   Interfaces,
   consoletestrunner,
-  TestUsrle,
   TestHelloWorld;
 
 var

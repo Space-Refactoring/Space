@@ -5,7 +5,7 @@ unit TestHelloWorld;
 interface
 
 uses
-  Classes, fpcunit, testregistry;
+  Classes, fpcunit, testregistry, Unit1;
 
 type
   TTestHelloWorld = class(TTestCase)
