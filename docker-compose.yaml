@@ -33,8 +33,7 @@ services:
     entrypoint: ["sh", "-ec"]
     command:
       - |
-        mkdir -p /tmp/build
-        fpc -Twin32 -Pi386 -Fu./tests -FU/tmp/build -FE/tmp/build tests/TestRunner.lpr
+        lazbuild --build-mode=Docker --os=win32 --cpu=i386 --ws=win32 tests/TestRunner.lpr
         wine /tmp/build/TestRunner.exe --all --format=plain
 
   runner:
