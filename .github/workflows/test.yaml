@@ -12,7 +12,10 @@ permissions:
 jobs:
   wine:
     name: Wine
-    runs-on: ubuntu-latest
+    # ubuntu-latest (Ubuntu 26.04) ships Docker 29.4.2, whose seccomp profile
+    # blocks socketcall. Without this syscall wine32 cannot start.
+    # https://github.com/actions/runner-images/issues/14790
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout
