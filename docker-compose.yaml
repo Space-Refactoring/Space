@@ -33,9 +33,9 @@ services:
     entrypoint: ["sh", "-ec"]
     command:
       - |
-        mkdir -p /app/tests/build
-        fpc -Twin32 -Pi386 -Fu./tests -FU/app/tests/build -FE/app/tests/build tests/TestRunner.lpr
-        wine /app/tests/build/TestRunner.exe --all --format=plain
+        mkdir -p /tmp/build
+        fpc -Twin32 -Pi386 -Fu./tests -FU/tmp/build -FE/tmp/build tests/TestRunner.lpr
+        wine /tmp/build/TestRunner.exe --all --format=plain
 
   runner:
     build: *wine-build
