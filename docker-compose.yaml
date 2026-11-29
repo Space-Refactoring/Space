@@ -21,13 +21,12 @@ services:
       - /tmp/.X11-unix:/tmp/.X11-unix
     environment:
       - DISPLAY=${DISPLAY}
-  
+
   tester:
     build:
       dockerfile: Docker/test.Dockerfile
-      args:
-        UID: ${APP_UID:-1000}
-        GID: ${APP_GID:-1000}
     platform: linux/amd64
     volumes:
       - ${LOCAL_WORKSPACE_FOLDER:-.}:/app
+    command: >
+      bash -c 'lazbuild --build-all --os=win32 --cpu=i386 --ws=win32 tests/TestRunner.lpr && wine tests/build/TestRunner.exe --all --format=plain'
