@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CONFIG>
+  <ProjectOptions>
+    <Version Value="12"/>
+    <General>
+      <Flags>
+        <MainUnitHasCreateFormStatements Value="False"/>
+      </Flags>
+      <ResourceType Value="res"/>
+    </General>
+    <BuildModes Count="2">
+      <Item1 Name="Default" Default="True"/>
+      <Item2 Name="Docker">
+        <CompilerOptions>
+          <Version Value="11"/>
+          <Target>
+            <Filename Value="/tmp/space-tests/TestRunner.exe"/>
+          </Target>
+          <SearchPaths>
+            <OtherUnitFiles Value=".."/>
+            <UnitOutputDirectory Value="/tmp/space-tests/units"/>
+          </SearchPaths>
+          <Other>
+            <CustomOptions Value="-dEREIGNLESEN_TEST"/>
+          </Other>
+        </CompilerOptions>
+      </Item2>
+    </BuildModes>
+    <RequiredPackages Count="1">
+      <Item1>
+        <PackageName Value="LCL"/>
+      </Item1>
+    </RequiredPackages>
+    <Units Count="1">
+      <Unit0>
+        <Filename Value="TestRunner.lpr"/>
+        <IsPartOfProject Value="True"/>
+      </Unit0>
+    </Units>
+  </ProjectOptions>
+  <CompilerOptions>
+    <Version Value="11"/>
+    <Target>
+      <Filename Value="../build/tests/TestRunner.exe"/>
+    </Target>
+    <SearchPaths>
+      <OtherUnitFiles Value=".."/>
+      <UnitOutputDirectory Value="../build/tests/units"/>
+    </SearchPaths>
+    <Other>
+      <CustomOptions Value="-dEREIGNLESEN_TEST"/>
+    </Other>
+  </CompilerOptions>
+</CONFIG>

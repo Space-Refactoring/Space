@@ -25,6 +25,8 @@ services:
   tester:
     build:
       dockerfile: Docker/test.Dockerfile
+      additional_contexts:
+        compiler: service:compiler
       args:
         UID: ${APP_UID:-1000}
         GID: ${APP_GID:-1000}

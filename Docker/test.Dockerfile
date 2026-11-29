@@ -1,18 +1,49 @@
-FROM debian:bookworm-slim
+# Reuse the existing Windows cross-compiler through the Compose build context.
+FROM compiler
 
 ARG UID=1000
 ARG GID=1000
 
 WORKDIR /app
 
-RUN apt-get update && \
+RUN dpkg --add-architecture i386 && \
+    apt-get update && \
     apt-get install -y --no-install-recommends \
-        fpc \
-        fp-units-fcl && \
+        wine \
+        wine32 \
+        fonts-wine && \
     rm -rf /var/lib/apt/lists/* && \
     groupadd --system --gid ${GID} appgroup && \
-    useradd --system --uid ${UID} --gid appgroup --home-dir /app --shell /usr/sbin/nologin appuser
+    useradd --system --uid ${UID} --gid appgroup --home-dir /tmp/space-test-home --shell /usr/sbin/nologin appuser
+
+# Build the Windows LCL while system package directories are still writable.
+# Test runs themselves use the unprivileged appuser.
+RUN set -eu; \
+    for candidate in /usr/lib/lazarus /usr/lib/lazarus/*; do \
+        if [ -d "$candidate/lcl" ]; then \
+            lazbuild --lazarusdir="$candidate" --os=win32 --cpu=i386 --ws=win32 \
+                "$candidate/lcl/interfaces/lcl.lpk"; \
+            printf '%s\n' "$candidate" > /etc/space-test-lazarus-dir; \
+            exit 0; \
+        fi; \
+    done; \
+    echo "Lazarus-Verzeichnis mit lcl wurde nicht gefunden." >&2; exit 1
+
+# Keep the test entrypoint inside the image, including LF line endings.
+RUN printf '%s\n' \
+    '#!/bin/sh' \
+    'set -eu' \
+    'mkdir -p /tmp/space-tests "$HOME"' \
+    'lazbuild --lazarusdir="$(cat /etc/space-test-lazarus-dir)" --build-mode=Docker --build-all --os=win32 --cpu=i386 --ws=win32 tests/TestRunner.lpi' \
+    'exec wine /tmp/space-tests/TestRunner.exe "$@"' \
+    > /usr/local/bin/space-tests
 
 USER appuser:appgroup
 
-CMD ["sh", "-c", "mkdir -p build && fpc -Fu./tests -FU./build -FE./build tests/TestRunner.lpr && ./build/TestRunner --all --format=plain"]
+ENV HOME=/tmp/space-test-home \
+    WINEPREFIX=/tmp/space-test-home/.wine \
+    WINEARCH=win32 \
+    WINEDEBUG=-all
+
+ENTRYPOINT ["sh", "/usr/local/bin/space-tests"]
+CMD ["--all", "--format=plain"]

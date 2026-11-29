@@ -43,6 +43,19 @@ type
 var
   Form1: TForm1;
 
+{$IFDEF EREIGNLESEN_TEST}
+type
+  TEreignisTestDaten = record
+    was: string[40];
+    defekt: string[40];
+    kosten: LongInt;
+  end;
+  TEreignisTestListe = array[1..1000] of TEreignisTestDaten;
+
+procedure EreignLesenFuerTest(const AServerPath: string;
+  var ADaten: TEreignisTestListe; var AAnzahl: Integer);
+{$ENDIF}
+
 implementation
 
 {$R *.lfm}
@@ -1854,5 +1867,47 @@ procedure TForm1.Timer1Timer(Sender: TObject);
 begin
   random(10000);
 end;
+
+{$IFDEF EREIGNLESEN_TEST}
+// Test-only access to the original procedure and its private global state.
+procedure EreignLesenFuerTest(const AServerPath: string;
+  var ADaten: TEreignisTestListe; var AAnzahl: Integer);
+var
+  AlterServerPath: string;
+  AlteAnzahl: Integer;
+  AlteEreignisse: array[1..1000] of ereign;
+  i: Integer;
+begin
+  AlterServerPath := ServerPath;
+  AlteAnzahl := Ereign_vb;
+  for i := 1 to 1000 do
+    AlteEreignisse[i] := Ereignis[i];
+  try
+    ServerPath := AServerPath;
+    Ereign_vb := AAnzahl;
+    for i := 1 to 1000 do
+    begin
+      Ereignis[i].was := ADaten[i].was;
+      Ereignis[i].defekt := ADaten[i].defekt;
+      Ereignis[i].kosten := ADaten[i].kosten;
+    end;
+
+    EreignLesen;
+
+    AAnzahl := Ereign_vb;
+    for i := 1 to 1000 do
+    begin
+      ADaten[i].was := Ereignis[i].was;
+      ADaten[i].defekt := Ereignis[i].defekt;
+      ADaten[i].kosten := Ereignis[i].kosten;
+    end;
+  finally
+    ServerPath := AlterServerPath;
+    Ereign_vb := AlteAnzahl;
+    for i := 1 to 1000 do
+      Ereignis[i] := AlteEreignisse[i];
+  end;
+end;
+{$ENDIF}
 
 end.
