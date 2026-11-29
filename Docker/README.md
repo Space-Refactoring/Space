@@ -26,7 +26,9 @@ lazbuild --build-all --os=win32 --cpu=i386 --ws=win32 space.lpi
 
 ## Option B - Docker Container
 
-Wer keine Lust hat, das ganze Pascal-Zeug lokal zu installieren, kann einfach Docker Compose nutzen. Wir haben das Setup in zwei Services aufgeteilt: einen zum Kompilieren und einen zum direkten Ausführen
+Wer keine Lust hat, das ganze Pascal-Zeug lokal zu installieren, kann einfach Docker Compose nutzen. Wir haben das Setup in drei Services aufgeteilt: einen zum Kompilieren, einen zum direkten Ausführen und einen zum Testen.
+
+Die Images enthalten nur die Werkzeuge (alles in `Docker/Dockerfile`), der Code wird beim Start eingebunden. Nach einer Codeänderung muss also nichts neu gebaut werden, sondern nur der Befehl erneut ausgeführt werden.
 
 ### Kompilieren
 
@@ -46,14 +48,6 @@ Um die kompilierte grafische Anwendung direkt im Container zu testen, leiten wir
     docker compose run --rm runner
 ```
 
-### Testen
-
-Die automatischen Tests können wie folgt ausgeführt werden:
-
-```shell
-    docker compose run --rm tester
-```
-
 #### Linux
 
 Der Container nutzt die $DISPLAY-Umgebungsvariable. Gegebenenfalls musst du vorher lokale Verbindungen zum X-Server mit xhost +local: erlauben, damit sich das Fenster öffnen darf.
@@ -69,8 +63,8 @@ Hier ist eine Anleitung dazu: https://gist.github.com/roaldnefs/fe9f36b0e8cf2890
 export DISPLAY=:0
 ```
 
-Nach dem export Schritt, den localhost zu X11 hinzufügen mit 
-```shell 
+Nach dem export Schritt, den localhost zu X11 hinzufügen mit
+```shell
 xhost + 127.0.0.1
 ```
 
@@ -87,4 +81,24 @@ Zuletzt DISPLAY auf host.docker.internal:0 setzen und XQuartz neu starten:
 export DISPLAY=host.docker.internal:0
 ```
 
-Diese vier Schritte müssen nach einem Neustart des Terminals eventuell wiederholt werden. 
+Diese vier Schritte müssen nach einem Neustart des Terminals eventuell wiederholt werden.
+
+### Testen
+
+Die automatischen Tests können wie folgt ausgeführt werden:
+
+```shell
+    docker compose run --rm tester
+```
+
+Die Tests werden für `Win32`/`i386` kompiliert und im Container unter Wine ausgeführt. Kompiliert wird nach `/tmp` im Container.
+
+### Dateirechte (Linux)
+
+Der `compiler` schreibt die `.exe`-Dateien ins Repo und läuft deshalb mit der UID/GID aus `APP_UID`/`APP_GID` (Standard: `1000`). Im Dev Container und in der CI werden die Variablen automatisch gesetzt. Wer außerhalb davon mit einer anderen UID arbeitet, exportiert sie vorher:
+
+```shell
+export APP_UID=$(id -u) APP_GID=$(id -g)
+```
+
+Bricht das Kompilieren mit `Unable to write` bzw. `Permission denied` ab, stammen die Build-Dateien noch aus einem Lauf mit einer anderen UID. Dann die alten Build-Dateien (`*.exe`, `*.o`, `*.ppu`, `*.res`, `lib/`) einmal löschen.
