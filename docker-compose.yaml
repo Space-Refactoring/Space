@@ -45,5 +45,5 @@ services:
       - ${LOCAL_WORKSPACE_FOLDER:-.}:/app
       - /tmp/.X11-unix:/tmp/.X11-unix
     environment:
-      - DISPLAY=${DISPLAY}
+      - DISPLAY=${DISPLAY:-}
     command: ["wine", "space.exe"]
