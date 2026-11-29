@@ -11,6 +11,8 @@ RUN apt-get update && apt-get -y install --no-install-recommends \
 
 RUN pip3 install pre-commit --no-cache-dir
 
+RUN echo 'export APP_UID="$(id -u)" APP_GID="$(id -g)"' >> /etc/bash.bashrc
+
 # Clone and compile
 RUN git clone https://github.com/quadroid/jcf-pascal-format.git /tmp/jcf-quadroid \
     && lazbuild /tmp/jcf-quadroid/App/pascal_format.lpi \
