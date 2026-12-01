@@ -52,20 +52,22 @@ uses
 const
   FlagTrue = 'true';
   FlagFalse = 'false';
+  PfadTrenner = '\';
   MinIllegalerSektor = 5;
   MaxIllegalerSektor = 7;
 
 function ZahlZuText(AZahl: Integer): string;
 begin
+  Result := '';
   Str(AZahl, Result);
 end;
 
 function PfadVerbinden(const ABasis, AKind: string): string;
 begin
-  if (Length(ABasis) > 0) and (ABasis[Length(ABasis)] = PathDelim) then
+  if (Length(ABasis) > 0) and (ABasis[Length(ABasis)] = PfadTrenner) then
     Result := ABasis + AKind
   else
-    Result := ABasis + PathDelim + AKind;
+    Result := ABasis + PfadTrenner + AKind;
 end;
 
 function DateiExistiert(const APfad: string): Boolean;
@@ -85,6 +87,7 @@ function VerzeichnisExistiert(const APfad: string): Boolean;
 var
   VorherigesVerzeichnis: string;
 begin
+  VorherigesVerzeichnis := '';
   GetDir(0, VorherigesVerzeichnis);
   {$I-}
   ChDir(APfad);
@@ -135,6 +138,7 @@ var
   Arbeitsverzeichnis: string;
 begin
   inherited SetUp;
+  Arbeitsverzeichnis := '';
   GetDir(0, Arbeitsverzeichnis);
   FTempDir := PfadVerbinden(Arbeitsverzeichnis, 'tmp_test_buseschreiben');
   FServerPath := PfadVerbinden(FTempDir, 'server');
@@ -175,6 +179,7 @@ var
   Konfig: TBUseTestConfig;
   CodeIndex: Integer;
 begin
+  Konfig := Default(TBUseTestConfig);
   Konfig.ServerPath := AServerPath;
   Konfig.BServerPath := FBServerPath;
   Konfig.BServerDa := FBServerDa;
@@ -188,7 +193,7 @@ end;
 function TTestBUseSchreiben.DateiPfad(const ABasisPfad: string;
   ASektor: Byte): string;
 begin
-  Result := ABasisPfad + '\' + ZahlZuText(ASektor) + '_CB_use.txt';
+  Result := PfadVerbinden(ABasisPfad, ZahlZuText(ASektor) + '_CB_use.txt');
 end;
 
 procedure TTestBUseSchreiben.PruefeDateiInhalt(const ADateipfad: string;
