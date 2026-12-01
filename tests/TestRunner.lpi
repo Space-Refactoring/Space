@@ -12,6 +12,7 @@
           </Target>
           <SearchPaths>
             <OtherUnitFiles Value=".."/>
+            <OtherUnitFiles Value="../Polizei"/>
             <UnitOutputDirectory Value="/tmp/build/lib"/>
           </SearchPaths>
         </CompilerOptions>
@@ -36,6 +37,7 @@
     </Target>
     <SearchPaths>
       <OtherUnitFiles Value=".."/>
+      <OtherUnitFiles Value="../Polizei"/>
       <UnitOutputDirectory Value="lib/$(TargetCPU)-$(TargetOS)"/>
     </SearchPaths>
   </CompilerOptions>
