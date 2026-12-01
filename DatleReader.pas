@@ -3,7 +3,13 @@ unit DatleReader;
 
 {
 DatleReader enthält den dateibezogenen Teil von datle.
-Die Funktion war in Unit1 und verwendete dort globale Daten aus dem Client, dadurch konnte der FPCUnit-Test-Runner sie nicht direkt aufrufen. DatleAusDatei bekommt Dateiname und SChiffsdaten jetzt als Parameter, so können die tests das Dateiformat prüfen ohne das Lazarus-Form zu starten. Verhaöten ist demnach gleich wie vorheriger Code, inkl. ungewöhnliche ereignisse die in testDatle als Charakterisierung festgehalten werden.
+Die Funktion war in Unit1 und verwendete dort
+globale Daten aus dem Client, dadurch konnte der FPCUnit-Test-Runner
+sie nicht direkt aufrufen. DatleAusDatei bekommt Dateiname und
+SChiffsdaten jetzt als Parameter, so können die tests das Dateiformat
+prüfen ohne das Lazarus-Form zu starten. Verhaöten ist demnach gleich
+wie vorheriger Code, inkl. ungewöhnliche ereignisse die in testDatle
+als Charakterisierung festgehalten werden.
 }
 
 {$mode objfpc}{$H+}
