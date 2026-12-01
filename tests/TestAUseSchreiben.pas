@@ -1,0 +1,270 @@
+unit TestAUseSchreiben;
+
+{$mode objfpc}{$H+}
+
+interface
+
+uses
+  fpcunit;
+
+type
+  TACodeUseArray = array[1..500] of Boolean;
+
+  TTestAUseSchreiben = class(TTestCase)
+  private
+    FTempDir: string;
+    FServerPath: string;
+    FBServerPath: string;
+    FBServerDa: Boolean;
+    FSektor: Byte;
+    FACodeVb: Integer;
+    FACodeUse: TACodeUseArray;
+    procedure Ausfuehren(const AServerPath: string);
+    function DateiPfad(const ABasisPfad: string; ASektor: Byte): string;
+    procedure PruefeDateiInhalt(const ADateipfad: string;
+      const AErwartet: array of string);
+    procedure VerzeichnisSicherstellen(const APfad: string);
+    procedure DateiLoeschen(const APfad: string);
+    procedure VerzeichnisEntfernen(const APfad: string);
+    procedure LoescheBekannteDateien(const ABasisPfad: string);
+  protected
+    procedure SetUp; override;
+    procedure TearDown; override;
+  published
+    procedure TestSchreibtSektor5DateiMitGemischtenFlags;
+    procedure TestSchreibtSektor6Datei;
+    procedure TestSchreibtSektor7Datei;
+  end;
+
+implementation
+
+uses
+  Classes, testregistry, Windows, Unit1;
+
+const
+  FlagTrue = 'true';
+  FlagFalse = 'false';
+  PfadTrenner = '\';
+  MinIllegalerSektor = 5;
+  MaxIllegalerSektor = 7;
+
+function ZahlZuText(AZahl: Integer): string;
+begin
+  Result := '';
+  Str(AZahl, Result);
+end;
+
+function PfadVerbinden(const ABasis, AKind: string): string;
+begin
+  if (Length(ABasis) > 0) and (ABasis[Length(ABasis)] = PfadTrenner) then
+    Result := ABasis + AKind
+  else
+    Result := ABasis + PfadTrenner + AKind;
+end;
+
+function TempBasisVerzeichnis: string;
+var
+  Laenge: LongWord;
+begin
+  Result := '';
+  SetLength(Result, MAX_PATH);
+  Laenge := GetTempPath(MAX_PATH, PChar(Result));
+  if (Laenge > 0) and (Laenge <= MAX_PATH) then
+    SetLength(Result, Laenge)
+  else
+  begin
+    Result := '';
+    GetDir(0, Result);
+  end;
+end;
+
+function DateiExistiert(const APfad: string): Boolean;
+var
+  Datei: file;
+begin
+  {$I-}
+  AssignFile(Datei, APfad);
+  Reset(Datei, 1);
+  {$I+}
+  Result := IOResult = 0;
+  if Result then
+    CloseFile(Datei);
+end;
+
+function VerzeichnisExistiert(const APfad: string): Boolean;
+var
+  VorherigesVerzeichnis: string;
+begin
+  VorherigesVerzeichnis := '';
+  GetDir(0, VorherigesVerzeichnis);
+  {$I-}
+  ChDir(APfad);
+  {$I+}
+  Result := IOResult = 0;
+  if Result then
+    ChDir(VorherigesVerzeichnis);
+end;
+
+procedure TTestAUseSchreiben.VerzeichnisSicherstellen(const APfad: string);
+begin
+  if not VerzeichnisExistiert(APfad) then
+  begin
+    {$I-}
+    MkDir(APfad);
+    {$I+}
+    AssertEquals('Verzeichnis anlegen: ' + APfad, 0, IOResult);
+  end;
+end;
+
+procedure TTestAUseSchreiben.DateiLoeschen(const APfad: string);
+var
+  Datei: file;
+begin
+  if DateiExistiert(APfad) then
+  begin
+    {$I-}
+    AssignFile(Datei, APfad);
+    Erase(Datei);
+    {$I+}
+    AssertEquals('Datei loeschen: ' + APfad, 0, IOResult);
+  end;
+end;
+
+procedure TTestAUseSchreiben.VerzeichnisEntfernen(const APfad: string);
+begin
+  if VerzeichnisExistiert(APfad) then
+  begin
+    {$I-}
+    RmDir(APfad);
+    {$I+}
+    AssertEquals('Verzeichnis entfernen: ' + APfad, 0, IOResult);
+  end;
+end;
+
+procedure TTestAUseSchreiben.SetUp;
+begin
+  inherited SetUp;
+  FTempDir := PfadVerbinden(TempBasisVerzeichnis,
+    'tmp_test_auseschreiben_' + ZahlZuText(Integer(GetCurrentProcessId)));
+  FServerPath := PfadVerbinden(FTempDir, 'server');
+  FBServerPath := PfadVerbinden(FTempDir, 'bserver');
+
+  VerzeichnisSicherstellen(FTempDir);
+  VerzeichnisSicherstellen(FServerPath);
+  VerzeichnisSicherstellen(FBServerPath);
+  LoescheBekannteDateien(FServerPath);
+  LoescheBekannteDateien(FBServerPath);
+
+  FBServerDa := False;
+  FSektor := MinIllegalerSektor;
+  FACodeVb := 0;
+  FillChar(FACodeUse, SizeOf(FACodeUse), 0);
+end;
+
+procedure TTestAUseSchreiben.LoescheBekannteDateien(const ABasisPfad: string);
+var
+  SektorNr: Byte;
+begin
+  for SektorNr := MinIllegalerSektor to MaxIllegalerSektor do
+    DateiLoeschen(DateiPfad(ABasisPfad, SektorNr));
+end;
+
+procedure TTestAUseSchreiben.TearDown;
+begin
+  LoescheBekannteDateien(FServerPath);
+  LoescheBekannteDateien(FBServerPath);
+  VerzeichnisEntfernen(FServerPath);
+  VerzeichnisEntfernen(FBServerPath);
+  VerzeichnisEntfernen(FTempDir);
+  inherited TearDown;
+end;
+
+procedure TTestAUseSchreiben.Ausfuehren(const AServerPath: string);
+var
+  Konfig: TAUseTestConfig;
+  CodeIndex: Integer;
+begin
+  Konfig := Default(TAUseTestConfig);
+  Konfig.ServerPath := AServerPath;
+  Konfig.BServerPath := FBServerPath;
+  Konfig.BServerDa := FBServerDa;
+  Konfig.Sektor := FSektor;
+  Konfig.ACodeVb := FACodeVb;
+  for CodeIndex := Low(FACodeUse) to High(FACodeUse) do
+    Konfig.ACodeUse[CodeIndex] := FACodeUse[CodeIndex];
+  Unit1.AUseSchreibenFuerTest(Konfig);
+end;
+
+function TTestAUseSchreiben.DateiPfad(const ABasisPfad: string;
+  ASektor: Byte): string;
+begin
+  Result := PfadVerbinden(ABasisPfad, ZahlZuText(ASektor) + '_CA_use.txt');
+end;
+
+procedure TTestAUseSchreiben.PruefeDateiInhalt(const ADateipfad: string;
+  const AErwartet: array of string);
+var
+  Inhalt: TStringList;
+  ZeilenIndex: Integer;
+begin
+  AssertTrue('Datei muss existieren: ' + ADateipfad, DateiExistiert(ADateipfad));
+  Inhalt := TStringList.Create;
+  try
+    Inhalt.LoadFromFile(ADateipfad);
+    AssertEquals('Zeilenanzahl in ' + ADateipfad, Length(AErwartet), Inhalt.Count);
+    for ZeilenIndex := Low(AErwartet) to High(AErwartet) do
+      AssertEquals('Zeile ' + ZahlZuText(ZeilenIndex), AErwartet[ZeilenIndex],
+        Inhalt[ZeilenIndex]);
+  finally
+    Inhalt.Free;
+  end;
+end;
+
+procedure TTestAUseSchreiben.TestSchreibtSektor5DateiMitGemischtenFlags;
+begin
+  FSektor := 5;
+  FACodeVb := 3;
+  FACodeUse[1] := True;
+  FACodeUse[2] := False;
+  FACodeUse[3] := True;
+
+  Ausfuehren(FServerPath);
+
+  PruefeDateiInhalt(DateiPfad(FServerPath, 5), [FlagTrue, FlagFalse, FlagTrue]);
+  AssertFalse('Keine Sektor-6-Datei', DateiExistiert(DateiPfad(FServerPath, 6)));
+  AssertFalse('Keine Sektor-7-Datei', DateiExistiert(DateiPfad(FServerPath, 7)));
+  AssertFalse('Keine BServer-Datei', DateiExistiert(DateiPfad(FBServerPath, 5)));
+end;
+
+procedure TTestAUseSchreiben.TestSchreibtSektor6Datei;
+begin
+  FSektor := 6;
+  FACodeVb := 2;
+  FACodeUse[1] := False;
+  FACodeUse[2] := True;
+
+  Ausfuehren(FServerPath);
+
+  PruefeDateiInhalt(DateiPfad(FServerPath, 6), [FlagFalse, FlagTrue]);
+  AssertFalse('Sektor 6 darf keine Sektor-5-Datei anlegen',
+    DateiExistiert(DateiPfad(FServerPath, 5)));
+end;
+
+procedure TTestAUseSchreiben.TestSchreibtSektor7Datei;
+begin
+  FSektor := 7;
+  FACodeVb := 2;
+  FACodeUse[1] := True;
+  FACodeUse[2] := True;
+
+  Ausfuehren(FServerPath);
+
+  PruefeDateiInhalt(DateiPfad(FServerPath, 7), [FlagTrue, FlagTrue]);
+  AssertFalse('Sektor 7 darf keine Sektor-5-Datei anlegen',
+    DateiExistiert(DateiPfad(FServerPath, 5)));
+end;
+
+initialization
+  RegisterTest(TTestAUseSchreiben);
+
+end.

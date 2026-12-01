@@ -43,6 +43,21 @@ type
 var
   Form1: TForm1;
 
+{$IFDEF AUSESCHREIBEN_TEST}
+type
+  TACodeUseTestArray = array[1..500] of Boolean;
+  TAUseTestConfig = record
+    ServerPath: string;
+    BServerPath: string;
+    BServerDa: Boolean;
+    Sektor: Byte;
+    ACodeVb: Integer;
+    ACodeUse: TACodeUseTestArray;
+  end;
+
+procedure AUseSchreibenFuerTest(const AConfig: TAUseTestConfig);
+{$ENDIF}
+
 implementation
 
 {$R *.lfm}
@@ -1854,5 +1869,46 @@ procedure TForm1.Timer1Timer(Sender: TObject);
 begin
   random(10000);
 end;
+
+{$IFDEF AUSESCHREIBEN_TEST}
+// Test-only access to AUseSchreiben and its private global state.
+procedure AUseSchreibenFuerTest(const AConfig: TAUseTestConfig);
+var
+  AlterServerPath: string;
+  AlterBServerPath: string;
+  AlterBServerDa: Boolean;
+  AlterSektor: Byte;
+  AlterACodeVb: Integer;
+  AlterACodeUse: TACodeUseTestArray;
+  CodeIndex: Integer;
+begin
+  AlterServerPath := ServerPath;
+  AlterBServerPath := BServerPath;
+  AlterBServerDa := BServerDa;
+  AlterSektor := Sektor;
+  AlterACodeVb := A_Code_vb;
+  for CodeIndex := Low(ACodeUse) to High(ACodeUse) do
+    AlterACodeUse[CodeIndex] := ACodeUse[CodeIndex];
+  try
+    ServerPath := AConfig.ServerPath;
+    BServerPath := AConfig.BServerPath;
+    BServerDa := AConfig.BServerDa;
+    Sektor := AConfig.Sektor;
+    A_Code_vb := AConfig.ACodeVb;
+    for CodeIndex := Low(ACodeUse) to High(ACodeUse) do
+      ACodeUse[CodeIndex] := AConfig.ACodeUse[CodeIndex];
+
+    AUseSchreiben;
+  finally
+    ServerPath := AlterServerPath;
+    BServerPath := AlterBServerPath;
+    BServerDa := AlterBServerDa;
+    Sektor := AlterSektor;
+    A_Code_vb := AlterACodeVb;
+    for CodeIndex := Low(ACodeUse) to High(ACodeUse) do
+      ACodeUse[CodeIndex] := AlterACodeUse[CodeIndex];
+  end;
+end;
+{$ENDIF}
 
 end.
