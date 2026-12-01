@@ -8,7 +8,8 @@ uses
   consoletestrunner,
   TestPolizei,
   DatleTest,
-  TestPolizeiDatle;
+  TestPolizeiDatle,
+  TestAUseSchreiben;
 
 var
   Application: TTestRunner;
