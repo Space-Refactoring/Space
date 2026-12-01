@@ -45,6 +45,9 @@ var
 
 implementation
 
+uses
+  DatleReader;
+
 {$R *.lfm}
 
 type
@@ -74,16 +77,7 @@ type
              defekt   : str40;
              kosten   : longint;
             end;
-  Dock = record                                                                 //  Angedocktes Schiff
-             Nr       : longint;
-             Captain  : str40;
-             Typ      : str10;
-             Guthaben : longint;
-             Legal    : integer;
-             LadLegal : str10;
-             Illegal  : integer;
-             LadIlleg : str10;
-            end;
+  Dock = TSchiffDaten;                                                         //  Angedocktes Schiff
 var
   einn     :string[30];                   { name der eingabedatei }
   einf     :text;                         { filediskriptor        }
@@ -631,63 +625,9 @@ begin
 end;
 //******************************************************************************
 function datle : byte;                      {  Daten aus Datei lesen }
-var
-  egstr : string;
-  erg : byte;                               { Ergebnis: 1 = OK; ff = Fehler }
 begin
-  erg:=1;                                   {  Noch kein Fehler }
-  assign(einf,ServerPath+'\Dat_'+inttostr(Schiff.Nr)+'.txt'); {  Handelsdatei lesen }
-  {$I-}
-  reset(einf);                              {  Auftragsdatei ”ffnen }
-  {$I+}
-  if IOResult = 0 then begin                {? Datei vorhanden }
-    readln(einf,egstr);                     {  Zeile 1 lesen }
-    if (egstr = 'Captain') then begin       {? Captain }
-      readln(einf,Schiff.Captain);          {  lesen }
-    end else begin                          {N Captain}
-      erg:=$ff;                             {  Fehler setzen }
-    end;                                    {E if: Captain }
-    readln(einf,egstr);                     {  Zeile esen }
-    if (egstr = 'Raumschiff') then begin    {? Raumschiff }
-      readln(einf,Schiff.Typ);              {  lesen }
-    end else begin                          {N Raumschiff }
-      erg:=$ff;                             {  Fehler setzen }
-    end;                                    {E if: Raumschiff }
-    readln(einf,egstr);                     {  Zeile esen }
-    if (egstr = 'Guthaben') then begin      {? Guthaben }
-      readln(einf,Schiff.Guthaben);         {  lesen }
-    end else begin                          {N Guthaben}
-      erg:=$ff;                             {  Fehler setzen }
-    end;                                    {E if: Guthaben }
-    readln(einf,egstr);                     {  Zeile esen }
-    if (egstr = 'Legaler Auftrag') then begin    {? legaler Auftrag }
-      readln(einf,Schiff.Legal);            {  lesen }
-    end else begin                          {N legaler Auftrag}
-      erg:=$ff;                             {  Fehler setzen }
-    end;                                    {E if: legaler Auftrag }
-    readln(einf,egstr);                     {  Zeile esen }
-    if (egstr = 'Geladen?') then begin      {? Was geladen ? }
-      readln(einf,Schiff.LadLegal);         {  lesen }
-    end else begin                          {N Guthaben}
-      erg:=$ff;                             {  Fehler setzen }
-    end;                                    {E if: Guthaben }
-    readln(einf,egstr);                     {  Zeile esen }
-    if (egstr = 'Illegaler Auftrag') then begin    {? ilegaler Auftrag }
-      readln(einf,Schiff.Illegal);          {  lesen }
-    end else begin                          {N ilegaler Auftrag}
-      erg:=$ff;                             {  Fehler setzen }
-    end;                                    {E if: ilegaler Auftrag }
-    readln(einf,egstr);                     {  Zeile esen }
-    if (egstr = 'Geladen?') then begin      {? Was geladen ? }
-      readln(einf,Schiff.LadIlleg);         {  lesen }
-    end else begin                          {N Guthaben}
-      erg:=$ff;                             {  Fehler setzen }
-    end;                                    {E if: Guthaben }
-    close(einf);                            {  Datei schlieáen }
-  end else begin                            {N Datei vorhanden }
-      erg:=$ff;                             {  Fehler setzen }
-  end;                                      {E if: Datei vorhanden }
-  datle:=erg;
+  datle := DatleAusDatei(
+    ServerPath+'\Dat_'+inttostr(Schiff.Nr)+'.txt', Schiff);
 end;
 //******************************************************************************
 function usrle : byte;                      {  Nutzernummer lesen }
