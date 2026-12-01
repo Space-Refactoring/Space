@@ -42,12 +42,12 @@
         <UnitName Value="polizei"/>
       </Unit0>
       <Unit1>
-        <Filename Value="unit1.pas"/>
+        <Filename Value="PolizeiUnit1.pas"/>
         <IsPartOfProject Value="True"/>
         <ComponentName Value="Form1"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
-        <UnitName Value="Unit1"/>
+        <UnitName Value="PolizeiUnit1"/>
       </Unit1>
     </Units>
   </ProjectOptions>

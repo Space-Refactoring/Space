@@ -4,7 +4,8 @@ program TestRunner;
 
 uses
   consoletestrunner,
-  TestHelloWorld;
+  TestHelloWorld,
+  TestPolizei;
 
 var
   Application: TTestRunner;
