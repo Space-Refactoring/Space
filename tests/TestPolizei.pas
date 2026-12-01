@@ -1,11 +1,11 @@
-unit TestPolizei
+﻿unit TestPolizei;
 
 {$mode objfpc}{$H+}
 
 interface
 
 uses
-  Classes, fpcunit, testregistry;
+  Classes, fpcunit, testregistry, PolizeiUnit1;
 
 type
   TTestPolizei = class(TTestCase)
@@ -20,6 +20,6 @@ begin
 end;
 
 initialization
-  RegisterTest(TTestPolizei)
+  RegisterTest(TTestPolizei);
 
 end.
