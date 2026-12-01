@@ -1,4 +1,4 @@
-﻿program polizei;
+program polizei;
 
 {$mode objfpc}{$H+}
 
