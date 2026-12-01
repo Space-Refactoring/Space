@@ -5,20 +5,28 @@ unit TestBUseSchreiben;
 interface
 
 uses
-  Classes, SysUtils, fpcunit, testregistry, Unit1;
+  fpcunit;
 
 type
+  TBCodeUseArray = array[1..500] of Boolean;
+
   TTestBUseSchreiben = class(TTestCase)
   private
     FTempDir: string;
     FServerPath: string;
     FBServerPath: string;
-    FConfig: TBUseTestConfig;
+    FBServerDa: Boolean;
+    FSektor: Byte;
+    FBCodeVb: Integer;
+    FBCodeUse: TBCodeUseArray;
     procedure Ausfuehren(const AServerPath: string);
     function DateiPfad(const ABasisPfad: string; ASektor: Byte): string;
     procedure PruefeDateiInhalt(const ADateipfad: string;
       const AErwartet: array of string);
     procedure PruefeKeineDateienErzeugt;
+    procedure VerzeichnisSicherstellen(const APfad: string);
+    procedure DateiLoeschen(const APfad: string);
+    procedure VerzeichnisEntfernen(const APfad: string);
     procedure LoescheBekannteDateien(const ABasisPfad: string);
   protected
     procedure SetUp; override;
@@ -38,70 +46,149 @@ type
 
 implementation
 
+uses
+  Classes, testregistry, Unit1;
+
 const
   FlagTrue = 'true';
   FlagFalse = 'false';
   MinIllegalerSektor = 5;
   MaxIllegalerSektor = 7;
 
+function ZahlZuText(AZahl: Integer): string;
+begin
+  Str(AZahl, Result);
+end;
+
+function PfadVerbinden(const ABasis, AKind: string): string;
+begin
+  if (Length(ABasis) > 0) and (ABasis[Length(ABasis)] = PathDelim) then
+    Result := ABasis + AKind
+  else
+    Result := ABasis + PathDelim + AKind;
+end;
+
+function DateiExistiert(const APfad: string): Boolean;
+var
+  Datei: file;
+begin
+  {$I-}
+  AssignFile(Datei, APfad);
+  Reset(Datei, 1);
+  {$I+}
+  Result := IOResult = 0;
+  if Result then
+    CloseFile(Datei);
+end;
+
+function VerzeichnisExistiert(const APfad: string): Boolean;
+var
+  VorherigesVerzeichnis: string;
+begin
+  GetDir(0, VorherigesVerzeichnis);
+  {$I-}
+  ChDir(APfad);
+  {$I+}
+  Result := IOResult = 0;
+  if Result then
+    ChDir(VorherigesVerzeichnis);
+end;
+
+procedure TTestBUseSchreiben.VerzeichnisSicherstellen(const APfad: string);
+begin
+  if not VerzeichnisExistiert(APfad) then
+  begin
+    {$I-}
+    MkDir(APfad);
+    {$I+}
+    AssertEquals('Verzeichnis anlegen: ' + APfad, 0, IOResult);
+  end;
+end;
+
+procedure TTestBUseSchreiben.DateiLoeschen(const APfad: string);
+var
+  Datei: file;
+begin
+  if DateiExistiert(APfad) then
+  begin
+    {$I-}
+    AssignFile(Datei, APfad);
+    Erase(Datei);
+    {$I+}
+    AssertEquals('Datei loeschen: ' + APfad, 0, IOResult);
+  end;
+end;
+
+procedure TTestBUseSchreiben.VerzeichnisEntfernen(const APfad: string);
+begin
+  if VerzeichnisExistiert(APfad) then
+  begin
+    {$I-}
+    RmDir(APfad);
+    {$I+}
+    AssertEquals('Verzeichnis entfernen: ' + APfad, 0, IOResult);
+  end;
+end;
+
 procedure TTestBUseSchreiben.SetUp;
+var
+  Arbeitsverzeichnis: string;
 begin
   inherited SetUp;
-  FTempDir := GetTempFileName;
-  AssertTrue('Temporaerer Name ist vorhanden', FTempDir <> '');
-  if FileExists(FTempDir) then
-    AssertTrue('Temporaere Datei entfernen', DeleteFile(FTempDir));
-  AssertTrue('Testverzeichnis anlegen', ForceDirectories(FTempDir));
+  GetDir(0, Arbeitsverzeichnis);
+  FTempDir := PfadVerbinden(Arbeitsverzeichnis, 'tmp_test_buseschreiben');
+  FServerPath := PfadVerbinden(FTempDir, 'server');
+  FBServerPath := PfadVerbinden(FTempDir, 'bserver');
 
-  FServerPath := FTempDir + DirectorySeparator + 'server';
-  FBServerPath := FTempDir + DirectorySeparator + 'bserver';
-  AssertTrue('Serververzeichnis anlegen', ForceDirectories(FServerPath));
-  AssertTrue('BSerververzeichnis anlegen', ForceDirectories(FBServerPath));
+  VerzeichnisSicherstellen(FTempDir);
+  VerzeichnisSicherstellen(FServerPath);
+  VerzeichnisSicherstellen(FBServerPath);
+  LoescheBekannteDateien(FServerPath);
+  LoescheBekannteDateien(FBServerPath);
 
-  FillChar(FConfig, SizeOf(FConfig), 0);
-  FConfig.ServerPath := FServerPath;
-  FConfig.BServerPath := FBServerPath;
-  FConfig.BServerDa := False;
-  FConfig.Sektor := MinIllegalerSektor;
-  FConfig.BCodeVb := 0;
+  FBServerDa := False;
+  FSektor := MinIllegalerSektor;
+  FBCodeVb := 0;
+  FillChar(FBCodeUse, SizeOf(FBCodeUse), 0);
 end;
 
 procedure TTestBUseSchreiben.LoescheBekannteDateien(const ABasisPfad: string);
 var
   SektorNr: Byte;
-  Pfad: string;
 begin
   for SektorNr := MinIllegalerSektor to MaxIllegalerSektor do
-  begin
-    Pfad := DateiPfad(ABasisPfad, SektorNr);
-    if FileExists(Pfad) then
-      AssertTrue('Testdatei entfernen', DeleteFile(Pfad));
-  end;
+    DateiLoeschen(DateiPfad(ABasisPfad, SektorNr));
 end;
 
 procedure TTestBUseSchreiben.TearDown;
 begin
   LoescheBekannteDateien(FServerPath);
   LoescheBekannteDateien(FBServerPath);
-  if DirectoryExists(FServerPath) then
-    AssertTrue('Serververzeichnis entfernen', RemoveDir(FServerPath));
-  if DirectoryExists(FBServerPath) then
-    AssertTrue('BSerververzeichnis entfernen', RemoveDir(FBServerPath));
-  if DirectoryExists(FTempDir) then
-    AssertTrue('Testverzeichnis entfernen', RemoveDir(FTempDir));
+  VerzeichnisEntfernen(FServerPath);
+  VerzeichnisEntfernen(FBServerPath);
+  VerzeichnisEntfernen(FTempDir);
   inherited TearDown;
 end;
 
 procedure TTestBUseSchreiben.Ausfuehren(const AServerPath: string);
+var
+  Konfig: TBUseTestConfig;
+  CodeIndex: Integer;
 begin
-  FConfig.ServerPath := AServerPath;
-  Unit1.BUseSchreibenFuerTest(FConfig);
+  Konfig.ServerPath := AServerPath;
+  Konfig.BServerPath := FBServerPath;
+  Konfig.BServerDa := FBServerDa;
+  Konfig.Sektor := FSektor;
+  Konfig.BCodeVb := FBCodeVb;
+  for CodeIndex := Low(FBCodeUse) to High(FBCodeUse) do
+    Konfig.BCodeUse[CodeIndex] := FBCodeUse[CodeIndex];
+  Unit1.BUseSchreibenFuerTest(Konfig);
 end;
 
 function TTestBUseSchreiben.DateiPfad(const ABasisPfad: string;
   ASektor: Byte): string;
 begin
-  Result := ABasisPfad + '\' + IntToStr(ASektor) + '_CB_use.txt';
+  Result := ABasisPfad + '\' + ZahlZuText(ASektor) + '_CB_use.txt';
 end;
 
 procedure TTestBUseSchreiben.PruefeDateiInhalt(const ADateipfad: string;
@@ -110,13 +197,13 @@ var
   Inhalt: TStringList;
   ZeilenIndex: Integer;
 begin
-  AssertTrue('Datei muss existieren: ' + ADateipfad, FileExists(ADateipfad));
+  AssertTrue('Datei muss existieren: ' + ADateipfad, DateiExistiert(ADateipfad));
   Inhalt := TStringList.Create;
   try
     Inhalt.LoadFromFile(ADateipfad);
     AssertEquals('Zeilenanzahl in ' + ADateipfad, Length(AErwartet), Inhalt.Count);
     for ZeilenIndex := Low(AErwartet) to High(AErwartet) do
-      AssertEquals('Zeile ' + IntToStr(ZeilenIndex), AErwartet[ZeilenIndex],
+      AssertEquals('Zeile ' + ZahlZuText(ZeilenIndex), AErwartet[ZeilenIndex],
         Inhalt[ZeilenIndex]);
   finally
     Inhalt.Free;
@@ -129,62 +216,62 @@ var
 begin
   for SektorNr := MinIllegalerSektor to MaxIllegalerSektor do
   begin
-    AssertFalse(FileExists(DateiPfad(FServerPath, SektorNr)));
-    AssertFalse(FileExists(DateiPfad(FBServerPath, SektorNr)));
+    AssertFalse(DateiExistiert(DateiPfad(FServerPath, SektorNr)));
+    AssertFalse(DateiExistiert(DateiPfad(FBServerPath, SektorNr)));
   end;
 end;
 
 procedure TTestBUseSchreiben.TestSchreibtSektor5DateiMitGemischtenFlags;
 begin
-  FConfig.Sektor := 5;
-  FConfig.BCodeVb := 3;
-  FConfig.BCodeUse[1] := True;
-  FConfig.BCodeUse[2] := False;
-  FConfig.BCodeUse[3] := True;
+  FSektor := 5;
+  FBCodeVb := 3;
+  FBCodeUse[1] := True;
+  FBCodeUse[2] := False;
+  FBCodeUse[3] := True;
 
   Ausfuehren(FServerPath);
 
   PruefeDateiInhalt(DateiPfad(FServerPath, 5), [FlagTrue, FlagFalse, FlagTrue]);
-  AssertFalse('Keine Sektor-6-Datei', FileExists(DateiPfad(FServerPath, 6)));
-  AssertFalse('Keine Sektor-7-Datei', FileExists(DateiPfad(FServerPath, 7)));
-  AssertFalse('Keine BServer-Datei', FileExists(DateiPfad(FBServerPath, 5)));
+  AssertFalse('Keine Sektor-6-Datei', DateiExistiert(DateiPfad(FServerPath, 6)));
+  AssertFalse('Keine Sektor-7-Datei', DateiExistiert(DateiPfad(FServerPath, 7)));
+  AssertFalse('Keine BServer-Datei', DateiExistiert(DateiPfad(FBServerPath, 5)));
 end;
 
 procedure TTestBUseSchreiben.TestSchreibtSektor6Datei;
 begin
-  FConfig.Sektor := 6;
-  FConfig.BCodeVb := 2;
-  FConfig.BCodeUse[1] := False;
-  FConfig.BCodeUse[2] := True;
+  FSektor := 6;
+  FBCodeVb := 2;
+  FBCodeUse[1] := False;
+  FBCodeUse[2] := True;
 
   Ausfuehren(FServerPath);
 
   PruefeDateiInhalt(DateiPfad(FServerPath, 6), [FlagFalse, FlagTrue]);
   AssertFalse('Sektor 6 darf keine Sektor-5-Datei anlegen',
-    FileExists(DateiPfad(FServerPath, 5)));
+    DateiExistiert(DateiPfad(FServerPath, 5)));
 end;
 
 procedure TTestBUseSchreiben.TestSchreibtSektor7Datei;
 begin
-  FConfig.Sektor := 7;
-  FConfig.BCodeVb := 2;
-  FConfig.BCodeUse[1] := True;
-  FConfig.BCodeUse[2] := True;
+  FSektor := 7;
+  FBCodeVb := 2;
+  FBCodeUse[1] := True;
+  FBCodeUse[2] := True;
 
   Ausfuehren(FServerPath);
 
   PruefeDateiInhalt(DateiPfad(FServerPath, 7), [FlagTrue, FlagTrue]);
   AssertFalse('Sektor 7 darf keine Sektor-5-Datei anlegen',
-    FileExists(DateiPfad(FServerPath, 5)));
+    DateiExistiert(DateiPfad(FServerPath, 5)));
 end;
 
 procedure TTestBUseSchreiben.TestIgnoriertSektorKleiner5;
 begin
-  FConfig.Sektor := 4;
-  FConfig.BServerDa := True;
-  FConfig.BCodeVb := 2;
-  FConfig.BCodeUse[1] := True;
-  FConfig.BCodeUse[2] := False;
+  FSektor := 4;
+  FBServerDa := True;
+  FBCodeVb := 2;
+  FBCodeUse[1] := True;
+  FBCodeUse[2] := False;
 
   Ausfuehren(FServerPath);
 
@@ -193,11 +280,11 @@ end;
 
 procedure TTestBUseSchreiben.TestIgnoriertSektorGroesser7;
 begin
-  FConfig.Sektor := 8;
-  FConfig.BServerDa := True;
-  FConfig.BCodeVb := 2;
-  FConfig.BCodeUse[1] := True;
-  FConfig.BCodeUse[2] := True;
+  FSektor := 8;
+  FBServerDa := True;
+  FBCodeVb := 2;
+  FBCodeUse[1] := True;
+  FBCodeUse[2] := True;
 
   Ausfuehren(FServerPath);
 
@@ -206,9 +293,9 @@ end;
 
 procedure TTestBUseSchreiben.TestSchreibtLeereDateiBeiAnzahlNull;
 begin
-  FConfig.Sektor := 5;
-  FConfig.BCodeVb := 0;
-  FConfig.BCodeUse[1] := True;
+  FSektor := 5;
+  FBCodeVb := 0;
+  FBCodeUse[1] := True;
 
   Ausfuehren(FServerPath);
 
@@ -217,12 +304,12 @@ end;
 
 procedure TTestBUseSchreiben.TestSchreibtNurBisZurAngegebenenAnzahl;
 begin
-  FConfig.Sektor := 5;
-  FConfig.BCodeVb := 2;
-  FConfig.BCodeUse[1] := True;
-  FConfig.BCodeUse[2] := False;
-  FConfig.BCodeUse[3] := True;
-  FConfig.BCodeUse[4] := True;
+  FSektor := 5;
+  FBCodeVb := 2;
+  FBCodeUse[1] := True;
+  FBCodeUse[2] := False;
+  FBCodeUse[3] := True;
+  FBCodeUse[4] := True;
 
   Ausfuehren(FServerPath);
 
@@ -244,9 +331,9 @@ begin
     AltInhalt.Free;
   end;
 
-  FConfig.Sektor := 5;
-  FConfig.BCodeVb := 1;
-  FConfig.BCodeUse[1] := False;
+  FSektor := 5;
+  FBCodeVb := 1;
+  FBCodeUse[1] := False;
 
   Ausfuehren(FServerPath);
 
@@ -255,12 +342,12 @@ end;
 
 procedure TTestBUseSchreiben.TestSchreibtAuchAufBServerWennAktiviert;
 begin
-  FConfig.Sektor := 6;
-  FConfig.BServerDa := True;
-  FConfig.BCodeVb := 3;
-  FConfig.BCodeUse[1] := False;
-  FConfig.BCodeUse[2] := True;
-  FConfig.BCodeUse[3] := False;
+  FSektor := 6;
+  FBServerDa := True;
+  FBCodeVb := 3;
+  FBCodeUse[1] := False;
+  FBCodeUse[2] := True;
+  FBCodeUse[3] := False;
 
   Ausfuehren(FServerPath);
 
@@ -272,16 +359,16 @@ procedure TTestBUseSchreiben.TestUngueltigerServerPfadWirftKeinenFehlerUndSchrei
 var
   UngueltigerPfad: string;
 begin
-  UngueltigerPfad := FTempDir + DirectorySeparator + 'nicht_vorhanden';
-  FConfig.Sektor := 5;
-  FConfig.BServerDa := True;
-  FConfig.BCodeVb := 2;
-  FConfig.BCodeUse[1] := True;
-  FConfig.BCodeUse[2] := False;
+  UngueltigerPfad := PfadVerbinden(FTempDir, 'nicht_vorhanden');
+  FSektor := 5;
+  FBServerDa := True;
+  FBCodeVb := 2;
+  FBCodeUse[1] := True;
+  FBCodeUse[2] := False;
 
   Ausfuehren(UngueltigerPfad);
 
-  AssertFalse(FileExists(DateiPfad(UngueltigerPfad, 5)));
+  AssertFalse(DateiExistiert(DateiPfad(UngueltigerPfad, 5)));
   PruefeDateiInhalt(DateiPfad(FBServerPath, 5), [FlagTrue, FlagFalse]);
 end;
 
