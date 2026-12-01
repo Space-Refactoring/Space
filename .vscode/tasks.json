@@ -2,52 +2,61 @@
   "version": "2.0.0",
   "tasks": [
     {
-        "label": "Space: Build",
-        "type": "shell",
-        "command": "docker",
-        "args": [
-            "compose",
-            "run",
-            "--rm",
-            "compiler"
-        ],
-        "group": {
-            "kind": "build",
-            "isDefault": true
-        },
-        "problemMatcher": []
+      "label": "Space: Build",
+      "type": "shell",
+      "command": "docker",
+      "args": [
+        "compose",
+        "run",
+        "--rm",
+        "compiler"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
     },
     {
-        "label": "Space: App starten",
-        "type": "shell",
-        "command": "docker",
-        "args": [
-            "compose",
-            "run",
-            "--rm",
-            "runner"
-        ],
-        "group": {
-            "kind": "none",
-            "isDefault": true
-        },
-        "problemMatcher": []
+      "label": "Space: Tests",
+      "type": "shell",
+      "command": "docker",
+      "args": [
+        "compose",
+        "run",
+        "--rm",
+        "tester"
+      ],
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Space: App starten",
+      "type": "shell",
+      "command": "docker",
+      "args": [
+        "compose",
+        "run",
+        "--rm",
+        "runner"
+      ],
+      "problemMatcher": []
     },
     {
         "label": "Space: Bauen und App starten",
         "type": "shell",
         "command": "docker",
         "args": [
-            "compose",
-            "run",
-            "--rm",
-            "runner"
+          "compose",
+          "run",
+          "--rm",
+          "runner"
         ],
-        "group": {
-            "kind": "none"
-        },
         "dependsOn": "Space: Build",
         "problemMatcher": []
     }
-]
+  ]
 }

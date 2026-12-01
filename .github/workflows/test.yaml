@@ -1,0 +1,74 @@
+name: Tests
+
+on:
+  push:
+    branches: [ "master" ]
+  pull_request:
+    branches: [ "master" ]
+
+permissions:
+  contents: read
+
+jobs:
+  wine:
+    name: Wine
+    # ubuntu-latest (Ubuntu 26.04) ships Docker 29.4.2, whose seccomp profile
+    # blocks socketcall. Without this syscall wine32 cannot start.
+    # https://github.com/actions/runner-images/issues/14790
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build image
+        uses: docker/bake-action@v6
+        with:
+          source: .
+          files: docker-compose.yaml
+          targets: tester
+          load: true
+          set: |
+            *.cache-from=type=gha,scope=wine
+            *.cache-to=type=gha,scope=wine,mode=max,ignore-error=true
+
+      - name: Run tests
+        run: docker compose run --name space-tests tester
+
+      - name: Extract test runner
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p build
+          docker cp space-tests:/tmp/build/TestRunner.exe build/
+          docker rm space-tests
+
+      - name: Upload test runner
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: testrunner-win32
+          path: build/TestRunner.exe
+          if-no-files-found: error
+          retention-days: 7
+
+  windows:
+    name: Windows
+    needs: wine
+    if: ${{ !cancelled() }}
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download test runner
+        uses: actions/download-artifact@v4
+        with:
+          name: testrunner-win32
+          path: build
+
+      - name: Run tests
+        run: .\build\TestRunner.exe --all --format=plain

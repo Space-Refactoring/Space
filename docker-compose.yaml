@@ -1,35 +1,48 @@
+x-wine-build: &wine-build
+  context: Docker
+  target: wine
+
 services:
   compiler:
     build:
-      dockerfile: Docker/compile.Dockerfile
+      context: Docker
+      target: compiler
+    image: space-compiler
+    platform: linux/amd64
+    user: "${APP_UID:-1000}:${APP_GID:-1000}"
+    volumes:
+      - ${LOCAL_WORKSPACE_FOLDER:-.}:/app
+    command:
+      - lazbuild
+      - --build-all
+      - --os=win32
+      - --cpu=i386
+      - --ws=win32
+      - space.lpr
+      - Upgrade/upgrade.lpr
+      - Polizei/polizei.lpr
+      - CodeAg/CodeAg.lpr
+      - Auswertung/project1.lpr
+
+  tester:
+    build: *wine-build
+    image: space-wine
     platform: linux/amd64
     volumes:
       - ${LOCAL_WORKSPACE_FOLDER:-.}:/app
-    command: >
-      lazbuild
-      --build-all
-      --os=win32
-      --cpu=i386
-      --ws=win32
-      space.lpr Upgrade/upgrade.lpr Polizei/polizei.lpr CodeAg/CodeAg.lpr Auswertung/project1.lpr
+    entrypoint: ["sh", "-ec"]
+    command:
+      - |
+        lazbuild --build-mode=Docker --os=win32 --cpu=i386 --ws=win32 tests/TestRunner.lpr
+        wine /tmp/build/TestRunner.exe --all --format=plain
 
   runner:
-    build:
-      dockerfile: Docker/run.Dockerfile
+    build: *wine-build
+    image: space-wine
+    platform: linux/amd64
     volumes:
       - ${LOCAL_WORKSPACE_FOLDER:-.}:/app
       - /tmp/.X11-unix:/tmp/.X11-unix
     environment:
-      - DISPLAY=${DISPLAY}
-  
-  tester:
-    build:
-      dockerfile: Docker/test.Dockerfile
-      additional_contexts:
-        compiler: service:compiler
-      args:
-        UID: ${APP_UID:-1000}
-        GID: ${APP_GID:-1000}
-    platform: linux/amd64
-    volumes:
-      - ${LOCAL_WORKSPACE_FOLDER:-.}:/app
+      - DISPLAY=${DISPLAY:-}
+    command: ["wine", "space.exe"]

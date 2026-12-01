@@ -2,26 +2,20 @@
 <CONFIG>
   <ProjectOptions>
     <Version Value="12"/>
-    <General>
-      <Flags>
-        <MainUnitHasCreateFormStatements Value="False"/>
-      </Flags>
-      <ResourceType Value="res"/>
-    </General>
     <BuildModes Count="2">
       <Item1 Name="Default" Default="True"/>
       <Item2 Name="Docker">
         <CompilerOptions>
           <Version Value="11"/>
           <Target>
-            <Filename Value="/tmp/space-tests/TestRunner.exe"/>
+            <Filename Value="/tmp/build/TestRunner"/>
           </Target>
           <SearchPaths>
             <OtherUnitFiles Value=".."/>
-            <UnitOutputDirectory Value="/tmp/space-tests/units"/>
+            <UnitOutputDirectory Value="/tmp/build/lib"/>
           </SearchPaths>
           <Other>
-            <CustomOptions Value="-dEREIGNLESEN_TEST"/>
+            <CustomOptions Value="-B -dEREIGNLESEN_TEST"/>
           </Other>
         </CompilerOptions>
       </Item2>
@@ -41,14 +35,14 @@
   <CompilerOptions>
     <Version Value="11"/>
     <Target>
-      <Filename Value="../build/tests/TestRunner.exe"/>
+      <Filename Value="lib/TestRunner"/>
     </Target>
     <SearchPaths>
       <OtherUnitFiles Value=".."/>
-      <UnitOutputDirectory Value="../build/tests/units"/>
+      <UnitOutputDirectory Value="lib/$(TargetCPU)-$(TargetOS)"/>
     </SearchPaths>
     <Other>
-      <CustomOptions Value="-dEREIGNLESEN_TEST"/>
+      <CustomOptions Value="-B -dEREIGNLESEN_TEST"/>
     </Other>
   </CompilerOptions>
 </CONFIG>
