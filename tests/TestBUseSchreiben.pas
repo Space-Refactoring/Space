@@ -47,7 +47,7 @@ type
 implementation
 
 uses
-  Classes, testregistry, Unit1;
+  Classes, testregistry, Windows, Unit1;
 
 const
   FlagTrue = 'true';
@@ -68,6 +68,22 @@ begin
     Result := ABasis + AKind
   else
     Result := ABasis + PfadTrenner + AKind;
+end;
+
+function TempBasisVerzeichnis: string;
+var
+  Laenge: LongWord;
+begin
+  Result := '';
+  SetLength(Result, MAX_PATH);
+  Laenge := GetTempPath(MAX_PATH, PChar(Result));
+  if (Laenge > 0) and (Laenge <= MAX_PATH) then
+    SetLength(Result, Laenge)
+  else
+  begin
+    Result := '';
+    GetDir(0, Result);
+  end;
 end;
 
 function DateiExistiert(const APfad: string): Boolean;
@@ -134,13 +150,10 @@ begin
 end;
 
 procedure TTestBUseSchreiben.SetUp;
-var
-  Arbeitsverzeichnis: string;
 begin
   inherited SetUp;
-  Arbeitsverzeichnis := '';
-  GetDir(0, Arbeitsverzeichnis);
-  FTempDir := PfadVerbinden(Arbeitsverzeichnis, 'tmp_test_buseschreiben');
+  FTempDir := PfadVerbinden(TempBasisVerzeichnis,
+    'tmp_test_buseschreiben_' + ZahlZuText(Integer(GetCurrentProcessId)));
   FServerPath := PfadVerbinden(FTempDir, 'server');
   FBServerPath := PfadVerbinden(FTempDir, 'bserver');
 
