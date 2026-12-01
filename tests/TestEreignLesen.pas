@@ -4,6 +4,8 @@ unit TestEreignLesen;
 
 interface
 
+implementation
+
 uses
   Classes, SysUtils, fpcunit, testregistry, Unit1;
 
@@ -33,12 +35,10 @@ type
     procedure TestKuerztBeideTexteAuf40Zeichen;
   end;
 
-implementation
-
 procedure TTestEreignLesen.SetUp;
 begin
   inherited SetUp;
-  FTempDir := GetTempFileName;
+  FTempDir := SysUtils.GetTempFileName;
   AssertTrue('Temporaerer Name ist vorhanden', FTempDir <> '');
   if FileExists(FTempDir) then
     AssertTrue('Temporaere Datei entfernen', DeleteFile(FTempDir));
@@ -66,12 +66,12 @@ end;
 procedure TTestEreignLesen.SchreibeDatei(const Zeilen: array of string);
 var
   Inhalt: TStringList;
-  i: Integer;
+  ZeilenIndex: Integer;
 begin
   Inhalt := TStringList.Create;
   try
-    for i := Low(Zeilen) to High(Zeilen) do
-      Inhalt.Add(Zeilen[i]);
+    for ZeilenIndex := Low(Zeilen) to High(Zeilen) do
+      Inhalt.Add(Zeilen[ZeilenIndex]);
     Inhalt.SaveToFile(FDateiname);
   finally
     Inhalt.Free;
