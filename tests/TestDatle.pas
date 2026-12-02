@@ -5,7 +5,7 @@ unit TestDatle;
 interface
 
 uses
-  Classes, SysUtils, fpcunit, testregistry, DatleReader;
+  SysUtils, fpcunit, testregistry, DatleReader;
 
 type
   TTestDatle = class(TTestCase)
@@ -14,9 +14,12 @@ type
     FSchiff: TSchiffDaten;
     FErgebnis: Byte;
     procedure WriteLines(const Lines: array of string);
-    procedure WriteStandardFile(BadHeaderLine: Integer = -1;
-      const BadHeader: string = ''; const CaptainValue: string = 'Mira';
-      const GuthabenValue: string = '120');
+    procedure WriteStandardFile;
+    procedure WriteFileWithBadHeader(BadHeaderLine: Integer;
+      const BadHeader: string);
+    procedure WriteStandardFileWithValues(BadHeaderLine: Integer;
+      const BadHeader: string; const CaptainValue: string;
+      const GuthabenValue: string);
     procedure ReadDatle;
   protected
     procedure SetUp; override;
@@ -76,7 +79,18 @@ begin
   end;
 end;
 
-procedure TTestDatle.WriteStandardFile(BadHeaderLine: Integer;
+procedure TTestDatle.WriteStandardFile;
+begin
+  WriteStandardFileWithValues(-1, '', 'Mira', '120');
+end;
+
+procedure TTestDatle.WriteFileWithBadHeader(BadHeaderLine: Integer;
+  const BadHeader: string);
+begin
+  WriteStandardFileWithValues(BadHeaderLine, BadHeader, 'Mira', '120');
+end;
+
+procedure TTestDatle.WriteStandardFileWithValues(BadHeaderLine: Integer;
   const BadHeader: string; const CaptainValue: string;
   const GuthabenValue: string);
 var
@@ -141,7 +155,7 @@ end;
 
 procedure TTestDatle.TestFalscheCaptainUeberschrift;
 begin
-  WriteStandardFile(0, 'Falsche Ueberschrift');
+  WriteFileWithBadHeader(0, 'Falsche Ueberschrift');
   ReadDatle;
 
   AssertEquals('Fehlercode bei falscher Captain-Ueberschrift', $ff,
@@ -152,7 +166,7 @@ end;
 
 procedure TTestDatle.TestFalscheRaumschiffUeberschrift;
 begin
-  WriteStandardFile(2, 'Falsche Ueberschrift');
+  WriteFileWithBadHeader(2, 'Falsche Ueberschrift');
   ReadDatle;
 
   AssertEquals('Fehlercode bei falscher Raumschiff-Ueberschrift', $ff,
@@ -163,7 +177,7 @@ end;
 
 procedure TTestDatle.TestFalscheGuthabenUeberschrift;
 begin
-  WriteStandardFile(4, 'Falsche Ueberschrift');
+  WriteFileWithBadHeader(4, 'Falsche Ueberschrift');
   ReadDatle;
 
   AssertEquals('Fehlercode bei falscher Guthaben-Ueberschrift', $ff,
@@ -175,7 +189,7 @@ end;
 
 procedure TTestDatle.TestFalscheLegalerAuftragUeberschrift;
 begin
-  WriteStandardFile(6, 'Falsche Ueberschrift');
+  WriteFileWithBadHeader(6, 'Falsche Ueberschrift');
   ReadDatle;
 
   AssertEquals('Fehlercode bei falscher Auftrags-Ueberschrift', $ff,
@@ -186,7 +200,7 @@ end;
 
 procedure TTestDatle.TestFalscheIllegalerAuftragUeberschrift;
 begin
-  WriteStandardFile(10, 'Falsche Ueberschrift');
+  WriteFileWithBadHeader(10, 'Falsche Ueberschrift');
   ReadDatle;
 
   AssertEquals('Fehlercode bei falscher Auftrags-Ueberschrift', $ff,
@@ -197,7 +211,7 @@ end;
 
 procedure TTestDatle.TestFalscheLetzteGeladenUeberschrift;
 begin
-  WriteStandardFile(12, 'Falsche Ueberschrift');
+  WriteFileWithBadHeader(12, 'Falsche Ueberschrift');
   ReadDatle;
 
   AssertEquals('Fehlercode bei falscher letzter Geladen-Ueberschrift', $ff,
@@ -218,7 +232,7 @@ end;
 
 procedure TTestDatle.TestUngewoehnlicheGueltigeWerte;
 begin
-  WriteStandardFile(-1, '', '', '0');
+  WriteStandardFileWithValues(-1, '', '', '0');
   ReadDatle;
 
   AssertEquals('Rueckgabewert bei gueltigen Randwerten', 1, FErgebnis);

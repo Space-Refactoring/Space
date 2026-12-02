@@ -626,7 +626,7 @@ end;
 //******************************************************************************
 function datle : byte;                      {  Daten aus Datei lesen }
 begin
-  datle := DatleAusDatei(
+  Result := DatleAusDatei(
     ServerPath+'\Dat_'+inttostr(Schiff.Nr)+'.txt', Schiff);
 end;
 //******************************************************************************
