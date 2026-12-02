@@ -20,7 +20,7 @@ services:
       - --ws=win32
       - Upgrade/upgrade.lpr
       - Polizei/polizei.lpr
-      - Auswertung/project1.lpr
+      - Auswertung/auswertung.lpr
       - client/space.lpr
 
   tester:
