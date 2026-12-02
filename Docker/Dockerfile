@@ -60,6 +60,8 @@ RUN dpkg --add-architecture i386 && \
     apt-get install -y --no-install-recommends \
         wine \
         wine32 \
+        xvfb \
+        xauth \
         fonts-wine && \
     rm -rf /var/lib/apt/lists/* && \
     install -d -o appuser -g appgroup /opt/wine

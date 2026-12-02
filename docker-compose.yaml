@@ -33,8 +33,20 @@ services:
     entrypoint: ["sh", "-ec"]
     command:
       - |
-        lazbuild --build-mode=Docker --os=win32 --cpu=i386 --ws=win32 tests/TestRunner.lpr
-        wine /tmp/build/TestRunner.exe --all --format=plain
+        lazbuild --build-mode=Docker --os=win32 --cpu=i386 --ws=win32 tests/TestRunner.lpr > /tmp/test-build.log 2>&1 || { cat /tmp/test-build.log; exit 1; }
+        rm -f /tmp/test-build.log
+        rm -f TestReport.txt
+        status=0
+        xvfb-run -a wine /tmp/build/TestRunner.exe --all --format=plain --file=TestReport.txt > /tmp/test-runner.log 2>&1 || status=$$?
+        if [ -f TestReport.txt ]; then
+          cat TestReport.txt
+          rm TestReport.txt
+        else
+          cat /tmp/test-runner.log
+          status=1
+        fi
+        rm -f /tmp/test-runner.log
+        exit "$$status"
 
   runner:
     build: *wine-build

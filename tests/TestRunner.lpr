@@ -1,15 +1,19 @@
-program TestRunner;
+﻿program TestRunner;
 
 {$mode objfpc}{$H+}
 
 uses
+  Interfaces,
+  Forms,
   consoletestrunner,
-  TestHelloWorld;
+  TestHelloWorld,
+  TestFormCreate;
 
 var
   Application: TTestRunner;
 
 begin
+  Forms.Application.Initialize;
   Application := TTestRunner.Create(nil);
   try
     Application.Initialize;
