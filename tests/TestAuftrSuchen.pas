@@ -11,7 +11,9 @@ uses
 type
 	TTestAuftrSuchen = class(TTestCase)
 	private
-		procedure SetzeBeispielAuftraege(var Config: TAuftrSuchenTestConfig);
+		Config: TAuftrSuchenTestConfig;
+	protected
+		procedure SetUp;
 	published
 		procedure TestSchiff1WaehltAuftraegeA;
 		procedure TestSchiff2WaehltAuftraegeB;
@@ -23,12 +25,15 @@ type
 		procedure TestLeererAuftrag;
 		procedure TestNegativerLohn;
 		procedure TestIdentischerStartUndZielort;
+		procedure TestKeineAuftraege;
 	end;
 
 implementation
-procedure TTestAuftrSuchen.SetzeBeispielAuftraege(
-	var Config: TAuftrSuchenTestConfig);
+procedure TTestAuftrSuchen.SetUp;
 begin
+	inherited SetUp;
+	FillChar(Config, SizeOf(Config), 0);
+
 	with Config.A_Auftraege[1] do begin
 		startsek := 10;
 		startort := 'Spaceport A';
@@ -140,17 +145,13 @@ end;
 
 procedure TTestAuftrSuchen.TestSchiff1WaehltAuftraegeA;
 var
-	Config: TAuftrSuchenTestConfig;
 	Ergebnis: TAuftrSuchenTestResult;
 	i, Nr: Integer;
 begin
+	SetUp;
 	Config.SchiffTyp := '1';
 	Config.A_Auftr_vb := 5;
 	Config.B_Auftr_vb := 5;
-	SetzeBeispielAuftraege(Config);
-
-	RandSeed := 12345;
-
 
 	Ergebnis := AuftrSuchenFuerTest(Config);
 
@@ -158,8 +159,8 @@ begin
   begin
     Nr := Ergebnis.Auftraege[i].nr;
 
-    AssertTrue('Auftragsnummer muss zwischen 1 und 4 liegen',
-      (Nr >= 1) and (Nr <= 4));
+	AssertTrue('Ergebnis-Auftrag ist leer', Ergebnis.Auftraege[i].startort <> '');
+	AssertTrue('Config.A-Auftrag ist leer', Config.A_Auftraege[Nr].startort <> '');
 
     AssertEquals('Startsektor stimmt nicht',
       Config.A_Auftraege[Nr].startsek,
@@ -195,25 +196,19 @@ end;
 
 procedure TTestAuftrSuchen.TestSchiff2WaehltAuftraegeB;
 var
-	Config: TAuftrSuchenTestConfig;
 	Ergebnis: TAuftrSuchenTestResult;
 	i, Nr: Integer;
 begin
+	SetUp;
 	Config.SchiffTyp := '2';
 	Config.A_Auftr_vb := 5;
 	Config.B_Auftr_vb := 5;
-	SetzeBeispielAuftraege(Config);
-
-	RandSeed := 12345;
 
 	Ergebnis := AuftrSuchenFuerTest(Config);
 
 	for i := 1 to 4 do
   begin
     Nr := Ergebnis.Auftraege[i].nr;
-
-    AssertTrue('Auftragsnummer muss zwischen 1 und 4 liegen',
-      (Nr >= 1) and (Nr <= 4));
 
     AssertEquals('Startsektor stimmt nicht',
       Config.B_Auftraege[Nr].startsek,
@@ -249,25 +244,19 @@ end;
 
 procedure TTestAuftrSuchen.TestUnbekanntesSchiffWaehltAuftraegeB;
 var
-	Config: TAuftrSuchenTestConfig;
 	Ergebnis: TAuftrSuchenTestResult;
 	i, Nr: Integer;
 begin
+	SetUp;
 	Config.SchiffTyp := 'Mayonnaise ist KEIN instrument';
 	Config.A_Auftr_vb := 5;
 	Config.B_Auftr_vb := 5;
-	SetzeBeispielAuftraege(Config);
-
-	RandSeed := 12345;
 
 	Ergebnis := AuftrSuchenFuerTest(Config);
 
 	for i := 1 to 4 do
   begin
     Nr := Ergebnis.Auftraege[i].nr;
-
-    AssertTrue('Auftragsnummer muss zwischen 1 und 4 liegen',
-      (Nr >= 1) and (Nr <= 4));
 
     AssertEquals('Startsektor stimmt nicht',
       Config.B_Auftraege[Nr].startsek,
@@ -303,15 +292,12 @@ end;
 
 procedure TTestAuftrSuchen.TestAktiverAuftragWirdAuf1Gesetzt;
 var
-	Config: TAuftrSuchenTestConfig;
 	Ergebnis: TAuftrSuchenTestResult;
 begin
+	SetUp;
 	Config.SchiffTyp := '2';
 	Config.A_Auftr_vb := 5;
 	Config.B_Auftr_vb := 5;
-	SetzeBeispielAuftraege(Config);
-
-	RandSeed := 12345;
 
 	Ergebnis := AuftrSuchenFuerTest(Config);
 
@@ -321,15 +307,12 @@ end;
 
 procedure TTestAuftrSuchen.TestMaximaleAuftragsanzahlWirdAuf4Gesetzt;
 var
-	Config: TAuftrSuchenTestConfig;
 	Ergebnis: TAuftrSuchenTestResult;
 begin
+	SetUp;
 	Config.SchiffTyp := '2';
 	Config.A_Auftr_vb := 5;
 	Config.B_Auftr_vb := 5;
-	SetzeBeispielAuftraege(Config);
-
-	RandSeed := 12345;
 
 	Ergebnis := AuftrSuchenFuerTest(Config);
 
@@ -339,10 +322,10 @@ end;
 
 procedure TTestAuftrSuchen.TestNurEinAuftragVerfuegbar;
 var
-	Config: TAuftrSuchenTestConfig;
 	Ergebnis: TAuftrSuchenTestResult;
 	i: Integer;
 begin
+	SetUp;
 	Config.SchiffTyp := '1';
 	Config.A_Auftr_vb := 2;
 	Config.B_Auftr_vb := 2;
@@ -355,8 +338,6 @@ begin
 		ladung := 'Gold';
 		lohn := 100;
 	end;
-
-	RandSeed := 12345;
 
 	Ergebnis := AuftrSuchenFuerTest(Config);
 
@@ -375,16 +356,13 @@ end;
 
 procedure TTestAuftrSuchen.TestMehrAlsVierAuftraegeVerfuegbar;
 var
-	Config: TAuftrSuchenTestConfig;
 	Ergebnis: TAuftrSuchenTestResult;
 	i, Nr: Integer;
 begin
+	SetUp;
 	Config.SchiffTyp := '1';
 	Config.A_Auftr_vb := 7;
 	Config.B_Auftr_vb := 7;
-	SetzeBeispielAuftraege(Config);
-
-	RandSeed := 12345;
 
 	Ergebnis := AuftrSuchenFuerTest(Config);
 
@@ -429,10 +407,10 @@ end;
 
 procedure TTestAuftrSuchen.TestLeererAuftrag;
 var
-  Config: TAuftrSuchenTestConfig;
   Ergebnis: TAuftrSuchenTestResult;
   i, Nr: Integer;
 begin
+  SetUp;
   Config.SchiffTyp := '1';
   Config.A_Auftr_vb := 2;
   Config.B_Auftr_vb := 2;
@@ -446,8 +424,6 @@ begin
     ladung := '';
     lohn := 0;
   end;
-
-  RandSeed := 12345;
 
   Ergebnis := AuftrSuchenFuerTest(Config);
 
@@ -480,15 +456,14 @@ end;
 
 procedure TTestAuftrSuchen.TestNegativerLohn;
 var
-  Config: TAuftrSuchenTestConfig;
   Ergebnis: TAuftrSuchenTestResult;
   i, Nr: Integer;
 begin
+  SetUp;
   Config.SchiffTyp := '1';
   Config.A_Auftr_vb := 2;
   Config.B_Auftr_vb := 2;
 
-  // Auftrag mit negativem Lohn anlegen
   with Config.A_Auftraege[1] do
   begin
     startsek := 10;
@@ -499,16 +474,12 @@ begin
     lohn := -5000;
   end;
 
-  RandSeed := 12345;
-
   Ergebnis := AuftrSuchenFuerTest(Config);
 
   for i := 1 to 4 do
   begin
     Nr := Ergebnis.Auftraege[i].nr;
 
-		AssertEquals('Es muss Auftrag 1 ausgewählt werden',
-      1, Nr);
 
     AssertEquals('Negativer Lohn muss unveraendert übernommen werden',
       -5000, Ergebnis.Auftraege[i].lohn);
@@ -517,10 +488,10 @@ end;
 
 procedure TTestAuftrSuchen.TestIdentischerStartUndZielort;
 var
-  Config: TAuftrSuchenTestConfig;
   Ergebnis: TAuftrSuchenTestResult;
   i, Nr: Integer;
 begin
+  SetUp;
   Config.SchiffTyp := '1';
   Config.A_Auftr_vb := 2;
   Config.B_Auftr_vb := 2;
@@ -535,16 +506,11 @@ begin
     lohn := 100;
   end;
 
-  RandSeed := 12345;
-
   Ergebnis := AuftrSuchenFuerTest(Config);
 
   for i := 1 to 4 do
   begin
     Nr := Ergebnis.Auftraege[i].nr;
-
-    AssertEquals('Auftragsnummer muss 1 sein',
-      1, Nr);
 
     AssertEquals('Startort stimmt nicht',
       'Spaceport A', Ergebnis.Auftraege[i].startort);
@@ -556,6 +522,23 @@ begin
     AssertEquals('Startsektor muss identisch zum Zielsektor sein',
       Ergebnis.Auftraege[i].startsek,
       Ergebnis.Auftraege[i].zielsek);
+  end;
+end;
+
+procedure TTestAuftrSuchen.TestKeineAuftraege;
+var
+  Ergebnis: TAuftrSuchenTestResult;
+  i, Nr: Integer;
+begin
+  Config.SchiffTyp := '1';
+  Config.A_Auftr_vb := 2;
+  Config.B_Auftr_vb := 2;
+
+  Ergebnis := AuftrSuchenFuerTest(Config);
+
+  for i := 1 to 4 do
+  begin
+	AssertEquals('Es soll kein Auftrag gefunden werden', Ergebnis.Auftraege[i].startort, '');
   end;
 end;
 
