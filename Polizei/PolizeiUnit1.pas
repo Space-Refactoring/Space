@@ -31,7 +31,6 @@ type
     { private declarations }
   public
     { public declarations }
-    procedure polizei;
   end;
 
 var
