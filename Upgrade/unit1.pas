@@ -31,22 +31,10 @@ var
 
 implementation
 
+uses
+  SchiffsWerftCore;
+
 {$R *.lfm}
-type
-  str10  = string[10];
-  str20  = string[20];
-  str40  = string[40];
-  str80  = string[80];
-  Dock = record                                                                 //  Angedocktes Schiff
-             Nr       : longint;
-             Captain  : str40;
-             Typ      : str10;
-             Guthaben : longint;
-             Legal    : integer;
-             LadLegal : str10;
-             Illegal  : integer;
-             LadIlleg : str10;
-            end;
 var
   einn     :string[30];                   { name der eingabedatei }
   einf     :text;                         { filediskriptor        }
@@ -55,7 +43,7 @@ var
 
   ProgrammPath: string;                                                         //  Pfad des Programm's
   ServerPath: string;                                                           //  Pfad des Serververzeichnisses
-  Schiff     :Dock;                       { Schiff das angelegt hat }
+  Schiff     :TUpgradeSchiff;             { Schiff das angelegt hat }
   bef        :char;
   rfid       :string;                     { Nr vom RFID }
   Preis      :longint;
@@ -258,50 +246,33 @@ begin
   end;                                      {E if: Datei vorhanden }
 end;
 //******************************************************************************
-procedure SchiffsWerft;
-var
-  erg : byte;
-  i   : integer;
+procedure WerftText(const AText: string; AReplace: Boolean);
 begin
-  erg:=0;
-  Form1.Memo1.Text:='Schiffswerft Andromeda';
-  Form1.Memo1.Lines.Add('');
-  Zeit:=3;
-  Form1.Memo1.Visible:=true;
-  Form1.Memo1.Lines.Add('Guten Tag Captain '+Schiff.Captain);
-  Form1.Memo1.Lines.Add('');
-  if (schiff.typ = '1') then begin                                            //? Schiffstyp 1
-    if (Schiff.Guthaben >= Preis) then begin
-      if (Schiff.LadLegal = 'nein') and (Schiff.LadIlleg = 'nein') then begin
-        if (Schiff.Legal = 0) and (Schiff.Illegal = 0) then begin
-          Schiff.Guthaben:=Schiff.Guthaben-Preis;
-          Schiff.Typ:='2';
-          Schiff.Legal:=0;
-          Schiff.LadLegal:='nein';
-          Schiff.Illegal:=0;
-          Schiff.LadIlleg:='nein';
-          erg:=datsc;                                                                   //  Serverdatei schreiben
-          if (erg = 1) then begin                                                       //? OK
-            Form1.Memo1.Lines.Add('Ihr Schiff wurde auf den Typ 2 erweitert');                //  Anzeige
-          end else begin                                              //N OK
-            Application.MessageBox('Netzwerkfehler: Mitarbeiter verständigen','',0);     //  Anzeige
-          end;                                                        //E if: ok
-        end else begin
-           Form1.Memo1.Lines.Add('Bitte erledigen Sie erst den Auftrag');        //  Anzeige
-        end;
-      end else begin
-         Form1.Memo1.Lines.Add('Das Schiff muß leer sein');        //  Anzeige
-      end;
-    end else begin
-       Form1.Memo1.Lines.Add('Sie haben nicht genug Geld');     //  Anzeige
-       Form1.Memo1.Lines.Add('für diesen Auftrag');     //  Anzeige
-    end;
-  end else begin
-    Form1.Memo1.Lines.Add('Ihr Schiff ist auf dem neuesten Stand');     //  Anzeige
-  end;
-  Form1.Memo1.Lines.Add('');
-  Form1.Memo1.Lines.Add('Danke für Ihren Besuch');     //  Anzeige
-  Form1.Memo1.Lines.Add('und guten Flug');                //  Anzeige
+  if AReplace then
+    Form1.Memo1.Text := AText
+  else
+    Form1.Memo1.Lines.Add(AText);
+end;
+
+function WerftDatenSpeichern: Byte;
+begin
+  Result := datsc;
+end;
+
+procedure WerftFehlerAnzeigen(const AMessage: string);
+begin
+  Application.MessageBox(PChar(AMessage), '', 0);
+end;
+
+procedure WerftMemoAnzeigen;
+begin
+  Form1.Memo1.Visible := True;
+end;
+
+procedure SchiffsWerft;
+begin
+  UpgradeSchiffsWerft(Schiff, Preis, Zeit, @WerftText,
+    @WerftDatenSpeichern, @WerftFehlerAnzeigen, @WerftMemoAnzeigen);
 end;
 //******************************************************************************
 procedure Tastenaw(Key : Word);

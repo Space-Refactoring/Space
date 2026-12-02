@@ -15,4 +15,4 @@ RUN apt-get update && \
 
 USER appuser:appgroup
 
-CMD ["sh", "-c", "mkdir -p build && fpc -Fu./tests -FU./build -FE./build tests/TestRunner.lpr && ./build/TestRunner --all --format=plain"]
+CMD ["sh", "-c", "mkdir -p build && fpc -Fu./Upgrade -Fu./tests -FU./build -FE./build tests/TestRunner.lpr && ./build/TestRunner --all --format=plain"]
