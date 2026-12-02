@@ -57,6 +57,34 @@ begin
   assertEquals(Form1.Edit1.Color, clRed);
 end;
 
+procedure TTestPolizei.TestPolizeiMemo1Lines0;
+begin
+  PolizeiUnit1.Schiff.Illegal := 0;
+  PolizeiUnit1.polizei;
+  assertEquals(Form1.Memo1.Lines[9], AnsiToUTF8("Illegaler Auftrag: 0"));
+end;
+
+procedure TTestPolizei.TestPolizeiMemo1Lines1;
+begin
+  PolizeiUnit1.Schiff.Illegal := 1;
+  PolizeiUnit1.polizei;
+  assertEquals(Form1.Memo1.Lines[9], AnsiToUTF8("Illegaler Auftrag: 1"));
+end;
+
+procedure TTestPolizei.TestPolizeiMemo1Lines1Negative;
+begin
+  PolizeiUnit1.Schiff.Illegal := -1;
+  PolizeiUnit1.polizei;
+  assertEquals(Form1.Memo1.Lines[9], AnsiToUTF8("Illegaler Auftrag: -1"));
+end;
+
+procedure TTestPolizei.TestPolizeiMemo1Lines1;
+begin
+  PolizeiUnit1.Schiff.Illegal := 2147483647;
+  PolizeiUnit1.polizei;
+  assertEquals(Form1.Memo1.Lines[9], AnsiToUTF8("Illegaler Auftrag: 2147483647"));
+end;
+
 initialization
   RegisterTest(TTestPolizei);
 
