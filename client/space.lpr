@@ -1,10 +1,10 @@
-program space;
+﻿program space;
 
 {$MODE Delphi}
 
 uses
   Forms,
-  Unit1 in 'Unit1.pas', Interfaces {Form1};
+  clientunit, Interfaces {Form1};
 
 {$R *.res}
 
