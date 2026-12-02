@@ -43,6 +43,52 @@ type
 var
   Form1: TForm1;
 
+{$IFDEF AUFTRSUCHEN_TEST}
+type
+	str40_test = string[40];
+  TAuftrSuchenTestConfig = record
+    SchiffTyp: string;
+    A_Auftr_vb: Integer;
+    B_Auftr_vb: Integer;
+	  A_Auftraege: array[1..1500] of record
+			startsek : byte;
+			startort : str40_test;
+			zielsek  : byte;
+			zielort  : str40_test;
+			ladung   : str40_test;
+			lohn     : longint;
+		end;
+		B_Auftraege: array[1..1500] of record
+			startsek : byte;
+			startort : str40_test;
+			zielsek  : byte;
+			zielort  : str40_test;
+			ladung   : str40_test;
+			lohn     : longint;
+		end;
+  end;
+
+  TAuftragTest = record
+    Nr: LongInt;
+    Startsek: Byte;
+    Startort: string;
+    Zielsek: Byte;
+    Zielort: string;
+    Ladung: string;
+    Lohn: LongInt;
+  end;
+
+  TAuftrSuchenTestResult = record
+    W_Aktiv: Byte;
+    W_Max: Byte;
+    Auftraege: array[1..4] of TAuftragTest;
+  end;
+
+function AuftrSuchenFuerTest(
+  const AConfig: TAuftrSuchenTestConfig
+): TAuftrSuchenTestResult;
+{$ENDIF}
+
 implementation
 
 {$R *.lfm}
@@ -107,20 +153,20 @@ var
                                             3 = Ziel bearbeiten }
 
 //  uprg     :byte;                         { Ablaufmerker Teilprogramme }
-  A_Auftr    :array[1..1500] of auftr;    { A-Aufträge }
+  A_Auftr    :array[1..1500] of auftr;    { A-Auftrï¿½ge }
   A_Auftr_vb :integer;                    { Auftragsliste voll bis ... }
-  B_Auftr    :array[1..1500] of auftr;    { B-Aufträge }
+  B_Auftr    :array[1..1500] of auftr;    { B-Auftrï¿½ge }
   B_Auftr_vb :integer;                    { Auftragsliste voll bis ... }
   Ereignis   :array[1..1000] of ereign;   { Ereignisliste }
   Ereign_vb  :integer;                    { Ereignisliste voll bis ... }
   Ereig_Akt  :integer;                    { aktives Ereignis }
-  A_Code     :array[1..500] of str10;     { Code für Schiff A }
+  A_Code     :array[1..500] of str10;     { Code fï¿½r Schiff A }
   A_Code_vb  :integer;                    { Codeliste voll bis ... }
-  B_Code     :array[1..500] of str10;     { Code für Schiff B }
+  B_Code     :array[1..500] of str10;     { Code fï¿½r Schiff B }
   B_Code_vb  :integer;                    { Codeliste voll bis ... }
 
-  W_Auftr    :array[1..4] of wauftr;      { Aufträge zur Auswahl}
-  W_Aktiv    :byte;                       { gewählter Auftrag }
+  W_Auftr    :array[1..4] of wauftr;      { Auftrï¿½ge zur Auswahl}
+  W_Aktiv    :byte;                       { gewï¿½hlter Auftrag }
   W_Max      :byte;                       { maximale Auftragsanzahl }
 
   Schiff     :Dock;                       { Schiff das angelegt hat }
@@ -165,7 +211,7 @@ var
   nr    : word;
 begin
   if (sektor >= 5) and (sektor <= 7) then begin                                 //? Illegaler Sektor
-    for nr:=1 to A_Code_vb do begin                                             //S ... Für alle Codes
+    for nr:=1 to A_Code_vb do begin                                             //S ... Fï¿½r alle Codes
       ACodeUse[nr]:=false;
     end;
     case sektor of                                                              //> Sektor
@@ -180,7 +226,7 @@ begin
          end;
     end;                                                                        //E case Sektor
     {$I-}
-    reset(einf);                                                                //  Auftragsdatei öffnen
+    reset(einf);                                                                //  Auftragsdatei ï¿½ffnen
     {$I+}
     if IOResult = 0 then begin                                                  //? Datei vorhanden
       nr:=1;
@@ -191,9 +237,9 @@ begin
         end;
         inc(nr);
       end;                                                                      //E S.: ... bis Dateiende
-      close(einf);                            {  Datei schlieáen }
+      close(einf);                            {  Datei schlieï¿½en }
     end;                                      {E if: Datei vorhanden }
-    for nr:=1 to B_Code_vb do begin                                             //S ... Für alle Codes
+    for nr:=1 to B_Code_vb do begin                                             //S ... Fï¿½r alle Codes
       BCodeUse[nr]:=false;
     end;
     case sektor of                                                              //> Sektor
@@ -208,7 +254,7 @@ begin
          end;
     end;                                                                        //E case Sektor
     {$I-}
-    reset(einf);                                                                //  Auftragsdatei öffnen
+    reset(einf);                                                                //  Auftragsdatei ï¿½ffnen
     {$I+}
     if IOResult = 0 then begin                                                  //? Datei vorhanden
       nr:=1;
@@ -219,7 +265,7 @@ begin
         end;
         inc(nr);
       end;                                                                      //E S.: ... bis Dateiende
-      close(einf);                            {  Datei schlieáen }
+      close(einf);                            {  Datei schlieï¿½en }
     end;                                      {E if: Datei vorhanden }
   end;                                                                          //E if: Illegaler Sektro
 end;
@@ -244,14 +290,14 @@ begin
     rewrite(ausf);                            {  Auftragsdatei schreiben }
     {$I+}
     if IOResult = 0 then begin                {? Datei vorhanden }
-      for nr:=1 to A_Code_vb do begin                                           //S ... Für alle Codes
+      for nr:=1 to A_Code_vb do begin                                           //S ... Fï¿½r alle Codes
         if ACodeUse[nr] then begin                                              //? Code benutzt
           writeln(ausf,'true');
         end else begin
           writeln(ausf,'false');
         end;
       end;
-      close(ausf);                            {  Datei schlieáen }
+      close(ausf);                            {  Datei schlieï¿½en }
     end;                                      {E if: Datei vorhanden }
   end;                                                                          //E if: Illegaler Sektro
   if BServerDa then begin                                                       //? Server B
@@ -270,14 +316,14 @@ begin
     rewrite(ausf);                            {  Auftragsdatei schreiben }
     {$I+}
     if IOResult = 0 then begin                {? Datei vorhanden }
-      for nr:=1 to A_Code_vb do begin                                           //S ... Für alle Codes
+      for nr:=1 to A_Code_vb do begin                                           //S ... Fï¿½r alle Codes
         if ACodeUse[nr] then begin                                              //? Code benutzt
           writeln(ausf,'true');
         end else begin
           writeln(ausf,'false');
         end;
       end;
-      close(ausf);                            {  Datei schlieáen }
+      close(ausf);                            {  Datei schlieï¿½en }
     end;                                      {E if: Datei vorhanden }
   end;
 end;
@@ -302,14 +348,14 @@ begin
     rewrite(ausf);                            {  Auftragsdatei schreiben }
     {$I+}
     if IOResult = 0 then begin                {? Datei vorhanden }
-      for nr:=1 to B_Code_vb do begin                                           //S ... Für alle Codes
+      for nr:=1 to B_Code_vb do begin                                           //S ... Fï¿½r alle Codes
         if BCodeUse[nr] then begin                                              //? Code benutzt
           writeln(ausf,'true');
         end else begin
           writeln(ausf,'false');
         end;
       end;
-      close(ausf);                            {  Datei schlieáen }
+      close(ausf);                            {  Datei schlieï¿½en }
     end;                                      {E if: Datei vorhanden }
     if BServerDa then begin                                                       //? Server B
       case sektor of                                                              //> Sektor
@@ -327,14 +373,14 @@ begin
       rewrite(ausf);                            {  Auftragsdatei schreiben }
       {$I+}
       if IOResult = 0 then begin                {? Datei vorhanden }
-        for nr:=1 to B_Code_vb do begin                                           //S ... Für alle Codes
+        for nr:=1 to B_Code_vb do begin                                           //S ... Fï¿½r alle Codes
           if BCodeUse[nr] then begin                                              //? Code benutzt
             writeln(ausf,'true');
           end else begin
             writeln(ausf,'false');
           end;
         end;
-        close(ausf);                            {  Datei schlieáen }
+        close(ausf);                            {  Datei schlieï¿½en }
       end;                                      {E if: Datei vorhanden }
     end;                                                                          //E if: Illegaler Sektro
   end;
@@ -348,10 +394,10 @@ begin
   if (schiff.typ = '1') then begin                                              //? Schiffstyp 1
     for i:=1 to 4 do begin                                                      //S ... 4 mal
       repeat                                                                    //S ... bis Auftrag gefunden
-        nr:=random(A_Auftr_vb);                                                 //  Auftr„ge suchen
+        nr:=random(A_Auftr_vb);                                                 //  Auftrï¿½ge suchen
       until(nr > 0);                                                            //E S.: ... bis Auftrag
-      W_Auftr[i].nr      := nr;                                                 //  Auftrag übertragen
-      W_Auftr[i].startsek:= A_Auftr[nr].startsek;                               //  Auftrag übertragen
+      W_Auftr[i].nr      := nr;                                                 //  Auftrag ï¿½bertragen
+      W_Auftr[i].startsek:= A_Auftr[nr].startsek;                               //  Auftrag ï¿½bertragen
       W_Auftr[i].startort:= A_Auftr[nr].startort;
       W_Auftr[i].zielsek := A_Auftr[nr].zielsek;
       W_Auftr[i].zielort := A_Auftr[nr].zielort;
@@ -361,9 +407,9 @@ begin
   end else begin
     for i:=1 to 4 do begin                                                      //S ... 4 mal
       repeat                                                                    //S ... bis Auftrag gefunden
-        nr:=random(B_Auftr_vb);                                                 //  Auftr„ge suchen
+        nr:=random(B_Auftr_vb);                                                 //  Auftrï¿½ge suchen
       until(nr > 0);                                                            //E S.: ... bis Auftrag
-      W_Auftr[i].nr      := nr;                                                 //  Auftrag übertragen
+      W_Auftr[i].nr      := nr;                                                 //  Auftrag ï¿½bertragen
       W_Auftr[i].startsek:= B_Auftr[nr].startsek;
       W_Auftr[i].startort:= B_Auftr[nr].startort;
       W_Auftr[i].zielsek := B_Auftr[nr].zielsek;
@@ -373,14 +419,65 @@ begin
     end;                                                                        //E S.: ... 4 mal }
   end;
   W_Aktiv:=1;                                                                   //  Wir beginnen mit Auftrag 1
-  W_Max:=4;                                                                     //  4 Aufträge zur Auswahl
+  W_Max:=4;                                                                     //  4 Auftrï¿½ge zur Auswahl
 end;
 //******************************************************************************
-function AuftrAnz(init : boolean) : byte;                                       //  Aufträge anzeigen
+
+{$IFDEF AUFTRSUCHEN_TEST}
+function AuftrSuchenFuerTest(
+  const AConfig: TAuftrSuchenTestConfig
+): TAuftrSuchenTestResult;
+var
+	i: Integer;
+begin
+	Schiff.Typ := AConfig.SchiffTyp;
+	A_Auftr_vb := AConfig.A_Auftr_vb;
+	B_Auftr_vb := AConfig.B_Auftr_vb;
+
+	// Auftraege Ã¼bernehmen
+	for i := 1 to A_Auftr_vb - 1 do
+		begin
+			A_Auftr[i].startsek := AConfig.A_Auftraege[i].startsek;
+			A_Auftr[i].startort := AConfig.A_Auftraege[i].startort;
+			A_Auftr[i].zielsek := AConfig.A_Auftraege[i].zielsek;
+			A_Auftr[i].zielort := AConfig.A_Auftraege[i].zielort;
+			A_Auftr[i].ladung := AConfig.A_Auftraege[i].ladung;
+			A_Auftr[i].lohn := AConfig.A_Auftraege[i].lohn;
+		end;
+	for i := 1 to B_Auftr_vb - 1 do
+		begin
+			B_Auftr[i].startsek := AConfig.B_Auftraege[i].startsek;
+			B_Auftr[i].startort := AConfig.B_Auftraege[i].startort;
+			B_Auftr[i].zielsek := AConfig.B_Auftraege[i].zielsek;
+			B_Auftr[i].zielort := AConfig.B_Auftraege[i].zielort;
+			B_Auftr[i].ladung := AConfig.B_Auftraege[i].ladung;
+			B_Auftr[i].lohn := AConfig.B_Auftraege[i].lohn;
+		end;
+
+	// originalfunktion aufrufen
+	AuftrSuchen;
+
+	// Ergebnisse zurueckgeben
+	Result.W_Aktiv := W_Aktiv;
+	Result.W_Max := W_Max;
+	for i := 1 to 4 do
+	begin
+		Result.Auftraege[i].Nr := W_Auftr[i].nr;
+		Result.Auftraege[i].Startsek := W_Auftr[i].startsek;
+		Result.Auftraege[i].Startort := W_Auftr[i].startort;
+		Result.Auftraege[i].Zielsek := W_Auftr[i].zielsek;
+		Result.Auftraege[i].Zielort := W_Auftr[i].zielort;
+		Result.Auftraege[i].Ladung := W_Auftr[i].ladung;
+		Result.Auftraege[i].Lohn := W_Auftr[i].lohn;
+	end;
+end;
+{$ENDIF}
+
+function AuftrAnz(init : boolean) : byte;                                       //  Auftrï¿½ge anzeigen
 var
   erg : byte;
 begin
-  erg:=0;                                                                       //  Kein Datensatz gewählt
+  erg:=0;                                                                       //  Kein Datensatz gewï¿½hlt
   if init then begin                                                            //? Init Anzeige
     //Form1.M_Info.Text:='abc';
     //Form1.M_Info.Text:=AnsiToUTF8('Bitte waehlen Sie einen Auftrag ...');
@@ -422,21 +519,21 @@ begin
   Form1.M_Auftrag.Lines.Add(AnsiToUTF8('Nach ' + W_Auftr[W_Aktiv].Zielort + ' in Sektor ' + IntToStr(W_Auftr[W_Aktiv].ZielSek)));
   Form1.M_Auftrag.Lines.Add(AnsiToUTF8(''));
   Form1.M_Auftrag.Lines.Add(AnsiToUTF8(IntToStr(W_Auftr[W_Aktiv].Lohn) + ' Credits'));
-  if (erg > 0) then begin                                                       //? Datensatz gewählt
-    Form1.L_Links.Caption:='!';                                                 //  gewählt
+  if (erg > 0) then begin                                                       //? Datensatz gewï¿½hlt
+    Form1.L_Links.Caption:='!';                                                 //  gewï¿½hlt
     Form1.L_Rechts.Caption:='!';
-  end else begin                                                                //N Datensatz gewählt
+  end else begin                                                                //N Datensatz gewï¿½hlt
     if W_Aktiv = 1 then begin                                                   //? Kein Datensatz links ?
-      Form1.L_Links.Caption:=' ';                                               //  Pfeil löschen
+      Form1.L_Links.Caption:=' ';                                               //  Pfeil lï¿½schen
     end else begin
       Form1.L_Links.Caption:='<';                                               //  Pfeil setzen
     end;
     if W_Aktiv >= W_Max then begin                                              //? Kein Datensatz rechts ?
-      Form1.L_Rechts.Caption:=' ';                                              //  Pfeil löschen
+      Form1.L_Rechts.Caption:=' ';                                              //  Pfeil lï¿½schen
     end else begin
       Form1.L_Rechts.Caption:='>';                                              //  Pfeil setzen
     end;
-  end;                                                                          //E if: Datensatz gewählt
+  end;                                                                          //E if: Datensatz gewï¿½hlt
   AuftrAnz:=erg;
 end;
 //******************************************************************************
@@ -464,7 +561,7 @@ begin
 		writeln(ausf,Schiff.Illegal);
     writeln(ausf,'Geladen?');               {  Geladen? }
 		writeln(ausf,Schiff.LadIlleg);
-    close(ausf);                            {  Datei schlieáen }
+    close(ausf);                            {  Datei schlieï¿½en }
 
     assign(ausf,ServerPath+'\Log_'+inttostr(Schiff.Nr)+'.txt'); {  Handelsdatei schreiben }
     {$I-}
@@ -486,7 +583,7 @@ begin
 			writeln(ausf,Schiff.Illegal);
       writeln(ausf,'Geladen?');               {  Geladen? }
 			writeln(ausf,Schiff.LadIlleg);
-      close(ausf);                            {  Datei schlieáen }
+      close(ausf);                            {  Datei schlieï¿½en }
     end else begin                            {N Datei vorhanden }
       {$I-}
       rewrite(ausf);                            {  Auftragsdatei schreiben }
@@ -507,7 +604,7 @@ begin
 				writeln(ausf,Schiff.Illegal);
         writeln(ausf,'Geladen?');               {  Geladen? }
 				writeln(ausf,Schiff.LadIlleg);
-        close(ausf);                            {  Datei schlieáen }
+        close(ausf);                            {  Datei schlieï¿½en }
       end else begin                            {N Datei vorhanden }
         erg:=$ff;                             {  Fehler setzen }
       end;                                      {E if: Datei vorhanden }
@@ -532,7 +629,7 @@ begin
   		writeln(ausf,Schiff.Illegal);
       writeln(ausf,'Geladen?');               {  Geladen? }
   		writeln(ausf,Schiff.LadIlleg);
-      close(ausf);                            {  Datei schlieáen }
+      close(ausf);                            {  Datei schlieï¿½en }
     end;                                      {E if: Datei vorhanden }
   end else begin                            {N Datei vorhanden }
     erg:=$ff;                               {  Fehler setzen }
@@ -557,7 +654,7 @@ begin
   		writeln(ausf,Schiff.Illegal);
       writeln(ausf,'Geladen?');               {  Geladen? }
   		writeln(ausf,Schiff.LadIlleg);
-      close(ausf);                            {  Datei schlieáen }
+      close(ausf);                            {  Datei schlieï¿½en }
 
       assign(ausf,BServerPath+'\Log_'+inttostr(Schiff.Nr)+'.txt'); {  Handelsdatei schreiben }
       {$I-}
@@ -579,7 +676,7 @@ begin
   			writeln(ausf,Schiff.Illegal);
         writeln(ausf,'Geladen?');               {  Geladen? }
   			writeln(ausf,Schiff.LadIlleg);
-        close(ausf);                            {  Datei schlieáen }
+        close(ausf);                            {  Datei schlieï¿½en }
       end else begin                            {N Datei vorhanden }
         {$I-}
         rewrite(ausf);                            {  Auftragsdatei schreiben }
@@ -600,7 +697,7 @@ begin
   				writeln(ausf,Schiff.Illegal);
           writeln(ausf,'Geladen?');               {  Geladen? }
   				writeln(ausf,Schiff.LadIlleg);
-          close(ausf);                            {  Datei schlieáen }
+          close(ausf);                            {  Datei schlieï¿½en }
         end;                                      {E if: Datei vorhanden }
       end;                                      {E if: Datei vorhanden }
       //  Info erzeugen
@@ -623,7 +720,7 @@ begin
     		writeln(ausf,Schiff.Illegal);
         writeln(ausf,'Geladen?');               {  Geladen? }
     		writeln(ausf,Schiff.LadIlleg);
-        close(ausf);                            {  Datei schlieáen }
+        close(ausf);                            {  Datei schlieï¿½en }
       end;                                      {E if: Datei vorhanden }
     end;                                      {E if: Datei vorhanden }
   end;
@@ -638,7 +735,7 @@ begin
   erg:=1;                                   {  Noch kein Fehler }
   assign(einf,ServerPath+'\Dat_'+inttostr(Schiff.Nr)+'.txt'); {  Handelsdatei lesen }
   {$I-}
-  reset(einf);                              {  Auftragsdatei ”ffnen }
+  reset(einf);                              {  Auftragsdatei ï¿½ffnen }
   {$I+}
   if IOResult = 0 then begin                {? Datei vorhanden }
     readln(einf,egstr);                     {  Zeile 1 lesen }
@@ -683,7 +780,7 @@ begin
     end else begin                          {N Guthaben}
       erg:=$ff;                             {  Fehler setzen }
     end;                                    {E if: Guthaben }
-    close(einf);                            {  Datei schlieáen }
+    close(einf);                            {  Datei schlieï¿½en }
   end else begin                            {N Datei vorhanden }
       erg:=$ff;                             {  Fehler setzen }
   end;                                      {E if: Datei vorhanden }
@@ -699,7 +796,7 @@ begin
   erg:=$ff;                                 {  Fehler }
   assign(einf,DiskPath+'\usrnr.txt');       {  Benutzernummer lesen }
   {$I-}
-  reset(einf);                              {  Auftragsdatei ”ffnen }
+  reset(einf);                              {  Auftragsdatei ï¿½ffnen }
   {$I+}
   if IOResult = 0 then begin                {? Datei vorhanden }
     readln(einf,zws);                       {  Zeile 1 lesen }
@@ -709,7 +806,7 @@ begin
          Schiff.Nr:=benutzer;               {  Nutzer festlegen }
          erg:=1;                            {  Benutzer legal }
     end;
-    close(einf);                            {  Datei schlieáen }
+    close(einf);                            {  Datei schlieï¿½en }
   end;                                      {E if: Datei vorhanden }
   usrle:=erg;                               {  Ergebnis melden }
 end;
@@ -722,7 +819,7 @@ var
 begin
   assign(einf,ServerPath+'\Ereign.dat');                                        //  Dateiname festlegen
   {$I-}
-  reset(einf);                                                                  //  Auftragsdatei öffnen
+  reset(einf);                                                                  //  Auftragsdatei ï¿½ffnen
   {$I+}
   if IOResult = 0 then begin                                                    //? Datei vorhanden
     nr:=1;                                                                      //  Bei Auftrag 1 beginnen
@@ -741,7 +838,7 @@ begin
         inc (nr);                                                               //  Ein Datensatz mehr
       end;                                                                      //E if: Richtiger Datensatz
     end;                                                                        //E S.: ... bis Dateiende
-    close(einf);                            {  Datei schlieáen }
+    close(einf);                            {  Datei schlieï¿½en }
   end;                                      {E if: Datei vorhanden }
 end;
 //******************************************************************************
@@ -754,7 +851,7 @@ begin
   if (Sektor <= 4) then begin                                                   //? Legaler Sektor
     assign(einf,ServerPath+'\LA_AUFTR.dat');                                    //  Dateiname festlegen
     {$I-}
-    reset(einf);                                                                //  Auftragsdatei öffnen
+    reset(einf);                                                                //  Auftragsdatei ï¿½ffnen
     {$I+}
     if IOResult = 0 then begin                                                  //? Datei vorhanden
       nr:=1;                                                                    //  Bei Auftrag 1 beginnen
@@ -779,12 +876,12 @@ begin
           inc (nr);                                                             //  Ein Datensatz mehr
         end;                                                                    //E if: Richtiger Datensatz
       end;                                                                      //E S.: ... bis Dateiende
-      close(einf);                            {  Datei schlieáen }
+      close(einf);                            {  Datei schlieï¿½en }
     end;                                      {E if: Datei vorhanden }
   end else begin                                                                //N Legaler Sektor
     assign(einf,ServerPath+'\IA_AUFTR.dat');                                    //  Dateiname festlegen
     {$I-}
-    reset(einf);                                                                //  Auftragsdatei öffnen
+    reset(einf);                                                                //  Auftragsdatei ï¿½ffnen
     {$I+}
     if IOResult = 0 then begin                                                  //? Datei vorhanden
       nr:=1;                                                                    //  Bei Auftrag 1 beginnen
@@ -809,13 +906,13 @@ begin
           inc (nr);                                                             //  Ein Datensatz mehr
         end;                                                                    //E if: Richtiger Datensatz
       end;                                                                      //E S.: ... bis Dateiende
-      close(einf);                            {  Datei schlieáen }
+      close(einf);                            {  Datei schlieï¿½en }
     end;                                      {E if: Datei vorhanden }
   end;                                                                          //E if: Legaler Sektor
   if (Sektor <= 4) then begin                                                   //? Legaler Sektor
     assign(einf,ServerPath+'\LB_AUFTR.dat');                                    //  Dateiname festlegen
     {$I-}
-    reset(einf);                                                                //  Auftragsdatei öffnen
+    reset(einf);                                                                //  Auftragsdatei ï¿½ffnen
     {$I+}
     if IOResult = 0 then begin                                                  //? Datei vorhanden
       nr:=1;                                                                    //  Bei Auftrag 1 beginnen
@@ -840,12 +937,12 @@ begin
           inc (nr);                                                             //  Ein Datensatz mehr
         end;                                                                    //E if: Richtiger Datensatz
       end;                                                                      //E S.: ... bis Dateiende
-      close(einf);                            {  Datei schlieáen }
+      close(einf);                            {  Datei schlieï¿½en }
     end;                                      {E if: Datei vorhanden }
   end else begin                                                                //N Legaler Sektor
     assign(einf,ServerPath+'\IB_AUFTR.dat');                                    //  Dateiname festlegen
     {$I-}
-    reset(einf);                                                                //  Auftragsdatei öffnen
+    reset(einf);                                                                //  Auftragsdatei ï¿½ffnen
     {$I+}
     if IOResult = 0 then begin                                                  //? Datei vorhanden
       nr:=1;                                                                    //  Bei Auftrag 1 beginnen
@@ -870,7 +967,7 @@ begin
           inc (nr);                                                             //  Ein Datensatz mehr
         end;                                                                    //E if: Richtiger Datensatz
       end;                                                                      //E S.: ... bis Dateiende
-      close(einf);                            {  Datei schlieáen }
+      close(einf);                            {  Datei schlieï¿½en }
     end;                                      {E if: Datei vorhanden }
   end;                                                                          //E if: Legaler Sektor
   if (sektor >= 5) then begin                                                   //? Illegaler Sektor
@@ -886,7 +983,7 @@ begin
          end;
     end;                                                                        //E case Sektor
     {$I-}
-    reset(einf);                                                                //  Auftragsdatei öffnen
+    reset(einf);                                                                //  Auftragsdatei ï¿½ffnen
     {$I+}
     if IOResult = 0 then begin                                                  //? Datei vorhanden
       A_Code_vb:=0;                                                             //  Noch kein Code
@@ -895,7 +992,7 @@ begin
         readln(einf,egstr);                                                     //  Eine Zeile lesen
 		    A_Code[A_Code_vb]:=copy(egstr,1,4);                                     //  Code in das Feld
       end;                                                                      //E S.: ... bis Dateiende
-      close(einf);                            {  Datei schlieáen }
+      close(einf);                            {  Datei schlieï¿½en }
     end;                                      {E if: Datei vorhanden }
     case sektor of                                                              //> Sektor
       5: begin
@@ -909,7 +1006,7 @@ begin
          end;
     end;                                                                        //E case Sektor
     {$I-}
-    reset(einf);                                                                //  Auftragsdatei öffnen
+    reset(einf);                                                                //  Auftragsdatei ï¿½ffnen
     {$I+}
     if IOResult = 0 then begin                                                  //? Datei vorhanden
       B_Code_vb:=0;                                                             //  Noch kein Code
@@ -918,7 +1015,7 @@ begin
         readln(einf,egstr);                                                     //  Eine Zeile lesen
 		    B_Code[B_Code_vb]:=copy(egstr,1,4);                                     //  Code in das Feld
       end;                                                                      //E S.: ... bis Dateiende
-      close(einf);                            {  Datei schlieáen }
+      close(einf);                            {  Datei schlieï¿½en }
     end;                                      {E if: Datei vorhanden }
   end else begin
     A_Code_vb:=0;
@@ -1015,13 +1112,13 @@ procedure IniLesen;                                                             
 var
   egstr : string;
 begin
-  Sektor:=0;                                                                    //  Sektor wählbar
+  Sektor:=0;                                                                    //  Sektor wï¿½hlbar
   DiskPath:='a:\';                                                              //  Pfad zur Disk auf Standart
   ServerPath:='d:\';                                                            //  Pfad zum Server auf Standart
   BServerDa:=false;
   assign(einf,ProgrammPath+'space.ini');                                        //  Dateiname festlegen
   {$I-}
-  reset(einf);                              {  Auftragsdatei ”ffnen }
+  reset(einf);                              {  Auftragsdatei ï¿½ffnen }
   {$I+}
   if IOResult = 0 then begin                {? Datei vorhanden }
     readln(einf,egstr);                     {  Zeile 1 lesen }
@@ -1042,7 +1139,7 @@ begin
       readln(einf,BServerPath);             {  lesen }
       BServerDa:=true;
     end;                                    {E if: Server B }
-    close(einf);                            {  Datei schlieáen }
+    close(einf);                            {  Datei schlieï¿½en }
   end;                                      {E if: Datei vorhanden }
 end;
 //******************************************************************************
@@ -1084,7 +1181,7 @@ begin
     if (ord(bef) = 13) then begin                                    //? Cr
       if (schiff.typ = '1') then begin                                            //? Schiffstyp 1
         nr:=0;
-        for i:=1 to A_Code_vb do begin                                            //S ... Für alle Codes
+        for i:=1 to A_Code_vb do begin                                            //S ... Fï¿½r alle Codes
           if (Form1.E_Code.Text = A_Code[i]) then begin
             nr:=i;
           end;
@@ -1095,8 +1192,8 @@ begin
             erg:=$ff;
             ;
           end else begin
-            W_Auftr[1].nr      := nr;                                                 //  Auftrag übertragen
-            W_Auftr[1].startsek:= A_Auftr[nr].startsek;                               //  Auftrag übertragen
+            W_Auftr[1].nr      := nr;                                                 //  Auftrag ï¿½bertragen
+            W_Auftr[1].startsek:= A_Auftr[nr].startsek;                               //  Auftrag ï¿½bertragen
             W_Auftr[1].startort:= A_Auftr[nr].startort;
             W_Auftr[1].zielsek := A_Auftr[nr].zielsek;
             W_Auftr[1].zielort := A_Auftr[nr].zielort;
@@ -1113,7 +1210,7 @@ begin
         end;
       end else begin                                                              //N Schiffstyp 1
         nr:=0;
-        for i:=1 to B_Code_vb do begin                                            //S ... Für alle Codes
+        for i:=1 to B_Code_vb do begin                                            //S ... Fï¿½r alle Codes
           if (Form1.E_Code.Text = B_Code[i]) then begin
             nr:=i;
           end;
@@ -1124,8 +1221,8 @@ begin
             erg:=$ff;
             ;
           end else begin
-            W_Auftr[1].nr      := nr;                                                 //  Auftrag übertragen
-            W_Auftr[1].startsek:= B_Auftr[nr].startsek;                               //  Auftrag übertragen
+            W_Auftr[1].nr      := nr;                                                 //  Auftrag ï¿½bertragen
+            W_Auftr[1].startsek:= B_Auftr[nr].startsek;                               //  Auftrag ï¿½bertragen
             W_Auftr[1].startort:= B_Auftr[nr].startort;
             W_Auftr[1].zielsek := B_Auftr[nr].zielsek;
             W_Auftr[1].zielort := B_Auftr[nr].zielort;
@@ -1154,7 +1251,7 @@ begin
         Form1.M_Auftrag.Lines.Add(AnsiToUTF8('Nach ' + W_Auftr[W_Aktiv].Zielort + ' in Sektor ' + IntToStr(W_Auftr[W_Aktiv].ZielSek)));
         Form1.M_Auftrag.Lines.Add(AnsiToUTF8(''));
         Form1.M_Auftrag.Lines.Add(AnsiToUTF8(IntToStr(W_Auftr[W_Aktiv].Lohn) + ' Credits'));
-        Form1.L_Links.Caption:='!';                                                 //  gewählt
+        Form1.L_Links.Caption:='!';                                                 //  gewï¿½hlt
         Form1.L_Rechts.Caption:='!';
         Form1.P_Auftrag.visible:=true;
         Form1.M_Info.Text:=AnsiToUTF8('Bitte bestaetigen Sie den Auftrag');
@@ -1517,11 +1614,11 @@ var  i,j:integer;
 begin
      i := 0;                                                                    //  Anfang Programmname = 0
      ProgrammPath := ParamStr(0);                                               //  Pfad der programm EXE ermitteln
-     for j := 1 to length(ProgrammPath) do begin                                //S Für alle Zeichen des Aufrufstrings
+     for j := 1 to length(ProgrammPath) do begin                                //S Fï¿½r alle Zeichen des Aufrufstrings
        if ProgrammPath[j] = '\' then begin                                      //? Anfang Dateiname
           i := j;                                                               //  Position im String merken
         end;                                                                    //E Anfang Dateiname
-     end;                                                                       //E S.: Für alle Zeichen des Aufrufstrings
+     end;                                                                       //E S.: Fï¿½r alle Zeichen des Aufrufstrings
      ProgrammPath := copy(ProgrammPath,1,i);                                    //  Pfad ermitteln
 end;
 //******************************************************************************
@@ -1529,49 +1626,49 @@ procedure SetSektor(egSektor : integer);
 begin
   case egSektor of
     1: begin
-         if IniSektor = 0 then begin                                            {? Žndern m”glich }
+         if IniSektor = 0 then begin                                            {? ï¿½ndern mï¿½glich }
            sektor:=1;                                                           {  Sektor 1 }
            Form1.L_Sektor.Caption:='Raumsektor 1';
-         end;                                                                   {E if: Žndern m”glich }
+         end;                                                                   {E if: ï¿½ndern mï¿½glich }
        end;
     2: begin
-         if IniSektor = 0 then begin                                            {? Žndern m”glich }
+         if IniSektor = 0 then begin                                            {? ï¿½ndern mï¿½glich }
            sektor:=2;                                                           {  Sektor 1 }
            Form1.L_Sektor.Caption:='Raumsektor 2';
-         end;                                                                   {E if: Žndern m”glich }
+         end;                                                                   {E if: ï¿½ndern mï¿½glich }
        end;
     3: begin
-         if IniSektor = 0 then begin                                            {? Žndern m”glich }
+         if IniSektor = 0 then begin                                            {? ï¿½ndern mï¿½glich }
            sektor:=3;                                                           {  Sektor 1 }
            Form1.L_Sektor.Caption:='Raumsektor 3';
-         end;                                                                   {E if: Žndern m”glich }
+         end;                                                                   {E if: ï¿½ndern mï¿½glich }
        end;
     4: begin
-         if IniSektor = 0 then begin                                            {? Žndern m”glich }
+         if IniSektor = 0 then begin                                            {? ï¿½ndern mï¿½glich }
            sektor:=4;                                                           {  Sektor 1 }
            Form1.L_Sektor.Caption:='Raumsektor 4';
-         end;                                                                   {E if: Žndern m”glich }
+         end;                                                                   {E if: ï¿½ndern mï¿½glich }
        end;
     5: begin
-         if IniSektor = 0 then begin                                            {? Žndern m”glich }
+         if IniSektor = 0 then begin                                            {? ï¿½ndern mï¿½glich }
            sektor:=5;                                                           {  Sektor 1 }
            UseLesen;
            Form1.L_Sektor.Caption:='Raumsektor 5';
-         end;                                                                   {E if: Žndern m”glich }
+         end;                                                                   {E if: ï¿½ndern mï¿½glich }
        end;
     6: begin
-         if IniSektor = 0 then begin                                            {? Žndern m”glich }
+         if IniSektor = 0 then begin                                            {? ï¿½ndern mï¿½glich }
            sektor:=6;                                                           {  Sektor 1 }
            UseLesen;
            Form1.L_Sektor.Caption:='Raumsektor 6';
-         end;                                                                   {E if: Žndern m”glich }
+         end;                                                                   {E if: ï¿½ndern mï¿½glich }
        end;
     7: begin
-         if IniSektor = 0 then begin                                            {? Žndern m”glich }
+         if IniSektor = 0 then begin                                            {? ï¿½ndern mï¿½glich }
            sektor:=7;                                                           {  Sektor 1 }
            UseLesen;
            Form1.L_Sektor.Caption:='Raumsektor 7';
-         end;                                                                   {E if: Žndern m”glich }
+         end;                                                                   {E if: ï¿½ndern mï¿½glich }
        end;
   end;
   AuftrLesen;
@@ -1652,7 +1749,7 @@ begin
          if (key >= 13) and (key <= ord('z'))  then begin                     //? Tastertureingabe
            case prgwo of                                                      //> Ablauf
            $00: begin                                                         //C Diskette lesen
-                  form1.m_Anz.Text:=AnsiToUTF8('');                           //  Memo löschen
+                  form1.m_Anz.Text:=AnsiToUTF8('');                           //  Memo lï¿½schen
                   form1.M_Anz.SetFocus;                                       //  Tasteneingaben hierher
                   if (length(rfid) = 10) then begin
                     erg:=1;
@@ -1677,9 +1774,9 @@ begin
                         end;
                       end else begin                                          //N Auftrag vorhanden
                         if (sektor <= 4) then begin                           //? Legaler Sektor
-                          AuftrSuchen;                                        //  Aufträge
-                          erg:=AuftrAnz(true);                                //  Aufträge anzeigen
-                          prgwo:=$10;                                         //  Auftrag wählen
+                          AuftrSuchen;                                        //  Auftrï¿½ge
+                          erg:=AuftrAnz(true);                                //  Auftrï¿½ge anzeigen
+                          prgwo:=$10;                                         //  Auftrag wï¿½hlen
                         end else begin
                           erg:=CodeAnz(true);                                 //  Codeabfrage anzeigen
                           prgwo:=$20;                                         //  Codeeingabe
@@ -1713,7 +1810,7 @@ begin
                       Schiff.Illegal:=0;
                       Schiff.LadIlleg:='nein';
                       inc(prgwo);                                             //  Ablauf weiter
-                      form1.m_Anz.Text:=AnsiToUTF8('1');                                  //  Memo löschen
+                      form1.m_Anz.Text:=AnsiToUTF8('1');                                  //  Memo lï¿½schen
                       form1.M_Anz.SetFocus;                                   //  Tasteneingaben hierher
                       Form1.P_Name.Visible:=false;
                       erg:=datsc;                                             //  Serverdatei lesen
@@ -1730,9 +1827,9 @@ begin
                           end;
                         end else begin                                          //N Auftrag vorhanden
                           if (sektor <= 4) then begin                           //? Legaler Sektor
-                            AuftrSuchen;                                        //  Aufträge
-                            erg:=AuftrAnz(true);                                //  Aufträge anzeigen
-                            prgwo:=$10;                                         //  Auftrag wählen
+                            AuftrSuchen;                                        //  Auftrï¿½ge
+                            erg:=AuftrAnz(true);                                //  Auftrï¿½ge anzeigen
+                            prgwo:=$10;                                         //  Auftrag wï¿½hlen
                           end else begin
                             erg:=CodeAnz(true);                                 //  Codeabfrage anzeigen
                             prgwo:=$20;                                         //  Codeeingabe
@@ -1747,7 +1844,7 @@ begin
                 end;
            $10: begin                                                         //C Legalen Auftrag suchen
                   erg:=Auftranz(false);
-                  if (erg > 0) then begin                                     //? Auftrag gewählt
+                  if (erg > 0) then begin                                     //? Auftrag gewï¿½hlt
                     AuftrSchr;                                                //  Schiff beladen
                     prgwo:=0;                                                            //  Anfang Programm
                     Bs_Update;                                                           //  Bildschirm-Update
@@ -1757,7 +1854,7 @@ begin
                 end;
            $20: begin                                                         //C Illegalen Auftrag suchen
                   erg:=CodeAnz(false);
-                  if (erg = 1) then begin                                     //? Auftrag gewählt
+                  if (erg = 1) then begin                                     //? Auftrag gewï¿½hlt
                     inc(prgwo);
                   end else begin
                     if (erg = $ff) then begin

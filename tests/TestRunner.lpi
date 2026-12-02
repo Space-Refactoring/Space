@@ -14,6 +14,9 @@
             <OtherUnitFiles Value=".."/>
             <UnitOutputDirectory Value="/tmp/build/lib"/>
           </SearchPaths>
+          <Other>
+            <CustomOptions Value="-dAUFTRSUCHEN_TEST"/>
+          </Other>
         </CompilerOptions>
       </Item2>
     </BuildModes>
@@ -38,5 +41,8 @@
       <OtherUnitFiles Value=".."/>
       <UnitOutputDirectory Value="lib/$(TargetCPU)-$(TargetOS)"/>
     </SearchPaths>
+	<Other>
+      <CustomOptions Value="-dAUFTRSUCHEN_TEST"/>
+    </Other>
   </CompilerOptions>
 </CONFIG>
