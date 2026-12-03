@@ -1,8 +1,9 @@
-program TestRunner;
+﻿program TestRunner;
 
 {$mode objfpc}{$H+}
 
 uses
+  Interfaces,
   consoletestrunner,
   TestHelloWorld;
 

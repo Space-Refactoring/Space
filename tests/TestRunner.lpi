@@ -11,7 +11,10 @@
             <Filename Value="/tmp/build/TestRunner"/>
           </Target>
           <SearchPaths>
-            <OtherUnitFiles Value=".."/>
+            <OtherUnitFiles Value="../client"/>
+            <OtherUnitFiles Value="../Auswertung"/>
+            <OtherUnitFiles Value="../Upgrade"/>
+            <OtherUnitFiles Value="../Polizei"/>
             <UnitOutputDirectory Value="/tmp/build/lib"/>
           </SearchPaths>
         </CompilerOptions>
