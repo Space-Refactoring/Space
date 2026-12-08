@@ -50,7 +50,6 @@ var
 begin
   Lines := TStringList.Create;
   try
-    // Genau die Reihenfolge der 14 Zeilen, die datsc derzeit schreibt.
     Lines.Add('Captain');
     Lines.Add('Ada');
     Lines.Add('Raumschiff');
@@ -163,7 +162,7 @@ end;
 
 procedure TDatscTest.ReturnsErrorWhenPrimaryDirectoryIsMissing;
 begin
-  // Das erste rewrite scheitert; der zweite Server ist abgeschaltet.
+
   ServerPath := FRoot + '\missing';
   AssertEquals('Fehlercode', 255, Integer(datsc));
   AssertFalse('Keine Dat-Datei', FileExists(ServerPath + '\Dat_42.txt'));
