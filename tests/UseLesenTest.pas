@@ -89,9 +89,7 @@ procedure TUseLesenTest.SetUp;
 begin
     inherited SetUp;
 
-    // Alle drei Tests verwenden ein isoliertes Verzeichnis statt der echten
-    // Serverdateien. Ein eventuell übrig gebliebenes Verzeichnis wird zuerst
-    // entfernt, damit jeder Test mit einem sauberen Zustand beginnt.
+
     FTestDir := GetTempDir(false) + 'UseLesenTest';
     if DirectoryExists(FTestDir) then
         DeleteDirectory(FTestDir, true);
@@ -101,8 +99,7 @@ end;
 procedure TUseLesenTest.TearDown;
 
 begin
-    // Testdateien wieder entfernen, damit spätere Testläufe nicht davon
-    // abhängen, was ein vorheriger Lauf geschrieben hat.
+
     if DirectoryExists(FTestDir) then
         DeleteDirectory(FTestDir, true);
     inherited TearDown;
@@ -125,8 +122,7 @@ end;
 
 procedure TUseLesenTest.MissingAFileResetsAAndStillReadsB;
 begin
-    // Eine fehlende A-Datei darf das Lesen der vorhandenen B-Datei
-    // nicht verhindern. Beide A-Flags waren vorher true.
+
     WriteFile('5_CB_use.txt', ['true', 'false']);
     ServerPath := FTestDir;
     Sektor := 5;
@@ -167,7 +163,7 @@ end;
 
 procedure TUseLesenTest.ShortFilesLeaveRemainingFlagsFalse;
 begin
-    // Es gibt drei Codes, aber nur eine Zeile pro Datei.
+   
     WriteFile('5_CA_use.txt', ['true']);
     WriteFile('5_CB_use.txt', ['false']);
     ServerPath := FTestDir;
@@ -193,8 +189,7 @@ end;
 
 procedure TUseLesenTest.OnlyExactTrueMarksCodeAsUsed;
 begin
-    // Der Vergleich in UseLesen ist exakt und unterscheidet Grossschreibung
-    // sowie Leerzeichen.
+    //UseLesen checks the spelling
     WriteFile('5_CA_use.txt', ['true', 'TRUE', ' true', 'true ']);
     WriteFile('5_CB_use.txt', ['false', '', 'true', 'True']);
     ServerPath := FTestDir;
@@ -245,7 +240,6 @@ begin
     AssertTrue('Erster Aufruf: A1', ACodeUse[1]);
     AssertTrue('Erster Aufruf: B2', BCodeUse[2]);
 
-    // Dieselben Dateien mit vertauschten Werten ueberschreiben.
     WriteFile('5_CA_use.txt', ['false', 'true']);
     WriteFile('5_CB_use.txt', ['true', 'false']);
     UseLesen;
