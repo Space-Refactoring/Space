@@ -5,7 +5,7 @@
 uses
   Interfaces,
   consoletestrunner,
-  TestHelloWorld;
+  DatscTest;
 
 var
   Application: TTestRunner;
