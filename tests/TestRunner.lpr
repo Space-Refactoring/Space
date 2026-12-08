@@ -4,6 +4,7 @@
 
 uses
   Interfaces,
+  Forms,
   consoletestrunner,
   TestHelloWorld,
   TestPolizei;
@@ -12,6 +13,7 @@ var
   Application: TTestRunner;
 
 begin
+  Forms.Application.Initialize;
   Application := TTestRunner.Create(nil);
   try
     Application.Initialize;
