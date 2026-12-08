@@ -5,7 +5,7 @@
 interface
 
 uses
-  Classes, Graphics, StdCtrls, fpcunit, testregistry, polizeiunit;
+  Classes, Graphics, StdCtrls, fpcunit, testregistry;
 
 type
   TTestPolizei = class(TTestCase)
@@ -26,6 +26,9 @@ type
   end;
 
 implementation
+
+uses
+  polizeiunit;
 
 procedure TTestPolizei.SetUp;
 begin
