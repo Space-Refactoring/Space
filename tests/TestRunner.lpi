@@ -11,10 +11,7 @@
             <Filename Value="/tmp/build/TestRunner"/>
           </Target>
           <SearchPaths>
-            <OtherUnitFiles Value="../client"/>
-            <OtherUnitFiles Value="../Auswertung"/>
-            <OtherUnitFiles Value="../Upgrade"/>
-            <OtherUnitFiles Value="../Polizei"/>
+            <OtherUnitFiles Value="../client;../Auswertung;../Upgrade;../Polizei"/>
             <UnitOutputDirectory Value="/tmp/build/lib"/>
           </SearchPaths>
         </CompilerOptions>
@@ -38,7 +35,7 @@
       <Filename Value="lib/TestRunner"/>
     </Target>
     <SearchPaths>
-      <OtherUnitFiles Value=".."/>
+      <OtherUnitFiles Value="../client;../Auswertung;../Upgrade;../Polizei"/>
       <UnitOutputDirectory Value="lib/$(TargetCPU)-$(TargetOS)"/>
     </SearchPaths>
   </CompilerOptions>
