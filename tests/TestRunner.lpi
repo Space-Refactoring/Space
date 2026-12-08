@@ -39,6 +39,7 @@
     </Target>
     <SearchPaths>
       <OtherUnitFiles Value=".."/>
+      <OtherUnitFiles Value="../client"/>
       <UnitOutputDirectory Value="lib/$(TargetCPU)-$(TargetOS)"/>
     </SearchPaths>
   </CompilerOptions>
