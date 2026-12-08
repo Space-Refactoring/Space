@@ -171,7 +171,7 @@ end;
 
 procedure TDatscTest.ReturnsSuccessWhenInfoDirectoryIsMissing;
 begin
-  DeleteDirectory(FPrimary + '\info', True);
+  DeleteDirectory(FPrimary + '\info', False);
   AssertEquals('Fehlende Info-Datei aendert den Rueckgabewert nicht', 1, Integer(datsc));
   AssertTrue('Dat-Datei wurde geschrieben', FileExists(PrimaryFile('Dat_42.txt')));
   AssertFalse('Info-Datei fehlt', FileExists(PrimaryFile('info\Dat_42.txt')));
