@@ -34,6 +34,11 @@ type
     procedure TestSchreibtSektor5DateiMitGemischtenFlags;
     procedure TestSchreibtSektor6Datei;
     procedure TestSchreibtSektor7Datei;
+    procedure TestOhneCodesErzeugtLeereDatei;
+    procedure TestSchreibtNurKonfigurierteAnzahl;
+    procedure TestUeberschreibtVorhandeneDatei;
+    procedure TestLegalerSektorErhaeltVorhandeneDatei;
+    procedure TestSchreibtAuchAufBServer;
   end;
 
 implementation
@@ -284,6 +289,88 @@ begin
   PruefeDateiInhalt(DateiPfad(FServerPath, 7), [FlagTrue, FlagTrue]);
   AssertFalse('Sektor 7 darf keine Sektor-5-Datei anlegen',
     DateiExistiert(DateiPfad(FServerPath, 5)));
+end;
+
+procedure TTestAUseSchreiben.TestOhneCodesErzeugtLeereDatei;
+begin
+  FACodeVb := 0;
+  FACodeUse[1] := True;
+
+  Ausfuehren(FServerPath);
+
+  PruefeDateiInhalt(DateiPfad(FServerPath, 5), []);
+  AssertFalse('Kein Schreiben auf deaktivierten BServer',
+    DateiExistiert(DateiPfad(FBServerPath, 5)));
+end;
+
+procedure TTestAUseSchreiben.TestSchreibtNurKonfigurierteAnzahl;
+begin
+  FACodeVb := 2;
+  FACodeUse[1] := False;
+  FACodeUse[2] := True;
+  FACodeUse[3] := True;
+  FACodeUse[500] := True;
+
+  Ausfuehren(FServerPath);
+
+  PruefeDateiInhalt(DateiPfad(FServerPath, 5), [FlagFalse, FlagTrue]);
+end;
+
+procedure TTestAUseSchreiben.TestUeberschreibtVorhandeneDatei;
+begin
+  FACodeVb := 3;
+  FACodeUse[1] := True;
+  FACodeUse[2] := False;
+  FACodeUse[3] := True;
+  Ausfuehren(FServerPath);
+  PruefeDateiInhalt(DateiPfad(FServerPath, 5),
+    [FlagTrue, FlagFalse, FlagTrue]);
+
+  FACodeVb := 1;
+  FACodeUse[1] := False;
+  Ausfuehren(FServerPath);
+
+  PruefeDateiInhalt(DateiPfad(FServerPath, 5), [FlagFalse]);
+end;
+
+procedure TTestAUseSchreiben.TestLegalerSektorErhaeltVorhandeneDatei;
+begin
+  FACodeVb := 2;
+  FACodeUse[1] := True;
+  FACodeUse[2] := False;
+  Ausfuehren(FServerPath);
+  PruefeDateiInhalt(DateiPfad(FServerPath, 5), [FlagTrue, FlagFalse]);
+
+  FSektor := 4;
+  FACodeVb := 1;
+  FACodeUse[1] := False;
+  Ausfuehren(FServerPath);
+
+  PruefeDateiInhalt(DateiPfad(FServerPath, 5), [FlagTrue, FlagFalse]);
+  AssertFalse('Keine Sektor-6-Datei', DateiExistiert(DateiPfad(FServerPath, 6)));
+  AssertFalse('Keine Sektor-7-Datei', DateiExistiert(DateiPfad(FServerPath, 7)));
+  AssertFalse('Keine BServer-Datei', DateiExistiert(DateiPfad(FBServerPath, 5)));
+end;
+
+procedure TTestAUseSchreiben.TestSchreibtAuchAufBServer;
+begin
+  FBServerDa := True;
+  FSektor := 6;
+  FACodeVb := 3;
+  FACodeUse[1] := True;
+  FACodeUse[2] := False;
+  FACodeUse[3] := True;
+
+  Ausfuehren(FServerPath);
+
+  PruefeDateiInhalt(DateiPfad(FServerPath, 6),
+    [FlagTrue, FlagFalse, FlagTrue]);
+  PruefeDateiInhalt(DateiPfad(FBServerPath, 6),
+    [FlagTrue, FlagFalse, FlagTrue]);
+  AssertFalse('Keine BServer-Datei fuer Sektor 5',
+    DateiExistiert(DateiPfad(FBServerPath, 5)));
+  AssertFalse('Keine BServer-Datei fuer Sektor 7',
+    DateiExistiert(DateiPfad(FBServerPath, 7)));
 end;
 
 initialization
