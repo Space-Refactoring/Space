@@ -39,6 +39,8 @@ type
     procedure TestUeberschreibtVorhandeneDatei;
     procedure TestLegalerSektorErhaeltVorhandeneDatei;
     procedure TestSchreibtAuchAufBServer;
+    procedure TestIgnoriertSektorGroesser7;
+    procedure TestUngueltigerServerPfadWirftKeinenFehlerUndSchreibtBServer;
   end;
 
 implementation
@@ -199,6 +201,7 @@ begin
   AlterBServerDa := clientunit.BServerDa;
   AlterSektor := clientunit.Sektor;
   AlterACodeVb := clientunit.A_Code_vb;
+  AlterACodeUse := Default(TACodeUseArray);
   for CodeIndex := Low(clientunit.ACodeUse) to High(clientunit.ACodeUse) do
     AlterACodeUse[CodeIndex] := clientunit.ACodeUse[CodeIndex];
   try
@@ -371,6 +374,42 @@ begin
     DateiExistiert(DateiPfad(FBServerPath, 5)));
   AssertFalse('Keine BServer-Datei fuer Sektor 7',
     DateiExistiert(DateiPfad(FBServerPath, 7)));
+end;
+
+procedure TTestAUseSchreiben.TestIgnoriertSektorGroesser7;
+var
+  SektorNr: Byte;
+begin
+  FSektor := 8;
+  FBServerDa := False;
+  FACodeVb := 2;
+  FACodeUse[1] := True;
+  FACodeUse[2] := True;
+
+  Ausfuehren(FServerPath);
+
+  for SektorNr := MinIllegalerSektor to MaxIllegalerSektor do
+  begin
+    AssertFalse(DateiExistiert(DateiPfad(FServerPath, SektorNr)));
+    AssertFalse(DateiExistiert(DateiPfad(FBServerPath, SektorNr)));
+  end;
+end;
+
+procedure TTestAUseSchreiben.TestUngueltigerServerPfadWirftKeinenFehlerUndSchreibtBServer;
+var
+  UngueltigerPfad: string;
+begin
+  UngueltigerPfad := PfadVerbinden(FTempDir, 'nicht_vorhanden');
+  FSektor := 5;
+  FBServerDa := True;
+  FACodeVb := 2;
+  FACodeUse[1] := True;
+  FACodeUse[2] := False;
+
+  Ausfuehren(UngueltigerPfad);
+
+  AssertFalse(DateiExistiert(DateiPfad(UngueltigerPfad, 5)));
+  PruefeDateiInhalt(DateiPfad(FBServerPath, 5), [FlagTrue, FlagFalse]);
 end;
 
 initialization
