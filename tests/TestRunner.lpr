@@ -7,7 +7,8 @@ uses
   Forms,
   consoletestrunner,
   TestPolizei,
-  DatleTest;
+  DatleTest,
+  TestEreignLesen;
 
 var
   Application: TTestRunner;
