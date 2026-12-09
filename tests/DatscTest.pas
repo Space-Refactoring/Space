@@ -1,4 +1,4 @@
-unit DatscTest;
+﻿unit DatscTest;
 
 {$mode objfpc}{$H+}
 
@@ -12,10 +12,10 @@ type
   private
     FRoot, FPrimary, FSecondary: string;
     function DataText: string;
-    function ReadText(const AFile: string): string;
-    procedure WriteText(const AFile, AText: string);
-    function PrimaryFile(const AName: string): string;
-    function SecondaryFile(const AName: string): string;
+    function ReadText (const AFile: string): string;
+    procedure WriteText (const AFile, AText: string);
+    function PrimaryFile (const AName: string): string;
+    function SecondaryFile (const AName: string): string;
   protected
     procedure SetUp; override;
     procedure TearDown; override;
@@ -34,12 +34,12 @@ type
 
 implementation
 
-function TDatscTest.PrimaryFile(const AName: string): string;
+function TDatscTest.PrimaryFile (const AName: string): string;
 begin
   Result := FPrimary + '\' + AName;
 end;
 
-function TDatscTest.SecondaryFile(const AName: string): string;
+function TDatscTest.SecondaryFile (const AName: string): string;
 begin
   Result := FSecondary + '\' + AName;
 end;
@@ -70,7 +70,7 @@ begin
   end;
 end;
 
-function TDatscTest.ReadText(const AFile: string): string;
+function TDatscTest.ReadText (const AFile: string): string;
 var
   Lines: TStringList;
 begin
@@ -83,7 +83,7 @@ begin
   end;
 end;
 
-procedure TDatscTest.WriteText(const AFile, AText: string);
+procedure TDatscTest.WriteText (const AFile, AText: string);
 var
   Lines: TStringList;
 begin
@@ -141,7 +141,7 @@ procedure TDatscTest.CreatesLogWithInitialSeparator;
 begin
   AssertEquals('Rueckgabewert', 1, Integer(datsc));
   AssertEquals('Neues Log', '----------------------' + LineEnding + DataText,
-    ReadText(PrimaryFile('Log_42.txt')));
+  ReadText(PrimaryFile('Log_42.txt')));
 end;
 
 procedure TDatscTest.AppendsSectorEntryToExistingLog;
@@ -149,8 +149,8 @@ begin
   WriteText(PrimaryFile('Log_42.txt'), 'alter Eintrag' + LineEnding);
   AssertEquals('Rueckgabewert', 1, Integer(datsc));
   AssertEquals('Bestehendes Log bleibt erhalten',
-    'alter Eintrag' + LineEnding + '----- Sektor:5 ------' + LineEnding + DataText,
-    ReadText(PrimaryFile('Log_42.txt')));
+  'alter Eintrag' + LineEnding + '----- Sektor:5 ------' + LineEnding + DataText,
+  ReadText(PrimaryFile('Log_42.txt')));
 end;
 
 procedure TDatscTest.OverwritesExistingDataFile;
@@ -191,7 +191,7 @@ begin
   AssertEquals('Zweiter Datensatz', DataText, ReadText(SecondaryFile('Dat_42.txt')));
   AssertEquals('Zweite Info', DataText, ReadText(SecondaryFile('info\Dat_42.txt')));
   AssertEquals('Zweites neues Log', '----------------------' + LineEnding + DataText,
-    ReadText(SecondaryFile('Log_42.txt')));
+  ReadText(SecondaryFile('Log_42.txt')));
 end;
 
 procedure TDatscTest.SecondaryFailureDoesNotChangeReturnValue;
@@ -199,10 +199,10 @@ begin
   BServerDa := True;
   BServerPath := FRoot + '\missing';
   AssertEquals('Fehler des zweiten Servers bleibt im Ergebnis unsichtbar',
-    1, Integer(datsc));
+  1, Integer(datsc));
   AssertTrue('Erster Server schreibt trotzdem', FileExists(PrimaryFile('Dat_42.txt')));
   AssertFalse('Zweiter Server schreibt keine Datei',
-    FileExists(BServerPath + '\Dat_42.txt'));
+  FileExists(BServerPath + '\Dat_42.txt'));
 end;
 
 initialization
