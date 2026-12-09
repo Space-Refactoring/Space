@@ -11,12 +11,12 @@
             <Filename Value="/tmp/build/TestRunner"/>
           </Target>
           <SearchPaths>
-            <OtherUnitFiles Value=".."/>
+            <OtherUnitFiles Value="../client"/>
+            <OtherUnitFiles Value="../Auswertung"/>
+            <OtherUnitFiles Value="../Upgrade"/>
+            <OtherUnitFiles Value="../Polizei"/>
             <UnitOutputDirectory Value="/tmp/build/lib"/>
           </SearchPaths>
-          <Other>
-            <CustomOptions Value="-dAUSESCHREIBEN_TEST"/>
-          </Other>
         </CompilerOptions>
       </Item2>
     </BuildModes>
@@ -38,11 +38,8 @@
       <Filename Value="lib/TestRunner"/>
     </Target>
     <SearchPaths>
-      <OtherUnitFiles Value=".."/>
+      <OtherUnitFiles Value="..;../client"/>
       <UnitOutputDirectory Value="lib/$(TargetCPU)-$(TargetOS)"/>
     </SearchPaths>
-    <Other>
-      <CustomOptions Value="-dAUSESCHREIBEN_TEST"/>
-    </Other>
   </CompilerOptions>
 </CONFIG>

@@ -1,4 +1,4 @@
-program TestRunner;
+﻿program TestRunner;
 
 {$mode objfpc}{$H+}
 

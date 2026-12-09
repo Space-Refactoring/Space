@@ -39,7 +39,7 @@ type
 implementation
 
 uses
-  Classes, testregistry, Windows, Unit1;
+  Classes, testregistry, Windows, clientunit;
 
 const
   FlagTrue = 'true';
@@ -181,18 +181,40 @@ end;
 
 procedure TTestAUseSchreiben.Ausfuehren(const AServerPath: string);
 var
-  Konfig: TAUseTestConfig;
+  AlterServerPath: string;
+  AlterBServerPath: string;
+  AlterBServerDa: Boolean;
+  AlterSektor: Byte;
+  AlterACodeVb: Integer;
+  AlterACodeUse: TACodeUseArray;
   CodeIndex: Integer;
 begin
-  Konfig := Default(TAUseTestConfig);
-  Konfig.ServerPath := AServerPath;
-  Konfig.BServerPath := FBServerPath;
-  Konfig.BServerDa := FBServerDa;
-  Konfig.Sektor := FSektor;
-  Konfig.ACodeVb := FACodeVb;
-  for CodeIndex := Low(FACodeUse) to High(FACodeUse) do
-    Konfig.ACodeUse[CodeIndex] := FACodeUse[CodeIndex];
-  Unit1.AUseSchreibenFuerTest(Konfig);
+  AlterServerPath := clientunit.ServerPath;
+  AlterBServerPath := clientunit.BServerPath;
+  AlterBServerDa := clientunit.BServerDa;
+  AlterSektor := clientunit.Sektor;
+  AlterACodeVb := clientunit.A_Code_vb;
+  for CodeIndex := Low(clientunit.ACodeUse) to High(clientunit.ACodeUse) do
+    AlterACodeUse[CodeIndex] := clientunit.ACodeUse[CodeIndex];
+  try
+    clientunit.ServerPath := AServerPath;
+    clientunit.BServerPath := FBServerPath;
+    clientunit.BServerDa := FBServerDa;
+    clientunit.Sektor := FSektor;
+    clientunit.A_Code_vb := FACodeVb;
+    for CodeIndex := Low(FACodeUse) to High(FACodeUse) do
+      clientunit.ACodeUse[CodeIndex] := FACodeUse[CodeIndex];
+
+    clientunit.AUseSchreiben;
+  finally
+    clientunit.ServerPath := AlterServerPath;
+    clientunit.BServerPath := AlterBServerPath;
+    clientunit.BServerDa := AlterBServerDa;
+    clientunit.Sektor := AlterSektor;
+    clientunit.A_Code_vb := AlterACodeVb;
+    for CodeIndex := Low(clientunit.ACodeUse) to High(clientunit.ACodeUse) do
+      clientunit.ACodeUse[CodeIndex] := AlterACodeUse[CodeIndex];
+  end;
 end;
 
 function TTestAUseSchreiben.DateiPfad(const ABasisPfad: string;

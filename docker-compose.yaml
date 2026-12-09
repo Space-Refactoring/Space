@@ -18,11 +18,10 @@ services:
       - --os=win32
       - --cpu=i386
       - --ws=win32
-      - space.lpr
       - Upgrade/upgrade.lpr
       - Polizei/polizei.lpr
-      - CodeAg/CodeAg.lpr
-      - Auswertung/project1.lpr
+      - Auswertung/auswertung.lpr
+      - client/space.lpr
 
   tester:
     build: *wine-build
