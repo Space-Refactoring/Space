@@ -11,12 +11,9 @@
             <Filename Value="/tmp/build/TestRunner"/>
           </Target>
           <SearchPaths>
-            <OtherUnitFiles Value="../client"/>
-            <OtherUnitFiles Value="../Auswertung"/>
-            <OtherUnitFiles Value="../Upgrade"/>
-            <OtherUnitFiles Value="../Polizei"/>
-            <UnitOutputDirectory Value="/tmp/build/lib"/>
-          </SearchPaths>
+  	    <OtherUnitFiles Value="../client;../Auswertung;../Upgrade;../Polizei"/>
+  	    <UnitOutputDirectory Value="/tmp/build/lib"/>
+	  </SearchPaths>
         </CompilerOptions>
       </Item2>
     </BuildModes>
@@ -25,11 +22,15 @@
         <PackageName Value="LCL"/>
       </Item1>
     </RequiredPackages>
-    <Units Count="1">
+    <Units Count="2">
       <Unit0>
         <Filename Value="TestRunner.lpr"/>
         <IsPartOfProject Value="True"/>
       </Unit0>
+      <Unit1>
+        <Filename Value="TestSchiffsWerft.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit1>
     </Units>
   </ProjectOptions>
   <CompilerOptions>
@@ -39,6 +40,7 @@
     </Target>
     <SearchPaths>
       <OtherUnitFiles Value=".."/>
+      <OtherUnitFiles Value="../Upgrade"/>
       <UnitOutputDirectory Value="lib/$(TargetCPU)-$(TargetOS)"/>
     </SearchPaths>
   </CompilerOptions>
