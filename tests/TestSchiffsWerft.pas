@@ -1,3 +1,4 @@
+
 unit TestSchiffsWerft;
 
 {$mode objfpc}{$H+}
@@ -5,7 +6,7 @@ unit TestSchiffsWerft;
 interface
 
 uses
-  Classes, SysUtils, Forms, StdCtrls, fpcunit, testregistry, upgradeunit;
+  fpcunit;
 
 type
   TTestSchiffsWerft = class(TTestCase)
@@ -34,6 +35,9 @@ type
 
 implementation
 
+uses
+  Classes, SysUtils, Forms, StdCtrls, testregistry, upgradeunit;
+
 procedure TTestSchiffsWerft.SetUp;
 begin
   inherited SetUp;
@@ -47,7 +51,7 @@ begin
 
   ForceDirectories(FServerPath);
   ForceDirectories(FServerPath + '\info');
-  
+
   ServerPath := FServerPath;
   Preis := 10000;
   Zeit := 0;
@@ -192,25 +196,25 @@ end;
 
 procedure TTestSchiffsWerft.ErfolgreichesUpgradeSchreibtSchiffsdaten;
 var
-  F: TextFile;
-  S: string;
+  DataFile: TextFile;
+  DataLine: string;
 begin
   SchiffsWerft;
   AssertTrue('Datendatei wurde angelegt',
     FileExists(FServerPath + '\Dat_123.txt'));
-  AssignFile(F, FServerPath + '\Dat_123.txt');
-  Reset(F);
+  AssignFile(DataFile, FServerPath + '\Dat_123.txt');
+  Reset(DataFile);
   try
-    ReadLn(F, S);
-    AssertEquals('Erster Datensatz ist Captain-Label', 'Captain', S);
-    ReadLn(F, S);
-    AssertEquals('Captain wird gespeichert', 'TestCaptain', S);
-    ReadLn(F, S);
-    AssertEquals('Schiffstyp-Label', 'Raumschiff', S);
-    ReadLn(F, S);
-    AssertEquals('Neuer Typ wird gespeichert', '2', S);
+    ReadLn(DataFile, DataLine);
+    AssertEquals('Erster Datensatz ist Captain-Label', 'Captain', DataLine);
+    ReadLn(DataFile, DataLine);
+    AssertEquals('Captain wird gespeichert', 'TestCaptain', DataLine);
+    ReadLn(DataFile, DataLine);
+    AssertEquals('Schiffstyp-Label', 'Raumschiff', DataLine);
+    ReadLn(DataFile, DataLine);
+    AssertEquals('Neuer Typ wird gespeichert', '2', DataLine);
   finally
-    CloseFile(F);
+    CloseFile(DataFile);
   end;
 end;
 
