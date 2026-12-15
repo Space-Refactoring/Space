@@ -7,7 +7,8 @@ uses
   Forms,
   consoletestrunner,
   TestHelloWorld,
-  TestPolizei;
+  TestPolizei,
+  PolizeiDatscTest;
 
 var
   Application: TTestRunner;
