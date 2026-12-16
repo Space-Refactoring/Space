@@ -15,6 +15,6 @@ uses
 begin
   RequireDerivedFormResource := True;
   Application.Initialize;
-  Application.CreateForm(TForm1, Form1);
+  Application.CreateForm(TAuswertungForm1, AuswertungForm1);
   Application.Run;
 end.
