@@ -16,8 +16,19 @@ type
 		FPreviousBAuftr: array[1..1500] of auftr;
 		FPreviousAAuftrVb: Integer;
 		FPreviousBAuftrVb: Integer;
+		FPreviousWAuftr: array[1..4] of wauftr;
+		FPreviousWAktiv: Integer;
+		FPreviousWMax: Integer;
 
-		function AuftraegeSindGleich(A: auftr; B: wauftr): Boolean;
+		function AuftraegeSindGleich(Auftrag_A: auftr; Auftrag_B: wauftr): Boolean;
+		procedure SetzeAuftrag(
+			var Auftrag: auftr;
+			StartSektor: Integer;
+			StartOrt: string;
+			ZielSektor: Integer;
+			ZielOrt: string;
+			Ladung: string;
+			Lohn: Integer);
 
 	protected
     procedure SetUp; override;
@@ -48,6 +59,9 @@ begin
   FPreviousBAuftr := B_Auftr;
   FPreviousAAuftrVb := A_Auftr_vb;
   FPreviousBAuftrVb := B_Auftr_vb;
+	FPreviousWAuftr := W_Auftr;
+	FPreviousWAktiv := W_Aktiv;
+	FPreviousWMax := W_Max;
 
   // Variablen zuruecksetzen
   FillChar(Schiff, SizeOf(Schiff), 0);
@@ -64,113 +78,19 @@ begin
 
 	RandSeed := 12345;
 
-	with A_Auftr[1] do begin
-		startsek := 10;
-		startort := 'Spaceport A';
-		zielsek := 30;
-		zielort := 'Spaceport B';
-		ladung := 'Gold';
-		lohn := 100;
-	end;
+	SetzeAuftrag(A_Auftr[1], 10, 'Spaceport A', 30, 'Spaceport B', 'Gold', 100);
+	SetzeAuftrag(A_Auftr[2], 11, 'Spaceport E', 31, 'Spaceport F', 'Platin', 300);
+	SetzeAuftrag(A_Auftr[3], 12, 'Spaceport G', 32, 'Spaceport H', 'Diamanten', 400);
+	SetzeAuftrag(A_Auftr[4], 13, 'Spaceport I', 33, 'Spaceport J', 'Uran', 500);
+	SetzeAuftrag(A_Auftr[5], 14, 'Spaceport Q', 34, 'Spaceport R', 'Silber', 600);
+	SetzeAuftrag(A_Auftr[6], 15, 'Spaceport S', 35, 'Spaceport T', 'Kristalle', 700);
 
-	with A_Auftr[2] do begin
-		startsek := 11;
-		startort := 'Spaceport E';
-		zielsek := 31;
-		zielort := 'Spaceport F';
-		ladung := 'Platin';
-		lohn := 300;
-	end;
-
-	with A_Auftr[3] do begin
-		startsek := 12;
-		startort := 'Spaceport G';
-		zielsek := 32;
-		zielort := 'Spaceport H';
-		ladung := 'Diamanten';
-		lohn := 400;
-	end;
-
-	with A_Auftr[4] do begin
-		startsek := 13;
-		startort := 'Spaceport I';
-		zielsek := 33;
-		zielort := 'Spaceport J';
-		ladung := 'Uran';
-		lohn := 500;
-	end;
-
-	with A_Auftr[5] do begin
-		startsek := 14;
-		startort := 'Spaceport Q';
-		zielsek := 34;
-		zielort := 'Spaceport R';
-		ladung := 'Silber';
-		lohn := 600;
-	end;
-
-	with A_Auftr[6] do begin
-		startsek := 15;
-		startort := 'Spaceport S';
-		zielsek := 35;
-		zielort := 'Spaceport T';
-		ladung := 'Kristalle';
-		lohn := 700;
-	end;
-
-	with B_Auftr[1] do begin
-		startsek := 20;
-		startort := 'Spaceport C';
-		zielsek := 40;
-		zielort := 'Spaceport D';
-		ladung := 'Munition';
-		lohn := 200;
-	end;
-
-	with B_Auftr[2] do begin
-		startsek := 21;
-		startort := 'Spaceport K';
-		zielsek := 41;
-		zielort := 'Spaceport L';
-		ladung := 'Treibstoff';
-		lohn := 300;
-	end;
-
-	with B_Auftr[3] do begin
-		startsek := 22;
-		startort := 'Spaceport M';
-		zielsek := 42;
-		zielort := 'Spaceport N';
-		ladung := 'Technik';
-		lohn := 400;
-	end;
-
-	with B_Auftr[4] do begin
-		startsek := 23;
-		startort := 'Spaceport O';
-		zielsek := 43;
-		zielort := 'Spaceport P';
-		ladung := 'Medikamente';
-		lohn := 500;
-	end;
-
-	with B_Auftr[5] do begin
-		startsek := 24;
-		startort := 'Spaceport U';
-		zielsek := 44;
-		zielort := 'Spaceport V';
-		ladung := 'Elektronik';
-		lohn := 600;
-	end;
-
-	with B_Auftr[6] do begin
-		startsek := 25;
-		startort := 'Spaceport W';
-		zielsek := 45;
-		zielort := 'Spaceport X';
-		ladung := 'Nahrung';
-		lohn := 700;
-	end;
+	SetzeAuftrag(B_Auftr[1], 20, 'Spaceport C', 40, 'Spaceport D', 'Munition', 200);
+	SetzeAuftrag(B_Auftr[2], 21, 'Spaceport K', 41, 'Spaceport L', 'Treibstoff', 300);
+	SetzeAuftrag(B_Auftr[3], 22, 'Spaceport M', 42, 'Spaceport N', 'Technik', 400);
+	SetzeAuftrag(B_Auftr[4], 23, 'Spaceport O', 43, 'Spaceport P', 'Medikamente', 500);
+	SetzeAuftrag(B_Auftr[5], 24, 'Spaceport U', 44, 'Spaceport V', 'Elektronik', 600);
+	SetzeAuftrag(B_Auftr[6], 25, 'Spaceport W', 45, 'Spaceport X', 'Nahrung', 700);
 end;
 
 procedure TTestAuftrSuchen.TearDown;
@@ -180,72 +100,92 @@ begin
   B_Auftr := FPreviousBAuftr;
   A_Auftr_vb := FPreviousAAuftrVb;
   B_Auftr_vb := FPreviousBAuftrVb;
+	W_Auftr := FPreviousWAuftr;
+	W_Aktiv := FPreviousWAktiv;
+	W_Max := FPreviousWMax;
 
   inherited TearDown;
 end;
 
-function TTestAuftrSuchen.AuftraegeSindGleich(A: auftr; B: wauftr): Boolean;
+function TTestAuftrSuchen.AuftraegeSindGleich(Auftrag_A: auftr; Auftrag_B: wauftr): Boolean;
 begin
 	Result :=
-		(A.startsek = B.startsek) and
-		(A.startort = B.startort) and
-		(A.zielsek = B.zielsek) and
-		(A.zielort = B.zielort) and
-		(A.ladung = B.ladung) and
-		(A.lohn = B.lohn);
+		(Auftrag_A.startsek = Auftrag_B.startsek) and
+		(Auftrag_A.startort = Auftrag_B.startort) and
+		(Auftrag_A.zielsek = Auftrag_B.zielsek) and
+		(Auftrag_A.zielort = Auftrag_B.zielort) and
+		(Auftrag_A.ladung = Auftrag_B.ladung) and
+		(Auftrag_A.lohn = Auftrag_B.lohn);
+end;
+
+procedure TTestAuftrSuchen.SetzeAuftrag(
+  var Auftrag: auftr;
+  StartSektor: Integer;
+  StartOrt: string;
+  ZielSektor: Integer;
+  ZielOrt: string;
+  Ladung: string;
+  Lohn: Integer);
+begin
+  Auftrag.startsek := StartSektor;
+  Auftrag.startort := StartOrt;
+  Auftrag.zielsek := ZielSektor;
+  Auftrag.zielort := ZielOrt;
+  Auftrag.ladung := Ladung;
+  Auftrag.lohn := Lohn;
 end;
 
 procedure TTestAuftrSuchen.TestSchifftyp1;
 var
-	i, Nr: Integer;
+	I, Auftrag_Nr: Integer;
 begin
-	schiff.typ := '1';
+	Schiff.Typ := '1';
 
 	AuftrSuchen;
 
-	for i := 1 to 4 do
+	for I := 1 to 4 do
 	begin
-		Nr := W_Auftr[i].nr;
+		Auftrag_Nr := W_Auftr[I].nr;
 		AssertTrue('Auftrage muessen aus Liste A gewaehlt werden',
-			AuftraegeSindGleich(A_Auftr[Nr], W_Auftr[i]));
+			AuftraegeSindGleich(A_Auftr[Auftrag_Nr], W_Auftr[I]));
 	end;
 end;
 
 procedure TTestAuftrSuchen.TestSchifftyp2;
 var
-	i, Nr: Integer;
+	I, Auftrag_Nr: Integer;
 begin
-	schiff.typ := '2';
+	Schiff.Typ := '2';
 
 	AuftrSuchen;
 
-	for i := 1 to 4 do
+	for I := 1 to 4 do
 	begin
-		Nr := W_Auftr[i].nr;
+		Auftrag_Nr := W_Auftr[I].nr;
 		AssertTrue('Auftrage muessen aus Liste B gewaehlt werden',
-			AuftraegeSindGleich(B_Auftr[Nr], W_Auftr[i]));
+			AuftraegeSindGleich(B_Auftr[Auftrag_Nr], W_Auftr[I]));
 	end;
 end;
 
 procedure TTestAuftrSuchen.TestLeererSchiffstyp;
 var
-	i, Nr: Integer;
+	I, Auftrag_Nr: Integer;
 begin
-	schiff.typ := '';
+	Schiff.Typ := '';
 
 	AuftrSuchen;
 
-	for i := 1 to 4 do
+	for I := 1 to 4 do
 	begin
-		Nr := W_Auftr[i].nr;
+		Auftrag_Nr := W_Auftr[I].nr;
 		AssertTrue('Auftrage muessen aus Liste B gewaehlt werden',
-			AuftraegeSindGleich(B_Auftr[Nr], W_Auftr[i]));
+			AuftraegeSindGleich(B_Auftr[Auftrag_Nr], W_Auftr[I]));
 	end;
 end;
 
 procedure TTestAuftrSuchen.TestAktiverAuftrag;
 begin
-	schiff.typ := '2';
+	Schiff.Typ := '2';
 
 	AuftrSuchen;
 
@@ -255,7 +195,7 @@ end;
 
 procedure TTestAuftrSuchen.TestMaximaleAuftragsanzahl;
 begin
-	schiff.typ := '2';
+	Schiff.Typ := '2';
 
 	AuftrSuchen;
 
@@ -265,70 +205,70 @@ end;
 
 procedure TTestAuftrSuchen.TestEinAuftragVerfuegbar;
 var
-	i: Integer;
+	I: Integer;
 begin
 	A_Auftr_vb := 2;
 
 	AuftrSuchen;
 
-	for i := 1 to 4 do
+	for I := 1 to 4 do
 	begin
 		AssertEquals('Es muss Auftrag 1 ausgewaehlt werden',
-    	1, W_Auftr[i].nr);
+    	1, W_Auftr[I].nr);
 	end;
 end;
 
 procedure TTestAuftrSuchen.TestVierAuftraegeVerfuegbar;
 var
-	i, Nr: Integer;
+	I, Auftrag_Nr: Integer;
 begin
 	A_Auftr_vb := 5;
 
 	AuftrSuchen;
 
-	for i := 1 to 4 do
+	for I := 1 to 4 do
 	begin
-		Nr := W_Auftr[i].nr;
+		Auftrag_Nr := W_Auftr[I].nr;
 		AssertTrue('Auftragsnummer muss zwischen 1 und 4 liegen',
-			(Nr >= 1) and (Nr <= 4));
+			(Auftrag_Nr >= 1) and (Auftrag_Nr <= 4));
 	end;
 end;
 
 procedure TTestAuftrSuchen.TestLeererAuftrag;
 var
-	i: Integer;
+	I: Integer;
 begin
 	A_Auftr_vb := 2;
 	FillChar(A_Auftr[1], SizeOf(A_Auftr[1]), 0);
 
 	AuftrSuchen;
 
-	for i := 1 to 4 do
+	for I := 1 to 4 do
 	begin
 		AssertTrue('Leerer Auftrag muss unveraendert uebernommen werden',
-			AuftraegeSindGleich(A_Auftr[1], W_Auftr[i]));
+			AuftraegeSindGleich(A_Auftr[1], W_Auftr[I]));
 	end;
 end;
 
 procedure TTestAuftrSuchen.TestNegativerLohn;
 var
-	i: Integer;
+	I: Integer;
 begin
 	A_Auftr_vb := 2;
   A_Auftr[1].lohn := -5000;
 
 	AuftrSuchen;
 
-	for i := 1 to 4 do
+	for I := 1 to 4 do
 	begin
 		AssertEquals('Negativer Lohn muss unveraendert übernommen werden',
-			-5000, W_Auftr[i].lohn);
+			-5000, W_Auftr[I].lohn);
 	end;
 end;
 
 procedure TTestAuftrSuchen.TestIdentischerStartUndZielort;
 var
-	i: Integer;
+	I: Integer;
 begin
 	A_Auftr_vb := 2;
   A_Auftr[1].startsek := 10;
@@ -338,15 +278,15 @@ begin
 
 	AuftrSuchen;
 
-	for i := 1 to 4 do
+	for I := 1 to 4 do
 	begin
 		AssertEquals('Zielort muss identisch zum Startort sein',
-			W_Auftr[i].startort,
-			W_Auftr[i].zielort);
+			W_Auftr[I].startort,
+			W_Auftr[I].zielort);
 
 		AssertEquals('Startsektor muss identisch zum Zielsektor sein',
-			W_Auftr[i].startsek,
-			W_Auftr[i].zielsek);
+			W_Auftr[I].startsek,
+			W_Auftr[I].zielsek);
 	end;
 end;
 
