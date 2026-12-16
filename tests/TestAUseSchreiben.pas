@@ -36,9 +36,11 @@ type
     procedure TestSchreibtSektor7Datei;
     procedure TestOhneCodesErzeugtLeereDatei;
     procedure TestSchreibtNurKonfigurierteAnzahl;
+    procedure TestSchreibtAlle500Codes;
     procedure TestUeberschreibtVorhandeneDatei;
     procedure TestLegalerSektorErhaeltVorhandeneDatei;
     procedure TestSchreibtAuchAufBServer;
+    procedure TestSchreibtSektor7AufBServer;
     procedure TestIgnoriertSektorGroesser7;
     procedure TestUngueltigerServerPfadWirftKeinenFehlerUndSchreibtBServer;
   end;
@@ -319,6 +321,28 @@ begin
   PruefeDateiInhalt(DateiPfad(FServerPath, 5), [FlagFalse, FlagTrue]);
 end;
 
+procedure TTestAUseSchreiben.TestSchreibtAlle500Codes;
+var
+  Erwartet: array[1..500] of string;
+  Index: Integer;
+begin
+  FACodeVb := 500;
+  for Index := 1 to FACodeVb do
+  begin
+    FACodeUse[Index] := Odd(Index);
+    if Odd(Index) then
+      Erwartet[Index] := FlagTrue
+    else
+      Erwartet[Index] := FlagFalse;
+  end;
+  FACodeUse[500] := True;
+  Erwartet[500] := FlagTrue;
+
+  Ausfuehren(FServerPath);
+
+  PruefeDateiInhalt(DateiPfad(FServerPath, 5), Erwartet);
+end;
+
 procedure TTestAUseSchreiben.TestUeberschreibtVorhandeneDatei;
 begin
   FACodeVb := 3;
@@ -374,6 +398,25 @@ begin
     DateiExistiert(DateiPfad(FBServerPath, 5)));
   AssertFalse('Keine BServer-Datei fuer Sektor 7',
     DateiExistiert(DateiPfad(FBServerPath, 7)));
+end;
+
+procedure TTestAUseSchreiben.TestSchreibtSektor7AufBServer;
+begin
+  FSektor := 7;
+  FBServerDa := True;
+  FACodeVb := 3;
+  FACodeUse[1] := False;
+  FACodeUse[2] := True;
+  FACodeUse[3] := True;
+
+  Ausfuehren(FServerPath);
+
+  PruefeDateiInhalt(DateiPfad(FBServerPath, 7),
+    [FlagFalse, FlagTrue, FlagTrue]);
+  AssertFalse('Keine BServer-Datei fuer Sektor 5',
+    DateiExistiert(DateiPfad(FBServerPath, 5)));
+  AssertFalse('Keine BServer-Datei fuer Sektor 6',
+    DateiExistiert(DateiPfad(FBServerPath, 6)));
 end;
 
 procedure TTestAUseSchreiben.TestIgnoriertSektorGroesser7;
