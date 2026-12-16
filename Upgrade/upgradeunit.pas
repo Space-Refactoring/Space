@@ -10,9 +10,9 @@ uses
 
 type
 
-  { TForm1 }
+  { TUpgradeForm1 }
 
-  TForm1 = class(TForm)
+  TUpgradeForm1 = class(TForm)
     Image1: TImage;
     Memo1: TMemo;
     Timer1: TTimer;
@@ -27,7 +27,7 @@ type
   end;
 
 var
-  Form1: TForm1;
+  UpgradeForm1: TUpgradeForm1;
 
 type
   str10 = string[10];
@@ -263,12 +263,12 @@ var
   i: integer;
 begin
   erg := 0;
-  Form1.Memo1.Text := 'Schiffswerft Andromeda';
-  Form1.Memo1.Lines.Add('');
+  UpgradeForm1.Memo1.Text := 'Schiffswerft Andromeda';
+  UpgradeForm1.Memo1.Lines.Add('');
   Zeit := 3;
-  Form1.Memo1.Visible := true;
-  Form1.Memo1.Lines.Add('Guten Tag Captain ' + Schiff.Captain);
-  Form1.Memo1.Lines.Add('');
+  UpgradeForm1.Memo1.Visible := true;
+  UpgradeForm1.Memo1.Lines.Add('Guten Tag Captain ' + Schiff.Captain);
+  UpgradeForm1.Memo1.Lines.Add('');
   if (schiff.typ = '1') then
   begin                                            //? Schiffstyp 1
     if (Schiff.Guthaben >= Preis) then
@@ -284,30 +284,30 @@ begin
           Schiff.Illegal := 0;
           Schiff.LadIlleg := 'nein';
           erg := datsc;                                                                   //  Serverdatei schreiben
-          if (erg = 1) then Form1.Memo1.Lines.Add('Ihr Schiff wurde auf den Typ 2 erweitert')//? OK
+          if (erg = 1) then UpgradeForm1.Memo1.Lines.Add('Ihr Schiff wurde auf den Typ 2 erweitert')//? OK
           //  Anzeige
           else begin                                              //N OK
             Application.MessageBox('Netzwerkfehler: Mitarbeiter verständigen', '', 0);     //  Anzeige
           end;                                                        //E if: ok
         end
         else begin
-          Form1.Memo1.Lines.Add('Bitte erledigen Sie erst den Auftrag');        //  Anzeige
+          UpgradeForm1.Memo1.Lines.Add('Bitte erledigen Sie erst den Auftrag');        //  Anzeige
         end;
       end
       else begin
-        Form1.Memo1.Lines.Add('Das Schiff muß leer sein');        //  Anzeige
+        UpgradeForm1.Memo1.Lines.Add('Das Schiff muß leer sein');        //  Anzeige
       end;
     end
     else begin
-      Form1.Memo1.Lines.Add('Sie haben nicht genug Geld');     //  Anzeige
-      Form1.Memo1.Lines.Add('für diesen Auftrag');     //  Anzeige
+      UpgradeForm1.Memo1.Lines.Add('Sie haben nicht genug Geld');     //  Anzeige
+      UpgradeForm1.Memo1.Lines.Add('für diesen Auftrag');     //  Anzeige
     end;
   end
-  else Form1.Memo1.Lines.Add('Ihr Schiff ist auf dem neuesten Stand')//  Anzeige
+  else UpgradeForm1.Memo1.Lines.Add('Ihr Schiff ist auf dem neuesten Stand')//  Anzeige
   ;
-  Form1.Memo1.Lines.Add('');
-  Form1.Memo1.Lines.Add('Danke für Ihren Besuch');     //  Anzeige
-  Form1.Memo1.Lines.Add('und guten Flug');                //  Anzeige
+  UpgradeForm1.Memo1.Lines.Add('');
+  UpgradeForm1.Memo1.Lines.Add('Danke für Ihren Besuch');     //  Anzeige
+  UpgradeForm1.Memo1.Lines.Add('und guten Flug');                //  Anzeige
 end;
 //******************************************************************************
 procedure Tastenaw (Key: Word);
@@ -393,26 +393,26 @@ begin
   end;                                                                          //E case: Taste
 end;                                                                            //E procedure
 
-{ TForm1 }
+{ TUpgradeForm1 }
 
-procedure TForm1.FormCreate (Sender: TObject);
+procedure TUpgradeForm1.FormCreate (Sender: TObject);
 begin
   PrgPathLesen;                                                                 //  Startpfad lesen
   IniLesen;                                                                     //  Ini-File lesen
-  Form1.Image1.Picture.LoadFromFile(ProgrammPath + '\Upgrade.bmp');
+  UpgradeForm1.Image1.Picture.LoadFromFile(ProgrammPath + '\Upgrade.bmp');
 end;
 
-procedure TForm1.FormKeyDown (Sender: TObject; var Key: Word; Shift: TShiftState);
+procedure TUpgradeForm1.FormKeyDown (Sender: TObject; var Key: Word; Shift: TShiftState);
 begin
   Tastenaw(Key);                                                                     //  Tasten auswerten
 end;
 
-procedure TForm1.FormKeyPress (Sender: TObject; var Key: char);
+procedure TUpgradeForm1.FormKeyPress (Sender: TObject; var Key: char);
 begin
 
 end;
 
-procedure TForm1.Timer1Timer (Sender: TObject);
+procedure TUpgradeForm1.Timer1Timer (Sender: TObject);
 begin
   if Memo1.Visible then
     if (Zeit > 0) then dec(Zeit) else Memo1.Visible := false;
