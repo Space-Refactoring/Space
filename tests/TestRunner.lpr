@@ -1,11 +1,12 @@
-﻿program TestRunner;
+program TestRunner;
 
 {$mode objfpc}{$H+}
 
 uses
   Interfaces,
   consoletestrunner,
-  TestHelloWorld;
+  TestHelloWorld,
+  TestBUseSchreiben;
 
 var
   Application: TTestRunner;
