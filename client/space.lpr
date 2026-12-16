@@ -4,12 +4,12 @@
 
 uses
   Forms,
-  clientunit, Interfaces {Form1};
+  clientunit, Interfaces {ClientForm1};
 
 {$R *.res}
 
 begin
   Application.Initialize;
-  Application.CreateForm(TForm1, Form1);
+  Application.CreateForm(TClientForm1, ClientForm1);
   Application.Run;
 end.
