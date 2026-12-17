@@ -19,6 +19,7 @@ type
 		FPreviousWAuftr: array[1..4] of wauftr;
 		FPreviousWAktiv: Integer;
 		FPreviousWMax: Integer;
+		FPreviousRandSeed: LongInt;
 
 		function AuftraegeSindGleich(Auftrag_A: auftr; Auftrag_B: wauftr): Boolean;
 		procedure SetzeAuftrag(
@@ -62,6 +63,7 @@ begin
 	FPreviousWAuftr := W_Auftr;
 	FPreviousWAktiv := W_Aktiv;
 	FPreviousWMax := W_Max;
+	FPreviousRandSeed := RandSeed;
 
   // Variablen zuruecksetzen
   FillChar(Schiff, SizeOf(Schiff), 0);
@@ -103,6 +105,7 @@ begin
 	W_Auftr := FPreviousWAuftr;
 	W_Aktiv := FPreviousWAktiv;
 	W_Max := FPreviousWMax;
+	RandSeed := FPreviousRandSeed;
 
   inherited TearDown;
 end;
