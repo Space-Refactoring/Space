@@ -6,7 +6,7 @@ unit TestAuftrSuchen;
 interface
 
 uses
-	Classes, SysUtils, fpcunit, testregistry, clientunit;
+	Classes, fpcunit, testregistry, clientunit;
 
 type
 	TTestAuftrSuchen = class(TTestCase)
@@ -31,8 +31,8 @@ type
 			Lohn: Integer);
 
 	protected
-    procedure SetUp; override;
-    procedure TearDown; override;
+		procedure SetUp; override;
+		procedure TearDown; override;
 
 	published
 		procedure TestSchifftyp1;
