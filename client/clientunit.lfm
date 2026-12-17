@@ -1,4 +1,4 @@
-object ClientForm1: TClientForm1
+object ClientForm: TClientForm
   Left = 424
   Height = 566
   Top = 170

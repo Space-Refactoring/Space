@@ -15,6 +15,6 @@ uses
 begin
   RequireDerivedFormResource := True;
   Application.Initialize;
-  Application.CreateForm(TPolizeiForm1, PolizeiForm1);
+  Application.CreateForm(TPolizeiForm, PolizeiForm);
   Application.Run;
 end.

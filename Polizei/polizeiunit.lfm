@@ -1,4 +1,4 @@
-object PolizeiForm1: TPolizeiForm1
+object PolizeiForm: TPolizeiForm
   Left = 234
   Height = 600
   Top = 97

@@ -9,9 +9,9 @@ uses
 
 type
 
-  { TAuswertungForm1 }
+  { TAuswertungForm }
 
-  TAuswertungForm1 = class(TForm)
+  TAuswertungForm = class(TForm)
     Button1: TButton;
     Edit1: TEdit;
     Memo1: TMemo;
@@ -23,7 +23,7 @@ type
   end;
 
 var
-  AuswertungForm1: TAuswertungForm1;
+  AuswertungForm: TAuswertungForm;
 
 type
   str10 = string[10];
@@ -54,7 +54,7 @@ var
   Dlvb: byte;
   Auswertung: Ergebnis;
 
-{ TAuswertungForm1 }
+{ TAuswertungForm }
 // readonly   Read-Only file attribute   $01
 // hidden   Hidden file attribute           $02
 // sysfile   System file attribute           $04
@@ -76,7 +76,7 @@ var
   erg: byte;                               { Ergebnis: 1 = OK; ff = Fehler }
 begin
   erg := 1;                                   {  Noch kein Fehler }
-  assign(einf, AuswertungForm1.edit1.text + '\' + Dateiliste[nr]); {  Handelsdatei lesen }
+  assign(einf, AuswertungForm.edit1.text + '\' + Dateiliste[nr]); {  Handelsdatei lesen }
   {$I-}
   reset(einf);                              {  Auftragsdatei ”ffnen }
   {$I+}
@@ -116,7 +116,7 @@ begin
   datle := erg;
 end;
 //******************************************************************************
-procedure TAuswertungForm1.Button1Click (Sender: TObject);
+procedure TAuswertungForm.Button1Click (Sender: TObject);
 var
   Dir: SearchRec;
   i: byte;

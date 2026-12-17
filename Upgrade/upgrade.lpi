@@ -44,7 +44,7 @@
       <Unit1>
         <Filename Value="upgradeunit.pas"/>
         <IsPartOfProject Value="True"/>
-        <ComponentName Value="UpgradeForm1"/>
+        <ComponentName Value="UpgradeForm"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="upgradeunit"/>

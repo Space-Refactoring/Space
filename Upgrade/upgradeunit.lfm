@@ -1,4 +1,4 @@
-object UpgradeForm1: TUpgradeForm1
+object UpgradeForm: TUpgradeForm
   Left = 234
   Height = 600
   Top = 97

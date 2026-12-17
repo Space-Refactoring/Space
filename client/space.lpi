@@ -44,7 +44,7 @@
       <Unit1>
         <Filename Value="clientunit.pas"/>
         <IsPartOfProject Value="True"/>
-        <ComponentName Value="ClientForm1"/>
+        <ComponentName Value="ClientForm"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <EditorIndex Value="1"/>
