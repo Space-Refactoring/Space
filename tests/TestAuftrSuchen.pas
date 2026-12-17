@@ -206,6 +206,8 @@ begin
   4, W_Max);
 end;
 
+{Testfall für Auswahl von 0 Auftraegen (A_Auftr_vb := 1) wird ausgelassen, da bei dem wert eine Endlosschleife auftritt, siehe Issue #154}
+
 procedure TTestAuftrSuchen.TestEinAuftragVerfuegbar;
 var
   I: Integer;
