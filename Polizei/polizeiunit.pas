@@ -288,7 +288,7 @@ begin
     Form1.Edit1.Color := clRed;
     Form1.Label1.Visible := true;
     Form1.Edit1.Visible := true;
-    Form1.Edit1.SetFocus;
+    if Form1.Visible then Form1.Edit1.SetFocus;
   end
   else begin
     Form1.Memo1.Color := clGreen;
@@ -296,7 +296,7 @@ begin
     Form1.Edit1.Color := clGreen;
     Form1.Label1.Visible := true;
     Form1.Edit1.Visible := true;
-    Form1.Edit1.SetFocus;
+    if Form1.Visible then Form1.Edit1.SetFocus;
   end;
 end;
 //******************************************************************************
