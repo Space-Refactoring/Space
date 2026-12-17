@@ -36,22 +36,22 @@ type
 
 implementation
 
-uses 
+uses
   clientunit;
 
 procedure TUseLesenTest.WriteFile (const FILENAME: string; const Lines: array of string);
 
 var
   OutFile: TextFile;
-  i: Integer;
+  I: Integer;
 
 begin
   AssignFile(OutFile, IncludeTrailingPathDelimiter(FTestDir) + FILENAME);
   Rewrite(OutFile);
 
   try
-    for i := Low(lines) to High(lines) do
-      WriteLn(OutFile, lines[i]);
+    for I := Low(Lines) to High(Lines) do
+      WriteLn(OutFile, Lines[I]);
   finally
     CloseFile(OutFile);
   end;
@@ -59,12 +59,12 @@ end;
 
 procedure TUseLesenTest.CheckSektor (const SektorNum: Integer);
 var
-  prefix: string;
+  Prefix: string;
 begin
-  prefix := IntToStr(SektorNum);
+  Prefix := IntToStr(SektorNum);
 
-  WriteFile(prefix + '_CA_use.txt', ['True', 'False']);
-  WriteFile(prefix + '_CB_use.txt', ['False', 'True']);
+  WriteFile(Prefix + '_CA_use.txt', ['True', 'False']);
+  WriteFile(Prefix + '_CB_use.txt', ['False', 'True']);
 
   ServerPath := FTestDir;
   Sektor := SektorNum;
@@ -80,10 +80,10 @@ begin
   //Running Procedure
   UseLesen;
 
-  AssertTrue('A, Sektor ' + prefix + ' Zeile 1 ist True', ACodeUse[1]);
-  AssertFalse('A, Sektor ' + prefix + ' Zeile 2 ist False', ACodeUse[2]);
-  AssertFalse('B, Sektor ' + prefix + ' Zeile 1 ist False', BCodeUse[1]);
-  AssertTrue('B, Sektor ' + prefix + ' Zeile 2 ist True', BCodeUse[2]);
+  AssertTrue('A, Sektor ' + Prefix + ' Zeile 1 ist True', ACodeUse[1]);
+  AssertFalse('A, Sektor ' + Prefix + ' Zeile 2 ist False', ACodeUse[2]);
+  AssertFalse('B, Sektor ' + Prefix + ' Zeile 1 ist False', BCodeUse[1]);
+  AssertTrue('B, Sektor ' + Prefix + ' Zeile 2 ist True', BCodeUse[2]);
 
 end;
 
