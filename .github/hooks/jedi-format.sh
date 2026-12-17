@@ -31,7 +31,5 @@ for file in "$@"; do
 
   mv "$tmp" "$file"
 
-  git add "$file"
-
   trap - EXIT
 done
