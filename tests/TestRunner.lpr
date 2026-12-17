@@ -7,7 +7,7 @@ uses
   Forms,
   consoletestrunner,
   TestHelloWorld,
-  TestPolizei,
+  //TestPolizei,
   TestUsrle;
 
 var

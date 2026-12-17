@@ -5,7 +5,7 @@ unit TestUsrle;
 interface
 
 uses
-  Classes, SysUtils, fpcunit, testregistry, clientunit;
+  Classes, SysUtils, fpcunit, testregistry;
 
 type
   TTestUsrle = class(TTestCase)
@@ -36,25 +36,26 @@ type
 
 implementation
 
+uses
+    clientunit;
+
 procedure TTestUsrle.AufrufUsrle;
 begin
   usrle;
 end;
 
 procedure TTestUsrle.DateiSicherSchliessen;
-var
-  Status: Integer;
 begin
   {$I-}
   CloseFile(clientunit.einf);
-  Status := IOResult;
+  IOResult;
   {$I+}
 end;
 
 procedure TTestUsrle.SchreibeBenutzernummer(
   const Inhalt: string);
 var
-  F: TextFile;
+  Datei: TextFile;
   Dateiname: string;
 begin
   Dateiname :=
@@ -65,18 +66,18 @@ begin
   if FileExists(Dateiname) then
     DeleteFile(Dateiname);
 
-  AssignFile(F, Dateiname);
+  AssignFile(Datei, Dateiname);
 
   {$I-}
-  Rewrite(F);
+  Rewrite(Datei);
   {$I+}
 
   if IOResult <> 0 then
     Fail('Datei kann nicht erstellt werden: ' + Dateiname);
 
-  WriteLn(F, Inhalt);
+  WriteLn(Datei, Inhalt);
 
-  CloseFile(F);
+  CloseFile(Datei);
 end;
 
 procedure TTestUsrle.LoescheBenutzerdatei;
