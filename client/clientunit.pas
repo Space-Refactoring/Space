@@ -9,7 +9,7 @@ uses
   Dialogs, ExtCtrls, StdCtrls;
 
 type
-  TForm1 = class(TForm)
+  TClientForm = class(TForm)
     Image1: TImage;
     L_Sektor: TLabel;
     P_Name: TPanel;
@@ -41,7 +41,7 @@ type
   end;
 
 var
-  Form1: TForm1;
+  ClientForm: TClientForm;
 
 type
   str10 = string[10];
@@ -375,10 +375,10 @@ begin
   erg := 0;                                                                       //  Kein Datensatz gew�hlt
   if init then
   begin                                                            //? Init Anzeige
-    //Form1.M_Info.Text:='abc';
-    //Form1.M_Info.Text:=AnsiToUTF8('Bitte waehlen Sie einen Auftrag ...');
-    Form1.M_Info.Text := 'Bitte waehlen Sie einen Auftrag ...';
-    Form1.P_Auftrag.Visible := true;
+    //ClientForm.M_Info.Text:='abc';
+    //ClientForm.M_Info.Text:=AnsiToUTF8('Bitte waehlen Sie einen Auftrag ...');
+    ClientForm.M_Info.Text := 'Bitte waehlen Sie einen Auftrag ...';
+    ClientForm.P_Auftrag.Visible := true;
     ;
   end
   else if (ord(bef) = $0d) then
@@ -410,30 +410,30 @@ begin
   //  Auftrag 1 setzen
   ;
 
-  Form1.M_Auftrag.Text := AnsiToUTF8('');
-  Form1.M_Auftrag.Lines.Add(AnsiToUTF8(''));
-  Form1.M_Auftrag.Lines.Add(AnsiToUTF8(''));
-  Form1.M_Auftrag.Lines.Add(AnsiToUTF8('Auftrag ' + IntToStr(W_Aktiv) + ' von ' + IntToStr(W_Max)));   //  Kopfzeile
-  Form1.M_Auftrag.Lines.Add(AnsiToUTF8(''));
-  Form1.M_Auftrag.Lines.Add(AnsiToUTF8('Nr.: ' + IntToStr(W_Auftr[W_Aktiv].nr)));
-  Form1.M_Auftrag.Lines.Add(AnsiToUTF8(W_Auftr[W_Aktiv].Ladung));
-  Form1.M_Auftrag.Lines.Add(AnsiToUTF8('Von ' + W_Auftr[W_Aktiv].Startort + ' in Sektor ' + IntToStr(W_Auftr[W_Aktiv].StartSek)));
-  Form1.M_Auftrag.Lines.Add(AnsiToUTF8('Nach ' + W_Auftr[W_Aktiv].Zielort + ' in Sektor ' + IntToStr(W_Auftr[W_Aktiv].ZielSek)));
-  Form1.M_Auftrag.Lines.Add(AnsiToUTF8(''));
-  Form1.M_Auftrag.Lines.Add(AnsiToUTF8(IntToStr(W_Auftr[W_Aktiv].Lohn) + ' Credits'));
+  ClientForm.M_Auftrag.Text := AnsiToUTF8('');
+  ClientForm.M_Auftrag.Lines.Add(AnsiToUTF8(''));
+  ClientForm.M_Auftrag.Lines.Add(AnsiToUTF8(''));
+  ClientForm.M_Auftrag.Lines.Add(AnsiToUTF8('Auftrag ' + IntToStr(W_Aktiv) + ' von ' + IntToStr(W_Max)));   //  Kopfzeile
+  ClientForm.M_Auftrag.Lines.Add(AnsiToUTF8(''));
+  ClientForm.M_Auftrag.Lines.Add(AnsiToUTF8('Nr.: ' + IntToStr(W_Auftr[W_Aktiv].nr)));
+  ClientForm.M_Auftrag.Lines.Add(AnsiToUTF8(W_Auftr[W_Aktiv].Ladung));
+  ClientForm.M_Auftrag.Lines.Add(AnsiToUTF8('Von ' + W_Auftr[W_Aktiv].Startort + ' in Sektor ' + IntToStr(W_Auftr[W_Aktiv].StartSek)));
+  ClientForm.M_Auftrag.Lines.Add(AnsiToUTF8('Nach ' + W_Auftr[W_Aktiv].Zielort + ' in Sektor ' + IntToStr(W_Auftr[W_Aktiv].ZielSek)));
+  ClientForm.M_Auftrag.Lines.Add(AnsiToUTF8(''));
+  ClientForm.M_Auftrag.Lines.Add(AnsiToUTF8(IntToStr(W_Auftr[W_Aktiv].Lohn) + ' Credits'));
   if (erg > 0) then
   begin                                                       //? Datensatz gew�hlt
-    Form1.L_Links.Caption := '!';                                                 //  gew�hlt
-    Form1.L_Rechts.Caption := '!';
+    ClientForm.L_Links.Caption := '!';                                                 //  gew�hlt
+    ClientForm.L_Rechts.Caption := '!';
   end
   else begin                                                                //N Datensatz gew�hlt
-    if W_Aktiv = 1 then Form1.L_Links.Caption := ' '//? Kein Datensatz links ?
+    if W_Aktiv = 1 then ClientForm.L_Links.Caption := ' '//? Kein Datensatz links ?
     //  Pfeil l�schen
-    else Form1.L_Links.Caption := '<'//  Pfeil setzen
+    else ClientForm.L_Links.Caption := '<'//  Pfeil setzen
     ;
-    if W_Aktiv >= W_Max then Form1.L_Rechts.Caption := ' '//? Kein Datensatz rechts ?
+    if W_Aktiv >= W_Max then ClientForm.L_Rechts.Caption := ' '//? Kein Datensatz rechts ?
     //  Pfeil l�schen
-    else Form1.L_Rechts.Caption := '>'//  Pfeil setzen
+    else ClientForm.L_Rechts.Caption := '>'//  Pfeil setzen
     ;
   end;                                                                          //E if: Datensatz gew�hlt
   AuftrAnz := erg;
@@ -939,71 +939,71 @@ begin
     A_Code_vb := 0;
     B_Code_vb := 0;
   end;                                                                          //E if: Illegaler Sektro
-  Form1.M_Info.Text := AnsiToUTF8(IntToStr(A_Auftr_vb) + '  ' + IntToStr(B_Auftr_vb) + '  ' + IntToStr(A_Code_vb) + '  ' + IntToStr(B_Code_vb));
+  ClientForm.M_Info.Text := AnsiToUTF8(IntToStr(A_Auftr_vb) + '  ' + IntToStr(B_Auftr_vb) + '  ' + IntToStr(A_Code_vb) + '  ' + IntToStr(B_Code_vb));
 end;
 //******************************************************************************
 procedure Bs_Update;
 begin
   case Sektor of                                                                //> Sektor
   0: begin
-    Form1.Image1.Picture.LoadFromFile(ServerPath + '\sektor0.bmp');
-    Form1.L_Sektor.Caption := 'Raumsektor';
+    ClientForm.Image1.Picture.LoadFromFile(ServerPath + '\sektor0.bmp');
+    ClientForm.L_Sektor.Caption := 'Raumsektor';
   end;
   1: begin
-    Form1.Image1.Picture.LoadFromFile(ServerPath + '\Sektor1.bmp');
-    Form1.L_Sektor.Caption := 'Raumsektor 1';
+    ClientForm.Image1.Picture.LoadFromFile(ServerPath + '\Sektor1.bmp');
+    ClientForm.L_Sektor.Caption := 'Raumsektor 1';
   end;
   2: begin
-    Form1.Image1.Picture.LoadFromFile(ServerPath + '\Sektor2.bmp');
-    Form1.L_Sektor.Caption := 'Raumsektor 2';
+    ClientForm.Image1.Picture.LoadFromFile(ServerPath + '\Sektor2.bmp');
+    ClientForm.L_Sektor.Caption := 'Raumsektor 2';
   end;
   3: begin
-    Form1.Image1.Picture.LoadFromFile(ServerPath + '\Sektor3.bmp');
-    Form1.L_Sektor.Caption := 'Raumsektor 3';
+    ClientForm.Image1.Picture.LoadFromFile(ServerPath + '\Sektor3.bmp');
+    ClientForm.L_Sektor.Caption := 'Raumsektor 3';
   end;
   4: begin
-    Form1.Image1.Picture.LoadFromFile(ServerPath + '\Sektor4.bmp');
-    Form1.L_Sektor.Caption := 'Raumsektor 4';
+    ClientForm.Image1.Picture.LoadFromFile(ServerPath + '\Sektor4.bmp');
+    ClientForm.L_Sektor.Caption := 'Raumsektor 4';
   end;
   5: begin
-    Form1.Image1.Picture.LoadFromFile(ServerPath + '\Sektor5.bmp');
-    Form1.L_Sektor.Caption := 'Raumsektor 5';
+    ClientForm.Image1.Picture.LoadFromFile(ServerPath + '\Sektor5.bmp');
+    ClientForm.L_Sektor.Caption := 'Raumsektor 5';
   end;
   6: begin
-    Form1.Image1.Picture.LoadFromFile(ServerPath + '\Sektor6.bmp');
-    Form1.L_Sektor.Caption := 'Raumsektor 6';
+    ClientForm.Image1.Picture.LoadFromFile(ServerPath + '\Sektor6.bmp');
+    ClientForm.L_Sektor.Caption := 'Raumsektor 6';
   end;
   7: begin
-    Form1.Image1.Picture.LoadFromFile(ServerPath + '\Sektor7.bmp');
-    Form1.L_Sektor.Caption := 'Raumsektor 7';
+    ClientForm.Image1.Picture.LoadFromFile(ServerPath + '\Sektor7.bmp');
+    ClientForm.L_Sektor.Caption := 'Raumsektor 7';
   end;
   end;
-  Form1.Image1.Left := 0;
-  Form1.Image1.Top := 0;
-  if (Form1.Image1.Width > Form1.ClientWidth) then Form1.Image1.Width := Form1.ClientWidth;
-  if (Form1.Image1.Height > Form1.ClientHeight) then Form1.Image1.Height := Form1.ClientHeight - 100;
-  if (Form1.ClientHeight > (Form1.Image1.Height + 2)) then Form1.Image1.Top := (Form1.ClientHeight - Form1.Image1.Height) div 2;
-  if (Form1.ClientWidth > (Form1.Image1.Width + 2)) then Form1.Image1.Left := (Form1.ClientWidth - Form1.Image1.Width) div 2;
-  if (Form1.ClientWidth > (Form1.L_Sektor.Width + 2)) then Form1.L_Sektor.Left := (Form1.ClientWidth - Form1.L_Sektor.Width) div 2;
-  Form1.M_Info.Top := Form1.ClientHeight - Form1.M_Info.Height;
-  if (Form1.ClientWidth > (Form1.M_Info.Width + 2)) then Form1.M_Info.Left := (Form1.ClientWidth - Form1.M_Info.Width) div 2;
-  Form1.M_Anz.Top := Form1.ClientHeight - Form1.M_Anz.Height;
-  Form1.M_Anz.Left := 760;
-  Form1.P_Schiff.Top := Form1.L_Sektor.Height + 20;
-  if (Form1.ClientWidth > (Form1.P_Schiff.Width + 2)) then Form1.P_Schiff.Left := (Form1.ClientWidth - Form1.P_Schiff.Width) div 2;
-  Form1.P_Name.Visible := false;
-  Form1.P_Schiff.Visible := false;
-  Form1.P_Auftrag.Visible := false;
-  Form1.P_Auftrag.Top := 255;
-  if (Form1.ClientWidth > (Form1.P_Auftrag.Width + 2)) then Form1.P_Auftrag.Left := (Form1.ClientWidth - Form1.P_Auftrag.Width) div 2;
-  Form1.P_BeEntl.Visible := false;
-  Form1.P_BeEntl.Top := 255;
-  if (Form1.ClientWidth > (Form1.P_BeEntl.Width + 2)) then Form1.P_BeEntl.Left := (Form1.ClientWidth - Form1.P_BeEntl.Width) div 2;
-  Form1.P_Code.Visible := false;
-  Form1.P_Code.Top := 300;
-  if (Form1.ClientWidth > (Form1.P_Code.Width + 2)) then Form1.P_Code.Left := (Form1.ClientWidth - Form1.P_Code.Width) div 2;
-  Form1.Width := 800;
-  Form1.Height := 600;
+  ClientForm.Image1.Left := 0;
+  ClientForm.Image1.Top := 0;
+  if (ClientForm.Image1.Width > ClientForm.ClientWidth) then ClientForm.Image1.Width := ClientForm.ClientWidth;
+  if (ClientForm.Image1.Height > ClientForm.ClientHeight) then ClientForm.Image1.Height := ClientForm.ClientHeight - 100;
+  if (ClientForm.ClientHeight > (ClientForm.Image1.Height + 2)) then ClientForm.Image1.Top := (ClientForm.ClientHeight - ClientForm.Image1.Height) div 2;
+  if (ClientForm.ClientWidth > (ClientForm.Image1.Width + 2)) then ClientForm.Image1.Left := (ClientForm.ClientWidth - ClientForm.Image1.Width) div 2;
+  if (ClientForm.ClientWidth > (ClientForm.L_Sektor.Width + 2)) then ClientForm.L_Sektor.Left := (ClientForm.ClientWidth - ClientForm.L_Sektor.Width) div 2;
+  ClientForm.M_Info.Top := ClientForm.ClientHeight - ClientForm.M_Info.Height;
+  if (ClientForm.ClientWidth > (ClientForm.M_Info.Width + 2)) then ClientForm.M_Info.Left := (ClientForm.ClientWidth - ClientForm.M_Info.Width) div 2;
+  ClientForm.M_Anz.Top := ClientForm.ClientHeight - ClientForm.M_Anz.Height;
+  ClientForm.M_Anz.Left := 760;
+  ClientForm.P_Schiff.Top := ClientForm.L_Sektor.Height + 20;
+  if (ClientForm.ClientWidth > (ClientForm.P_Schiff.Width + 2)) then ClientForm.P_Schiff.Left := (ClientForm.ClientWidth - ClientForm.P_Schiff.Width) div 2;
+  ClientForm.P_Name.Visible := false;
+  ClientForm.P_Schiff.Visible := false;
+  ClientForm.P_Auftrag.Visible := false;
+  ClientForm.P_Auftrag.Top := 255;
+  if (ClientForm.ClientWidth > (ClientForm.P_Auftrag.Width + 2)) then ClientForm.P_Auftrag.Left := (ClientForm.ClientWidth - ClientForm.P_Auftrag.Width) div 2;
+  ClientForm.P_BeEntl.Visible := false;
+  ClientForm.P_BeEntl.Top := 255;
+  if (ClientForm.ClientWidth > (ClientForm.P_BeEntl.Width + 2)) then ClientForm.P_BeEntl.Left := (ClientForm.ClientWidth - ClientForm.P_BeEntl.Width) div 2;
+  ClientForm.P_Code.Visible := false;
+  ClientForm.P_Code.Top := 300;
+  if (ClientForm.ClientWidth > (ClientForm.P_Code.Width + 2)) then ClientForm.P_Code.Left := (ClientForm.ClientWidth - ClientForm.P_Code.Width) div 2;
+  ClientForm.Width := 800;
+  ClientForm.Height := 600;
 end;
 //******************************************************************************
 procedure IniLesen;                                                             //  Ini-Datei lesen
@@ -1042,21 +1042,21 @@ end;
 //******************************************************************************
 procedure SchiffAnz;
 begin
-  Form1.M_Schiff1.Clear;
-  Form1.M_Schiff1.Lines.Add(AnsiToUTF8('Captain: ' + Schiff.Captain));
-  Form1.M_Schiff1.Lines.Add(AnsiToUTF8(''));
-  Form1.M_Schiff1.Lines.Add(AnsiToUTF8('Raumschiff: Space Car ' + Schiff.Typ));
-  Form1.M_Schiff1.Lines.Add(AnsiToUTF8(''));
-  Form1.M_Schiff1.Lines.Add(AnsiToUTF8('Credits: ' + inttostr(Schiff.Guthaben)));
+  ClientForm.M_Schiff1.Clear;
+  ClientForm.M_Schiff1.Lines.Add(AnsiToUTF8('Captain: ' + Schiff.Captain));
+  ClientForm.M_Schiff1.Lines.Add(AnsiToUTF8(''));
+  ClientForm.M_Schiff1.Lines.Add(AnsiToUTF8('Raumschiff: Space Car ' + Schiff.Typ));
+  ClientForm.M_Schiff1.Lines.Add(AnsiToUTF8(''));
+  ClientForm.M_Schiff1.Lines.Add(AnsiToUTF8('Credits: ' + inttostr(Schiff.Guthaben)));
 
-  Form1.M_Schiff2.Clear;
-  Form1.M_Schiff2.Lines.Add(AnsiToUTF8('Legaler Auftrag: ' + inttostr(Schiff.Legal)));
-  Form1.M_Schiff2.Lines.Add(AnsiToUTF8('Geladen: ' + Schiff.LadLegal));
-  Form1.M_Schiff2.Lines.Add(AnsiToUTF8(''));
-  Form1.M_Schiff2.Lines.Add(AnsiToUTF8('Illegaler Auftrag: ' + inttostr(Schiff.Illegal)));
-  Form1.M_Schiff2.Lines.Add(AnsiToUTF8('Geladen: ' + Schiff.LadIlleg));
+  ClientForm.M_Schiff2.Clear;
+  ClientForm.M_Schiff2.Lines.Add(AnsiToUTF8('Legaler Auftrag: ' + inttostr(Schiff.Legal)));
+  ClientForm.M_Schiff2.Lines.Add(AnsiToUTF8('Geladen: ' + Schiff.LadLegal));
+  ClientForm.M_Schiff2.Lines.Add(AnsiToUTF8(''));
+  ClientForm.M_Schiff2.Lines.Add(AnsiToUTF8('Illegaler Auftrag: ' + inttostr(Schiff.Illegal)));
+  ClientForm.M_Schiff2.Lines.Add(AnsiToUTF8('Geladen: ' + Schiff.LadIlleg));
 
-  Form1.P_Schiff.Visible := true;
+  ClientForm.P_Schiff.Visible := true;
 end;
 //******************************************************************************
 function CodeAnz (init: boolean): byte;
@@ -1068,13 +1068,13 @@ begin
   erg := 0;
   if (init) then
   begin
-    Form1.E_Code.Text := AnsiToUTF8('');
-    //Form1.P_Code.Top:=300;
-    //Form1.P_Code.Left:=200;
-    Form1.P_Code.Visible := true;
-    Form1.E_Code.SetFocus;
-    Form1.M_Info.Text := AnsiToUTF8('');
-    Form1.M_Info.Lines.Add(AnsiToUTF8('Bitte geben Sie den Code ein'));
+    ClientForm.E_Code.Text := AnsiToUTF8('');
+    //ClientForm.P_Code.Top:=300;
+    //ClientForm.P_Code.Left:=200;
+    ClientForm.P_Code.Visible := true;
+    ClientForm.E_Code.SetFocus;
+    ClientForm.M_Info.Text := AnsiToUTF8('');
+    ClientForm.M_Info.Lines.Add(AnsiToUTF8('Bitte geben Sie den Code ein'));
   end
   else if (ord(bef) = 13) then
   begin                                    //? Cr
@@ -1082,7 +1082,7 @@ begin
     begin                                            //? Schiffstyp 1
       nr := 0;
       for i := 1 to A_Code_vb do
-        if (Form1.E_Code.Text = A_Code[i]) then nr := i//S ... F�r alle Codes
+        if (ClientForm.E_Code.Text = A_Code[i]) then nr := i//S ... F�r alle Codes
       ;
       if (nr > 0) then
       begin
@@ -1114,7 +1114,7 @@ begin
     else begin                                                              //N Schiffstyp 1
       nr := 0;
       for i := 1 to B_Code_vb do
-        if (Form1.E_Code.Text = B_Code[i]) then nr := i//S ... F�r alle Codes
+        if (ClientForm.E_Code.Text = B_Code[i]) then nr := i//S ... F�r alle Codes
       ;
       if (nr > 0) then
       begin
@@ -1141,25 +1141,25 @@ begin
       else erg := $ff;
       BUseSchreiben;                                                         //  Datei schreiben
     end;
-    Form1.P_Code.Visible := false;
+    ClientForm.P_Code.Visible := false;
     if (erg = 1) then
     begin
-      Form1.M_Auftrag.Text := AnsiToUTF8('');
-      Form1.M_Auftrag.Lines.Add(AnsiToUTF8(''));
-      Form1.M_Auftrag.Lines.Add(AnsiToUTF8(''));
-      Form1.M_Auftrag.Lines.Add(AnsiToUTF8('Auftrag ' + IntToStr(W_Aktiv) + ' von ' + IntToStr(W_Max)));   //  Kopfzeile
-      Form1.M_Auftrag.Lines.Add(AnsiToUTF8(''));
-      Form1.M_Auftrag.Lines.Add(AnsiToUTF8('Nr.: ' + IntToStr(W_Auftr[W_Aktiv].nr)));
-      Form1.M_Auftrag.Lines.Add(AnsiToUTF8(W_Auftr[W_Aktiv].Ladung));
-      Form1.M_Auftrag.Lines.Add(AnsiToUTF8('Von ' + W_Auftr[W_Aktiv].Startort + ' in Sektor ' + IntToStr(W_Auftr[W_Aktiv].StartSek)));
-      Form1.M_Auftrag.Lines.Add(AnsiToUTF8('Nach ' + W_Auftr[W_Aktiv].Zielort + ' in Sektor ' + IntToStr(W_Auftr[W_Aktiv].ZielSek)));
-      Form1.M_Auftrag.Lines.Add(AnsiToUTF8(''));
-      Form1.M_Auftrag.Lines.Add(AnsiToUTF8(IntToStr(W_Auftr[W_Aktiv].Lohn) + ' Credits'));
-      Form1.L_Links.Caption := '!';                                                 //  gew�hlt
-      Form1.L_Rechts.Caption := '!';
-      Form1.P_Auftrag.visible := true;
-      Form1.M_Info.Text := AnsiToUTF8('Bitte bestaetigen Sie den Auftrag');
-      Form1.M_Info.Lines.Add(AnsiToUTF8('mit der Enter-Taste'));
+      ClientForm.M_Auftrag.Text := AnsiToUTF8('');
+      ClientForm.M_Auftrag.Lines.Add(AnsiToUTF8(''));
+      ClientForm.M_Auftrag.Lines.Add(AnsiToUTF8(''));
+      ClientForm.M_Auftrag.Lines.Add(AnsiToUTF8('Auftrag ' + IntToStr(W_Aktiv) + ' von ' + IntToStr(W_Max)));   //  Kopfzeile
+      ClientForm.M_Auftrag.Lines.Add(AnsiToUTF8(''));
+      ClientForm.M_Auftrag.Lines.Add(AnsiToUTF8('Nr.: ' + IntToStr(W_Auftr[W_Aktiv].nr)));
+      ClientForm.M_Auftrag.Lines.Add(AnsiToUTF8(W_Auftr[W_Aktiv].Ladung));
+      ClientForm.M_Auftrag.Lines.Add(AnsiToUTF8('Von ' + W_Auftr[W_Aktiv].Startort + ' in Sektor ' + IntToStr(W_Auftr[W_Aktiv].StartSek)));
+      ClientForm.M_Auftrag.Lines.Add(AnsiToUTF8('Nach ' + W_Auftr[W_Aktiv].Zielort + ' in Sektor ' + IntToStr(W_Auftr[W_Aktiv].ZielSek)));
+      ClientForm.M_Auftrag.Lines.Add(AnsiToUTF8(''));
+      ClientForm.M_Auftrag.Lines.Add(AnsiToUTF8(IntToStr(W_Auftr[W_Aktiv].Lohn) + ' Credits'));
+      ClientForm.L_Links.Caption := '!';                                                 //  gew�hlt
+      ClientForm.L_Rechts.Caption := '!';
+      ClientForm.P_Auftrag.visible := true;
+      ClientForm.M_Info.Text := AnsiToUTF8('Bitte bestaetigen Sie den Auftrag');
+      ClientForm.M_Info.Lines.Add(AnsiToUTF8('mit der Enter-Taste'));
     end;
   end;
   CodeAnz := erg;
@@ -1182,17 +1182,17 @@ begin
       begin                                            //? Schiffstyp 1
         if (A_Auftr[schiff.Legal].Zielsek = Sektor) then
         begin                    //? Im richtigen Sektor
-          Form1.M_BeEntl.Text := AnsiToUTF8('Willkommen in ' + A_Auftr[schiff.Legal].ZielOrt);
-          Form1.M_BeEntl.Lines.Add(AnsiToUTF8('Ihr Raumschiff wird gerade entladen'));
-          Form1.M_BeEntl.Lines.Add(AnsiToUTF8('Ihr Lohn betraegt ' + IntToStr(A_Auftr[schiff.Legal].Lohn) + ' Credits'));
-          Form1.M_BeEntl.Lines.Add(AnsiToUTF8(''));
-          Form1.M_BeEntl.Lines.Add(AnsiToUTF8(''));
-          Form1.M_BeEntl.Lines.Add(AnsiToUTF8('Ereignis: ' + Ereignis[Ereig_akt].was));
-          Form1.M_BeEntl.Lines.Add(AnsiToUTF8('Folgen  : ' + Ereignis[Ereig_akt].defekt));
-          Form1.M_BeEntl.Lines.Add(AnsiToUTF8('Kosten  : ' + IntToStr(Ereignis[Ereig_akt].kosten) + ' Credits'));
-          Form1.M_BeEntl.Lines.Add(AnsiToUTF8(''));
+          ClientForm.M_BeEntl.Text := AnsiToUTF8('Willkommen in ' + A_Auftr[schiff.Legal].ZielOrt);
+          ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8('Ihr Raumschiff wird gerade entladen'));
+          ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8('Ihr Lohn betraegt ' + IntToStr(A_Auftr[schiff.Legal].Lohn) + ' Credits'));
+          ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8(''));
+          ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8(''));
+          ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8('Ereignis: ' + Ereignis[Ereig_akt].was));
+          ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8('Folgen  : ' + Ereignis[Ereig_akt].defekt));
+          ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8('Kosten  : ' + IntToStr(Ereignis[Ereig_akt].kosten) + ' Credits'));
+          ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8(''));
           i := A_Auftr[schiff.Legal].Lohn - Ereignis[Ereig_Akt].kosten;
-          Form1.M_BeEntl.Lines.Add(AnsiToUTF8('Sie haben somit einen Verdienst von ' + IntToStr(i) + ' Credits'));
+          ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8('Sie haben somit einen Verdienst von ' + IntToStr(i) + ' Credits'));
           ;
           Schiff.Guthaben := Schiff.Guthaben + i;
           Schiff.Legal := 0;
@@ -1211,12 +1211,12 @@ begin
         else begin                                                            //N Im richtigen Sektor
           if (schiff.Legal > 0) then
           begin
-            Form1.M_BeEntl.Text := AnsiToUTF8('Bitte fliegen Sie zum Entladen nach ' + A_Auftr[schiff.Legal].Zielort);
-            Form1.M_BeEntl.Lines.Add(AnsiToUTF8('im Sektor ' + IntToStr(A_Auftr[schiff.Legal].Zielsek)));
+            ClientForm.M_BeEntl.Text := AnsiToUTF8('Bitte fliegen Sie zum Entladen nach ' + A_Auftr[schiff.Legal].Zielort);
+            ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8('im Sektor ' + IntToStr(A_Auftr[schiff.Legal].Zielsek)));
           end
           else begin
-            Form1.M_BeEntl.Text := AnsiToUTF8('Bitte fliegen Sie zum Entladen');
-            Form1.M_BeEntl.Lines.Add(AnsiToUTF8('zu einem illegalen Sektor'));
+            ClientForm.M_BeEntl.Text := AnsiToUTF8('Bitte fliegen Sie zum Entladen');
+            ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8('zu einem illegalen Sektor'));
           end;
           erg := 1;                                                                       //  Ok
         end;                                                                      //E if: Im richtigen Sektor
@@ -1224,17 +1224,17 @@ begin
       else begin                                                              //N Schiffstyp 1
         if (B_Auftr[schiff.Legal].Zielsek = Sektor) then
         begin                    //? Im richtigen Sektor
-          Form1.M_BeEntl.Text := AnsiToUTF8('Willkommen in ' + B_Auftr[schiff.Legal].ZielOrt);
-          Form1.M_BeEntl.Lines.Add(AnsiToUTF8('Ihr Raumschiff wird gerade entladen'));
-          Form1.M_BeEntl.Lines.Add(AnsiToUTF8('Ihr Lohn betraegt ' + IntToStr(B_Auftr[schiff.Legal].Lohn) + ' Credits'));
-          Form1.M_BeEntl.Lines.Add(AnsiToUTF8(''));
-          Form1.M_BeEntl.Lines.Add(AnsiToUTF8(''));
-          Form1.M_BeEntl.Lines.Add(AnsiToUTF8('Ereignis: ' + Ereignis[Ereig_akt].was));
-          Form1.M_BeEntl.Lines.Add(AnsiToUTF8('Folgen  : ' + Ereignis[Ereig_akt].defekt));
-          Form1.M_BeEntl.Lines.Add(AnsiToUTF8('Kosten  : ' + IntToStr(Ereignis[Ereig_akt].kosten) + ' Credits'));
-          Form1.M_BeEntl.Lines.Add(AnsiToUTF8(''));
+          ClientForm.M_BeEntl.Text := AnsiToUTF8('Willkommen in ' + B_Auftr[schiff.Legal].ZielOrt);
+          ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8('Ihr Raumschiff wird gerade entladen'));
+          ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8('Ihr Lohn betraegt ' + IntToStr(B_Auftr[schiff.Legal].Lohn) + ' Credits'));
+          ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8(''));
+          ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8(''));
+          ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8('Ereignis: ' + Ereignis[Ereig_akt].was));
+          ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8('Folgen  : ' + Ereignis[Ereig_akt].defekt));
+          ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8('Kosten  : ' + IntToStr(Ereignis[Ereig_akt].kosten) + ' Credits'));
+          ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8(''));
           i := B_Auftr[schiff.Legal].Lohn - Ereignis[Ereig_Akt].kosten;
-          Form1.M_BeEntl.Lines.Add(AnsiToUTF8('Sie haben somit einen Verdienst von ' + IntToStr(i) + ' Credits'));
+          ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8('Sie haben somit einen Verdienst von ' + IntToStr(i) + ' Credits'));
           ;
           Schiff.Guthaben := Schiff.Guthaben + i;
           Schiff.Legal := 0;
@@ -1253,12 +1253,12 @@ begin
         else begin                                                            //N Im richtigen Sektor
           if (schiff.Legal > 0) then
           begin
-            Form1.M_BeEntl.Text := AnsiToUTF8('Bitte fliegen Sie zum Entladen nach ' + B_Auftr[schiff.Legal].Zielort);
-            Form1.M_BeEntl.Lines.Add(AnsiToUTF8('im Sektor ' + IntToStr(B_Auftr[schiff.Legal].Zielsek)));
+            ClientForm.M_BeEntl.Text := AnsiToUTF8('Bitte fliegen Sie zum Entladen nach ' + B_Auftr[schiff.Legal].Zielort);
+            ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8('im Sektor ' + IntToStr(B_Auftr[schiff.Legal].Zielsek)));
           end
           else begin
-            Form1.M_BeEntl.Text := AnsiToUTF8('Bitte fliegen Sie zum Entladen');
-            Form1.M_BeEntl.Lines.Add(AnsiToUTF8('zu einem illegalen Sektor'));
+            ClientForm.M_BeEntl.Text := AnsiToUTF8('Bitte fliegen Sie zum Entladen');
+            ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8('zu einem illegalen Sektor'));
           end;
           erg := 1;                                                                       //  Ok
         end;                                                                      //E if: Im richtigen Sektor
@@ -1269,17 +1269,17 @@ begin
       begin                                            //? Schiffstyp 1
         if (A_Auftr[schiff.Illegal].Zielsek = Sektor) then
         begin                    //? Im richtigen Sektor
-          Form1.M_BeEntl.Text := AnsiToUTF8('Willkommen in ' + A_Auftr[schiff.Illegal].ZielOrt);
-          Form1.M_BeEntl.Lines.Add(AnsiToUTF8('Ihr Raumschiff wird gerade entladen'));
-          Form1.M_BeEntl.Lines.Add(AnsiToUTF8('Ihr Lohn betraegt ' + IntToStr(A_Auftr[schiff.Illegal].Lohn) + ' Credits'));
-          Form1.M_BeEntl.Lines.Add(AnsiToUTF8(''));
-          Form1.M_BeEntl.Lines.Add(AnsiToUTF8(''));
-          Form1.M_BeEntl.Lines.Add(AnsiToUTF8('Ereignis: ' + Ereignis[Ereig_akt].was));
-          Form1.M_BeEntl.Lines.Add(AnsiToUTF8('Folgen  : ' + Ereignis[Ereig_akt].defekt));
-          Form1.M_BeEntl.Lines.Add(AnsiToUTF8('Kosten  : ' + IntToStr(Ereignis[Ereig_akt].kosten) + ' Credits'));
-          Form1.M_BeEntl.Lines.Add(AnsiToUTF8(''));
+          ClientForm.M_BeEntl.Text := AnsiToUTF8('Willkommen in ' + A_Auftr[schiff.Illegal].ZielOrt);
+          ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8('Ihr Raumschiff wird gerade entladen'));
+          ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8('Ihr Lohn betraegt ' + IntToStr(A_Auftr[schiff.Illegal].Lohn) + ' Credits'));
+          ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8(''));
+          ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8(''));
+          ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8('Ereignis: ' + Ereignis[Ereig_akt].was));
+          ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8('Folgen  : ' + Ereignis[Ereig_akt].defekt));
+          ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8('Kosten  : ' + IntToStr(Ereignis[Ereig_akt].kosten) + ' Credits'));
+          ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8(''));
           i := A_Auftr[schiff.Illegal].Lohn - Ereignis[Ereig_Akt].kosten;
-          Form1.M_BeEntl.Lines.Add(AnsiToUTF8('Sie haben somit einen Verdienst von ' + IntToStr(i) + ' Credits'));
+          ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8('Sie haben somit einen Verdienst von ' + IntToStr(i) + ' Credits'));
           ;
           Schiff.Guthaben := Schiff.Guthaben + i;
           Schiff.Legal := 0;
@@ -1298,29 +1298,29 @@ begin
         else begin                                                            //N Im richtigen Sektor
           if (schiff.Illegal > 0) then
           begin
-            Form1.M_BeEntl.Text := AnsiToUTF8('Bitte fliegen Sie zum Entladen nach ' + A_Auftr[schiff.Illegal].Zielort);
-            Form1.M_BeEntl.Lines.Add(AnsiToUTF8('im Sektor ' + IntToStr(A_Auftr[schiff.Illegal].Zielsek)));
+            ClientForm.M_BeEntl.Text := AnsiToUTF8('Bitte fliegen Sie zum Entladen nach ' + A_Auftr[schiff.Illegal].Zielort);
+            ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8('im Sektor ' + IntToStr(A_Auftr[schiff.Illegal].Zielsek)));
           end
           else begin
-            Form1.M_BeEntl.Text := AnsiToUTF8('Bitte fliegen Sie zum Entladen');
-            Form1.M_BeEntl.Lines.Add(AnsiToUTF8('zu einem legalen Sektor'));
+            ClientForm.M_BeEntl.Text := AnsiToUTF8('Bitte fliegen Sie zum Entladen');
+            ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8('zu einem legalen Sektor'));
           end;
           erg := 1;                                                                       //  Ok
         end;                                                                      //E if: Im richtigen Sektor
       end
       else if (B_Auftr[schiff.Illegal].Zielsek = Sektor) then
       begin                    //? Im richtigen Sektor
-        Form1.M_BeEntl.Text := AnsiToUTF8('Willkommen in ' + B_Auftr[schiff.Illegal].ZielOrt);
-        Form1.M_BeEntl.Lines.Add(AnsiToUTF8('Ihr Raumschiff wird gerade entladen'));
-        Form1.M_BeEntl.Lines.Add(AnsiToUTF8('Ihr Lohn betraegt ' + IntToStr(B_Auftr[schiff.Illegal].Lohn) + ' Credits'));
-        Form1.M_BeEntl.Lines.Add(AnsiToUTF8(''));
-        Form1.M_BeEntl.Lines.Add(AnsiToUTF8(''));
-        Form1.M_BeEntl.Lines.Add(AnsiToUTF8('Ereignis: ' + Ereignis[Ereig_akt].was));
-        Form1.M_BeEntl.Lines.Add(AnsiToUTF8('Folgen  : ' + Ereignis[Ereig_akt].defekt));
-        Form1.M_BeEntl.Lines.Add(AnsiToUTF8('Kosten  : ' + IntToStr(Ereignis[Ereig_akt].kosten) + ' Credits'));
-        Form1.M_BeEntl.Lines.Add(AnsiToUTF8(''));
+        ClientForm.M_BeEntl.Text := AnsiToUTF8('Willkommen in ' + B_Auftr[schiff.Illegal].ZielOrt);
+        ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8('Ihr Raumschiff wird gerade entladen'));
+        ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8('Ihr Lohn betraegt ' + IntToStr(B_Auftr[schiff.Illegal].Lohn) + ' Credits'));
+        ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8(''));
+        ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8(''));
+        ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8('Ereignis: ' + Ereignis[Ereig_akt].was));
+        ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8('Folgen  : ' + Ereignis[Ereig_akt].defekt));
+        ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8('Kosten  : ' + IntToStr(Ereignis[Ereig_akt].kosten) + ' Credits'));
+        ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8(''));
         i := B_Auftr[schiff.Illegal].Lohn - Ereignis[Ereig_Akt].kosten;
-        Form1.M_BeEntl.Lines.Add(AnsiToUTF8('Sie haben somit einen Verdienst von ' + IntToStr(i) + ' Credits'));
+        ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8('Sie haben somit einen Verdienst von ' + IntToStr(i) + ' Credits'));
         ;
         Schiff.Guthaben := Schiff.Guthaben + i;
         Schiff.Legal := 0;
@@ -1339,22 +1339,22 @@ begin
       else begin                                                            //N Im richtigen Sektor
         if (schiff.Illegal > 0) then
         begin
-          Form1.M_BeEntl.Text := AnsiToUTF8('Bitte fliegen Sie zum Entladen nach ' + B_Auftr[schiff.Illegal].Zielort);
-          Form1.M_BeEntl.Lines.Add(AnsiToUTF8('im Sektor ' + IntToStr(B_Auftr[schiff.Illegal].Zielsek)));
+          ClientForm.M_BeEntl.Text := AnsiToUTF8('Bitte fliegen Sie zum Entladen nach ' + B_Auftr[schiff.Illegal].Zielort);
+          ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8('im Sektor ' + IntToStr(B_Auftr[schiff.Illegal].Zielsek)));
         end
         else begin
-          Form1.M_BeEntl.Text := AnsiToUTF8('Bitte fliegen Sie zum Entladen');
-          Form1.M_BeEntl.Lines.Add(AnsiToUTF8('zu einem legalen Sektor'));
+          ClientForm.M_BeEntl.Text := AnsiToUTF8('Bitte fliegen Sie zum Entladen');
+          ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8('zu einem legalen Sektor'));
         end;
         erg := 1;                                                                       //  Ok
       end//N Schiffstyp 1
       //E if: Im richtigen Sektor
       ;                                                                        //E if: Schiffstyp 1
     end;                                                                          //E if: Legaler Sektor
-    Form1.M_Info.Text := AnsiToUTF8('');
-    Form1.M_Info.Lines.Add(AnsiToUTF8(''));
-    Form1.M_Info.Lines.Add(AnsiToUTF8('         xxxxxxxxxxxxx               Taste...'));
-    Form1.P_BeEntl.Visible := true;
+    ClientForm.M_Info.Text := AnsiToUTF8('');
+    ClientForm.M_Info.Lines.Add(AnsiToUTF8(''));
+    ClientForm.M_Info.Lines.Add(AnsiToUTF8('         xxxxxxxxxxxxx               Taste...'));
+    ClientForm.P_BeEntl.Visible := true;
     Schiffanz;
   end
   else erg := 1//  Ok
@@ -1374,15 +1374,15 @@ begin
       begin                                            //? Schiffstyp 1
         if (A_Auftr[schiff.Legal].startsek = Sektor) then
         begin                   //? Im richtigen Sektor
-          Form1.M_BeEntl.Text := AnsiToUTF8('');
-          Form1.M_BeEntl.Lines.Add(AnsiToUTF8('Ihr Schiff wurde gerade mit'));
-          Form1.M_BeEntl.Lines.Add(AnsiToUTF8(''));
-          Form1.M_BeEntl.Lines.Add(AnsiToUTF8(A_Auftr[schiff.Legal].ladung));
-          Form1.M_BeEntl.Lines.Add(AnsiToUTF8(''));
-          Form1.M_BeEntl.Lines.Add(AnsiToUTF8('beladen.'));
-          Form1.M_BeEntl.Lines.Add(AnsiToUTF8(''));
-          Form1.M_BeEntl.Lines.Add(AnsiToUTF8('Fliegen Sie bitte zum Entladen nach'));
-          Form1.M_BeEntl.Lines.Add(AnsiToUTF8(A_Auftr[schiff.Legal].zielort + ' im Sektor ' + IntToStr(A_Auftr[schiff.Legal].zielsek)));
+          ClientForm.M_BeEntl.Text := AnsiToUTF8('');
+          ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8('Ihr Schiff wurde gerade mit'));
+          ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8(''));
+          ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8(A_Auftr[schiff.Legal].ladung));
+          ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8(''));
+          ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8('beladen.'));
+          ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8(''));
+          ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8('Fliegen Sie bitte zum Entladen nach'));
+          ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8(A_Auftr[schiff.Legal].zielort + ' im Sektor ' + IntToStr(A_Auftr[schiff.Legal].zielsek)));
           ;
           Schiff.LadLegal := 'ja';
           ;
@@ -1397,12 +1397,12 @@ begin
         else begin                                                            //N Im richtigen Sektor
           if (schiff.Legal > 0) then
           begin
-            Form1.M_BeEntl.Text := AnsiToUTF8('Bitte fliegen Sie zum Beladen nach ' + A_Auftr[schiff.Legal].startort);
-            Form1.M_BeEntl.Lines.Add(AnsiToUTF8('im Sektor ' + IntToStr(A_Auftr[schiff.Legal].startsek)));
+            ClientForm.M_BeEntl.Text := AnsiToUTF8('Bitte fliegen Sie zum Beladen nach ' + A_Auftr[schiff.Legal].startort);
+            ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8('im Sektor ' + IntToStr(A_Auftr[schiff.Legal].startsek)));
           end
           else begin
-            Form1.M_BeEntl.Text := AnsiToUTF8('Bitte fliegen Sie zum Beladen');
-            Form1.M_BeEntl.Lines.Add(AnsiToUTF8('zu einem illegalen Sektor'));
+            ClientForm.M_BeEntl.Text := AnsiToUTF8('Bitte fliegen Sie zum Beladen');
+            ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8('zu einem illegalen Sektor'));
           end;
           erg := 1;                                                                       //  Ok
         end;                                                                      //E if: Im richtigen Sektor
@@ -1410,13 +1410,13 @@ begin
       else begin                                                              //N Schiffstyp 1
         if (B_Auftr[schiff.Legal].startsek = Sektor) then
         begin                   //? Im richtigen Sektor
-          Form1.M_BeEntl.Text := AnsiToUTF8('Ihr Schiff wurde gerade mit');
-          Form1.M_BeEntl.Lines.Add(AnsiToUTF8(''));
-          Form1.M_BeEntl.Lines.Add(AnsiToUTF8(''));
-          Form1.M_BeEntl.Lines.Add(AnsiToUTF8(B_Auftr[schiff.Legal].ladung));
-          Form1.M_BeEntl.Lines.Add(AnsiToUTF8('beladen.'));
-          Form1.M_BeEntl.Lines.Add(AnsiToUTF8('Fliegen Sie bitte zum Entladen nach'));
-          Form1.M_BeEntl.Lines.Add(AnsiToUTF8(B_Auftr[schiff.Legal].zielort + ' im Sektor ' + IntToStr(B_Auftr[schiff.Legal].zielsek)));
+          ClientForm.M_BeEntl.Text := AnsiToUTF8('Ihr Schiff wurde gerade mit');
+          ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8(''));
+          ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8(''));
+          ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8(B_Auftr[schiff.Legal].ladung));
+          ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8('beladen.'));
+          ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8('Fliegen Sie bitte zum Entladen nach'));
+          ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8(B_Auftr[schiff.Legal].zielort + ' im Sektor ' + IntToStr(B_Auftr[schiff.Legal].zielsek)));
           ;
           Schiff.LadLegal := 'ja';
           ;
@@ -1432,12 +1432,12 @@ begin
         else begin                                                            //N Im richtigen Sektor
           if (schiff.Legal > 0) then
           begin
-            Form1.M_BeEntl.Text := AnsiToUTF8('Bitte fliegen Sie zum Beladen nach ' + B_Auftr[schiff.Legal].startort);
-            Form1.M_BeEntl.Lines.Add(AnsiToUTF8('im Sektor ' + IntToStr(B_Auftr[schiff.Legal].startsek)));
+            ClientForm.M_BeEntl.Text := AnsiToUTF8('Bitte fliegen Sie zum Beladen nach ' + B_Auftr[schiff.Legal].startort);
+            ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8('im Sektor ' + IntToStr(B_Auftr[schiff.Legal].startsek)));
           end
           else begin
-            Form1.M_BeEntl.Text := AnsiToUTF8('Bitte fliegen Sie zum Beladen');
-            Form1.M_BeEntl.Lines.Add(AnsiToUTF8('zu einem illegalen Sektor'));
+            ClientForm.M_BeEntl.Text := AnsiToUTF8('Bitte fliegen Sie zum Beladen');
+            ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8('zu einem illegalen Sektor'));
           end;
           erg := 1;                                                                       //  Ok
         end;                                                                      //E if: Im richtigen Sektor
@@ -1448,13 +1448,13 @@ begin
       begin                                            //? Schiffstyp 1
         if (A_Auftr[schiff.Illegal].startsek = Sektor) then
         begin                   //? Im richtigen Sektor
-          Form1.M_BeEntl.Text := AnsiToUTF8('Ihr Schiff wurde gerade mit');
-          Form1.M_BeEntl.Lines.Add(AnsiToUTF8(''));
-          Form1.M_BeEntl.Lines.Add(AnsiToUTF8(''));
-          Form1.M_BeEntl.Lines.Add(AnsiToUTF8(A_Auftr[schiff.Illegal].ladung));
-          Form1.M_BeEntl.Lines.Add(AnsiToUTF8('beladen.'));
-          Form1.M_BeEntl.Lines.Add(AnsiToUTF8('Fliegen Sie bitte zum Entladen nach'));
-          Form1.M_BeEntl.Lines.Add(AnsiToUTF8(A_Auftr[schiff.Illegal].zielort + ' im Sektor ' + IntToStr(A_Auftr[schiff.Illegal].zielsek)));
+          ClientForm.M_BeEntl.Text := AnsiToUTF8('Ihr Schiff wurde gerade mit');
+          ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8(''));
+          ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8(''));
+          ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8(A_Auftr[schiff.Illegal].ladung));
+          ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8('beladen.'));
+          ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8('Fliegen Sie bitte zum Entladen nach'));
+          ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8(A_Auftr[schiff.Illegal].zielort + ' im Sektor ' + IntToStr(A_Auftr[schiff.Illegal].zielsek)));
           ;
           Schiff.LadIlleg := 'ja';
           ;
@@ -1470,25 +1470,25 @@ begin
         else begin                                                            //N Im richtigen Sektor
           if (schiff.Illegal > 0) then
           begin
-            Form1.M_BeEntl.Text := AnsiToUTF8('Bitte fliegen Sie zum Beladen nach ' + A_Auftr[schiff.Illegal].startort);
-            Form1.M_BeEntl.Lines.Add(AnsiToUTF8('im Sektor ' + IntToStr(A_Auftr[schiff.Illegal].startsek)));
+            ClientForm.M_BeEntl.Text := AnsiToUTF8('Bitte fliegen Sie zum Beladen nach ' + A_Auftr[schiff.Illegal].startort);
+            ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8('im Sektor ' + IntToStr(A_Auftr[schiff.Illegal].startsek)));
           end
           else begin
-            Form1.M_BeEntl.Text := AnsiToUTF8('Bitte fliegen Sie zum Beladen');
-            Form1.M_BeEntl.Lines.Add(AnsiToUTF8('zu einem legalen Sektor'));
+            ClientForm.M_BeEntl.Text := AnsiToUTF8('Bitte fliegen Sie zum Beladen');
+            ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8('zu einem legalen Sektor'));
           end;
           erg := 1;                                                                       //  Ok
         end;                                                                      //E if: Im richtigen Sektor
       end
       else if (B_Auftr[schiff.Illegal].startsek = Sektor) then
       begin                   //? Im richtigen Sektor
-        Form1.M_BeEntl.Text := AnsiToUTF8('Ihr Schiff wurde gerade mit');
-        Form1.M_BeEntl.Lines.Add(AnsiToUTF8(''));
-        Form1.M_BeEntl.Lines.Add(AnsiToUTF8(''));
-        Form1.M_BeEntl.Lines.Add(AnsiToUTF8(B_Auftr[schiff.Illegal].ladung));
-        Form1.M_BeEntl.Lines.Add(AnsiToUTF8('beladen.'));
-        Form1.M_BeEntl.Lines.Add(AnsiToUTF8('Fliegen Sie bitte zum Entladen nach'));
-        Form1.M_BeEntl.Lines.Add(AnsiToUTF8(B_Auftr[schiff.Illegal].zielort + ' im Sektor ' + IntToStr(B_Auftr[schiff.Illegal].zielsek)));
+        ClientForm.M_BeEntl.Text := AnsiToUTF8('Ihr Schiff wurde gerade mit');
+        ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8(''));
+        ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8(''));
+        ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8(B_Auftr[schiff.Illegal].ladung));
+        ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8('beladen.'));
+        ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8('Fliegen Sie bitte zum Entladen nach'));
+        ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8(B_Auftr[schiff.Illegal].zielort + ' im Sektor ' + IntToStr(B_Auftr[schiff.Illegal].zielsek)));
         ;
         Schiff.LadIlleg := 'ja';
         ;
@@ -1504,22 +1504,22 @@ begin
       else begin                                                            //N Im richtigen Sektor
         if (schiff.Illegal > 0) then
         begin
-          Form1.M_BeEntl.Text := AnsiToUTF8('Bitte fliegen Sie zum Beladen nach ' + B_Auftr[schiff.Illegal].startort);
-          Form1.M_BeEntl.Lines.Add(AnsiToUTF8('im Sektor ' + IntToStr(B_Auftr[schiff.Illegal].startsek)));
+          ClientForm.M_BeEntl.Text := AnsiToUTF8('Bitte fliegen Sie zum Beladen nach ' + B_Auftr[schiff.Illegal].startort);
+          ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8('im Sektor ' + IntToStr(B_Auftr[schiff.Illegal].startsek)));
         end
         else begin
-          Form1.M_BeEntl.Text := AnsiToUTF8('Bitte fliegen Sie zum Beladen');
-          Form1.M_BeEntl.Lines.Add(AnsiToUTF8('zu einem legalen Sektor'));
+          ClientForm.M_BeEntl.Text := AnsiToUTF8('Bitte fliegen Sie zum Beladen');
+          ClientForm.M_BeEntl.Lines.Add(AnsiToUTF8('zu einem legalen Sektor'));
         end;
         erg := 1;                                                                       //  Ok
       end//N Schiffstyp 1
       //E if: Im richtigen Sektor
       ;                                                                        //E if: Schiffstyp 1
     end;                                                                          //E if: Legaler Sektor
-    Form1.M_Info.Text := AnsiToUTF8('');
-    Form1.M_Info.Lines.Add(AnsiToUTF8(''));
-    Form1.M_Info.Lines.Add(AnsiToUTF8('                              ... bitte Taste'));
-    Form1.P_BeEntl.Visible := true;
+    ClientForm.M_Info.Text := AnsiToUTF8('');
+    ClientForm.M_Info.Lines.Add(AnsiToUTF8(''));
+    ClientForm.M_Info.Lines.Add(AnsiToUTF8('                              ... bitte Taste'));
+    ClientForm.P_BeEntl.Visible := true;
     Schiffanz;
   end
   else erg := 1//  Ok
@@ -1545,7 +1545,7 @@ begin
     Schiff.LadLegal := 'nein';
   end;                                                                          //E if: Legaler Sektor
   erg := datsc;                                                                   //  Serverdatei schreiben
-  if (erg = 1) then Form1.M_Info.Text := AnsiToUTF8('Gute Reise zum Sektor')//? OK
+  if (erg = 1) then ClientForm.M_Info.Text := AnsiToUTF8('Gute Reise zum Sektor')//? OK
   else Application.MessageBox('Netzwerkfehler: Mitarbeiter verstaendigen', '', 0)//N OK
   //  Anzeige
   ;                                                        //E if: ok
@@ -1571,40 +1571,40 @@ begin
   1: if IniSektor = 0 then
     begin                                            {? �ndern m�glich }
       sektor := 1;                                                           {  Sektor 1 }
-      Form1.L_Sektor.Caption := 'Raumsektor 1';
+      ClientForm.L_Sektor.Caption := 'Raumsektor 1';
     end;{E if: �ndern m�glich }
   2: if IniSektor = 0 then
     begin                                            {? �ndern m�glich }
       sektor := 2;                                                           {  Sektor 1 }
-      Form1.L_Sektor.Caption := 'Raumsektor 2';
+      ClientForm.L_Sektor.Caption := 'Raumsektor 2';
     end;{E if: �ndern m�glich }
   3: if IniSektor = 0 then
     begin                                            {? �ndern m�glich }
       sektor := 3;                                                           {  Sektor 1 }
-      Form1.L_Sektor.Caption := 'Raumsektor 3';
+      ClientForm.L_Sektor.Caption := 'Raumsektor 3';
     end;{E if: �ndern m�glich }
   4: if IniSektor = 0 then
     begin                                            {? �ndern m�glich }
       sektor := 4;                                                           {  Sektor 1 }
-      Form1.L_Sektor.Caption := 'Raumsektor 4';
+      ClientForm.L_Sektor.Caption := 'Raumsektor 4';
     end;{E if: �ndern m�glich }
   5: if IniSektor = 0 then
     begin                                            {? �ndern m�glich }
       sektor := 5;                                                           {  Sektor 1 }
       UseLesen;
-      Form1.L_Sektor.Caption := 'Raumsektor 5';
+      ClientForm.L_Sektor.Caption := 'Raumsektor 5';
     end;{E if: �ndern m�glich }
   6: if IniSektor = 0 then
     begin                                            {? �ndern m�glich }
       sektor := 6;                                                           {  Sektor 1 }
       UseLesen;
-      Form1.L_Sektor.Caption := 'Raumsektor 6';
+      ClientForm.L_Sektor.Caption := 'Raumsektor 6';
     end;{E if: �ndern m�glich }
   7: if IniSektor = 0 then
     begin                                            {? �ndern m�glich }
       sektor := 7;                                                           {  Sektor 1 }
       UseLesen;
-      Form1.L_Sektor.Caption := 'Raumsektor 7';
+      ClientForm.L_Sektor.Caption := 'Raumsektor 7';
     end;{E if: �ndern m�glich }
   end;
   AuftrLesen;
@@ -1634,8 +1634,8 @@ begin
   $1b: begin                                                                  //C ESC
     prgwo := 0;                                                            //  Anfang Programm
     Bs_Update;                                                           //  Bildschirm-Update
-    Form1.M_Info.Text := AnsiToUTF8('Bitte identifizieren Sie sich');
-    Form1.M_Info.Lines.Add(AnsiToUTF8('                                 1.. Taste'));
+    ClientForm.M_Info.Text := AnsiToUTF8('Bitte identifizieren Sie sich');
+    ClientForm.M_Info.Lines.Add(AnsiToUTF8('                                 1.. Taste'));
   end;
   $0c: ;//C ?
 
@@ -1686,8 +1686,8 @@ begin
       if (key >= 13) and (key <= ord('z')) then
         case prgwo of                                                      //> Ablauf
           $00: begin                                                         //C Diskette lesen
-            form1.m_Anz.Text := AnsiToUTF8('');                           //  Memo l�schen
-            form1.M_Anz.SetFocus;                                       //  Tasteneingaben hierher
+            ClientForm.m_Anz.Text := AnsiToUTF8('');                           //  Memo l�schen
+            ClientForm.M_Anz.SetFocus;                                       //  Tasteneingaben hierher
             if (length(rfid) = 10) then
             begin
               erg := 1;
@@ -1730,26 +1730,26 @@ begin
               end
               else begin                                              //N OK
                 inc(prgwo);                                               //  Ablauf weiter
-                Form1.E_Name.Text := AnsiToUTF8('');
-                Form1.P_Name.Top := 200;
-                Form1.P_Name.Left := 200;
-                Form1.P_Name.Visible := true;
-                Form1.E_Name.SetFocus;
+                ClientForm.E_Name.Text := AnsiToUTF8('');
+                ClientForm.P_Name.Top := 200;
+                ClientForm.P_Name.Left := 200;
+                ClientForm.P_Name.Visible := true;
+                ClientForm.E_Name.SetFocus;
               end;                                                        //E if: ok
             end;                                                        //E if: OK
           end;
           $01: if (key = 13) then
-              if (length(Form1.E_Name.Text) = 0) then
+              if (length(ClientForm.E_Name.Text) = 0) then
               begin             //? Noch kein Name
-                Form1.E_Name.Text := AnsiToUTF8('');
-                Form1.P_Name.Visible := true;
-                Form1.E_Name.SetFocus;
+                ClientForm.E_Name.Text := AnsiToUTF8('');
+                ClientForm.P_Name.Visible := true;
+                ClientForm.E_Name.SetFocus;
               end
               else begin                                            //N Noch kein Name
-                if length(Form1.E_Name.Text) > 40 then Form1.E_Name.Text := AnsiToUTF8(copy(Form1.E_Name.Text, 1, 39))//? Text zu lang
+                if length(ClientForm.E_Name.Text) > 40 then ClientForm.E_Name.Text := AnsiToUTF8(copy(ClientForm.E_Name.Text, 1, 39))//? Text zu lang
                 //  Text begrenzen
                 ;                                                    //E if: Text zu lang
-                Schiff.Captain := Form1.E_Name.Text;                      //  Captain festlegen
+                Schiff.Captain := ClientForm.E_Name.Text;                      //  Captain festlegen
                 Schiff.Typ := '1';                                        //  Neues Schiff erzeugen
                 Schiff.Guthaben := 100000;
                 Schiff.Legal := 0;
@@ -1757,9 +1757,9 @@ begin
                 Schiff.Illegal := 0;
                 Schiff.LadIlleg := 'nein';
                 inc(prgwo);                                             //  Ablauf weiter
-                form1.m_Anz.Text := AnsiToUTF8('1');                                  //  Memo l�schen
-                form1.M_Anz.SetFocus;                                   //  Tasteneingaben hierher
-                Form1.P_Name.Visible := false;
+                ClientForm.m_Anz.Text := AnsiToUTF8('1');                                  //  Memo l�schen
+                ClientForm.M_Anz.SetFocus;                                   //  Tasteneingaben hierher
+                ClientForm.P_Name.Visible := false;
                 erg := datsc;                                             //  Serverdatei lesen
                 if (erg = 1) then
                 begin                                 //? OK
@@ -1806,8 +1806,8 @@ begin
               AuftrSchr;                                                //  Schiff beladen
               prgwo := 0;                                                            //  Anfang Programm
               Bs_Update;                                                           //  Bildschirm-Update
-              Form1.M_Info.Text := AnsiToUTF8('Bitte identifizieren Sie sich');
-              Form1.M_Info.Lines.Add(AnsiToUTF8('                               ... Ausweis'));
+              ClientForm.M_Info.Text := AnsiToUTF8('Bitte identifizieren Sie sich');
+              ClientForm.M_Info.Lines.Add(AnsiToUTF8('                               ... Ausweis'));
             end;
           end;
           $20: begin                                                         //C Illegalen Auftrag suchen
@@ -1817,8 +1817,8 @@ begin
             begin
               prgwo := 0;                                                            //  Anfang Programm
               Bs_Update;                                                           //  Bildschirm-Update
-              Form1.M_Info.Text := AnsiToUTF8('Bitte identifizieren Sie sich');
-              Form1.M_Info.Lines.Add(AnsiToUTF8('                                 3.. Taste'));
+              ClientForm.M_Info.Text := AnsiToUTF8('Bitte identifizieren Sie sich');
+              ClientForm.M_Info.Lines.Add(AnsiToUTF8('                                 3.. Taste'));
             end;
           end;
           $21: if key = 13 then
@@ -1826,30 +1826,30 @@ begin
               AuftrSchr;                                                //  Schiff beladen
               prgwo := 0;                                                            //  Anfang Programm
               Bs_Update;                                                           //  Bildschirm-Update
-              Form1.M_Info.Text := AnsiToUTF8('Bitte identifizieren Sie sich');
-              Form1.M_Info.Lines.Add(AnsiToUTF8('                                 4.. Taste'));
+              ClientForm.M_Info.Text := AnsiToUTF8('Bitte identifizieren Sie sich');
+              ClientForm.M_Info.Lines.Add(AnsiToUTF8('                                 4.. Taste'));
             end;//C Illegalen Auftrag suchen
 
           $30: begin                                                         //C Beladen
             erg := Beladen(false);
             prgwo := 0;                                                            //  Anfang Programm
             Bs_Update;                                                           //  Bildschirm-Update
-            Form1.M_Info.Text := AnsiToUTF8('Bitte identifizieren Sie sich');
-            Form1.M_Info.Lines.Add(AnsiToUTF8('                               ... Ausweis'));
+            ClientForm.M_Info.Text := AnsiToUTF8('Bitte identifizieren Sie sich');
+            ClientForm.M_Info.Lines.Add(AnsiToUTF8('                               ... Ausweis'));
           end;
           $40: begin                                                         //C Entladen
             erg := Entladen(false);
             prgwo := 0;                                                            //  Anfang Programm
             Bs_Update;                                                           //  Bildschirm-Update
-            Form1.M_Info.Text := AnsiToUTF8('Bitte identifizieren Sie sich');
-            Form1.M_Info.Lines.Add(AnsiToUTF8('                               ... Ausweis'));
+            ClientForm.M_Info.Text := AnsiToUTF8('Bitte identifizieren Sie sich');
+            ClientForm.M_Info.Lines.Add(AnsiToUTF8('                               ... Ausweis'));
           end;
           else
           begin
             prgwo := 0;
             Bs_Update;                                                           //  Bildschirm-Update
-            Form1.M_Info.Text := AnsiToUTF8('Bitte identifizieren Sie sich');
-            Form1.M_Info.Lines.Add(AnsiToUTF8('                                 7.. Taste'));
+            ClientForm.M_Info.Text := AnsiToUTF8('Bitte identifizieren Sie sich');
+            ClientForm.M_Info.Lines.Add(AnsiToUTF8('                                 7.. Taste'));
           end;
         end//? Tastertureingabe
       //E case prgwo
@@ -1873,7 +1873,7 @@ begin
   OLActiveCaption := TrimRight(Title);
 end;
 //******************************************************************************
-procedure TForm1.FormCreate (Sender: TObject);
+procedure TClientForm.FormCreate (Sender: TObject);
 var
   h: THandle;
 begin
@@ -1894,18 +1894,18 @@ begin
   Bs_Update;                                                                    //  Bildschirm-Update
 end;
 
-procedure TForm1.Button1Click (Sender: TObject);
+procedure TClientForm.Button1Click (Sender: TObject);
 begin
   Application.MessageBox('Netzwerkfehler', '', 0);
 end;
 
-procedure TForm1.FormKeyDown (Sender: TObject; var Key: Word;
+procedure TClientForm.FormKeyDown (Sender: TObject; var Key: Word;
 Shift: TShiftState);
 begin
   Tastenaw(Key);                                                                     //  Tasten auswerten
 end;
 
-procedure TForm1.Timer1Timer (Sender: TObject);
+procedure TClientForm.Timer1Timer (Sender: TObject);
 begin
   random(10000);
 end;

@@ -33,19 +33,19 @@ uses
 procedure TTestPolizei.SetUp;
 begin
   inherited SetUp;
-  Form1 := TForm1.CreateNew(nil);
-  Form1.Label1 := TLabel.Create(Form1);
-  Form1.Label1.Parent := Form1;
-  Form1.Edit1 := TEdit.Create(Form1);
-  Form1.Edit1.Parent := Form1;
-  Form1.Memo1 := TMemo.Create(Form1);
-  Form1.Memo1.Parent := Form1;
+  PolizeiForm := TPolizeiForm.CreateNew(nil);
+  PolizeiForm.Label1 := TLabel.Create(PolizeiForm);
+  PolizeiForm.Label1.Parent := PolizeiForm;
+  PolizeiForm.Edit1 := TEdit.Create(PolizeiForm);
+  PolizeiForm.Edit1.Parent := PolizeiForm;
+  PolizeiForm.Memo1 := TMemo.Create(PolizeiForm);
+  PolizeiForm.Memo1.Parent := PolizeiForm;
 end;
 
 procedure TTestPolizei.TearDown;
 begin
-  Form1.Free;
-  Form1 := nil;
+  PolizeiForm.Free;
+  PolizeiForm := nil;
   inherited TearDown;
 end;
 
@@ -53,70 +53,70 @@ procedure TTestPolizei.TestPolizeiMemo1ColorLegal;
 begin
   polizeiunit.Schiff.Illegal := 0;
   polizeiunit.polizei;
-  AssertEquals(Form1.Memo1.Color, clGreen);
+  AssertEquals(PolizeiForm.Memo1.Color, clGreen);
 end;
 
 procedure TTestPolizei.TestPolizeiLabel1ColorLegal;
 begin
   polizeiunit.Schiff.Illegal := 0;
   polizeiunit.polizei;
-  AssertEquals(Form1.Label1.Color, clGreen);
+  AssertEquals(PolizeiForm.Label1.Color, clGreen);
 end;
 
 procedure TTestPolizei.TestPolizeiEdit1ColorLegal;
 begin
   polizeiunit.Schiff.Illegal := 0;
   polizeiunit.polizei;
-  AssertEquals(Form1.Edit1.Color, clGreen);
+  AssertEquals(PolizeiForm.Edit1.Color, clGreen);
 end;
 
 procedure TTestPolizei.TestPolizeiMemo1ColorIllegal;
 begin
   polizeiunit.Schiff.Illegal := 1;
   polizeiunit.polizei;
-  AssertEquals(Form1.Memo1.Color, clRed);
+  AssertEquals(PolizeiForm.Memo1.Color, clRed);
 end;
 
 procedure TTestPolizei.TestPolizeiLabel1ColorIllegal;
 begin
   polizeiunit.Schiff.Illegal := 1;
   polizeiunit.polizei;
-  AssertEquals(Form1.Label1.Color, clRed);
+  AssertEquals(PolizeiForm.Label1.Color, clRed);
 end;
 
 procedure TTestPolizei.TestPolizeiEdit1ColorIllegal;
 begin
   polizeiunit.Schiff.Illegal := 1;
   polizeiunit.polizei;
-  AssertEquals(Form1.Edit1.Color, clRed);
+  AssertEquals(PolizeiForm.Edit1.Color, clRed);
 end;
 
 procedure TTestPolizei.TestPolizeiMemo1Lines0;
 begin
   polizeiunit.Schiff.Illegal := 0;
   polizeiunit.polizei;
-  AssertEquals(Form1.Memo1.Lines[9], AnsiToUTF8('Illegaler Auftrag: 0'));
+  AssertEquals(PolizeiForm.Memo1.Lines[9], AnsiToUTF8('Illegaler Auftrag: 0'));
 end;
 
 procedure TTestPolizei.TestPolizeiMemo1Lines1;
 begin
   polizeiunit.Schiff.Illegal := 1;
   polizeiunit.polizei;
-  AssertEquals(Form1.Memo1.Lines[9], AnsiToUTF8('Illegaler Auftrag: 1'));
+  AssertEquals(PolizeiForm.Memo1.Lines[9], AnsiToUTF8('Illegaler Auftrag: 1'));
 end;
 
 procedure TTestPolizei.TestPolizeiMemo1LinesNegative;
 begin
   polizeiunit.Schiff.Illegal := -1;
   polizeiunit.polizei;
-  AssertEquals(Form1.Memo1.Lines[9], AnsiToUTF8('Illegaler Auftrag: -1'));
+  AssertEquals(PolizeiForm.Memo1.Lines[9], AnsiToUTF8('Illegaler Auftrag: -1'));
 end;
 
 procedure TTestPolizei.TestPolizeiMemo1LinesIntLimit;
 begin
   polizeiunit.Schiff.Illegal := 2147483647;
   polizeiunit.polizei;
-  AssertEquals(Form1.Memo1.Lines[9], AnsiToUTF8('Illegaler Auftrag: 2147483647'));
+  AssertEquals(PolizeiForm.Memo1.Lines[9], AnsiToUTF8('Illegaler Auftrag: 2147483647'));
 end;
 
 initialization

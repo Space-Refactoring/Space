@@ -1,4 +1,4 @@
-program polizei;
+﻿program polizei;
 
 {$mode objfpc}{$H+}
 
@@ -15,6 +15,6 @@ uses
 begin
   RequireDerivedFormResource := True;
   Application.Initialize;
-  Application.CreateForm(TForm1, Form1);
+  Application.CreateForm(TPolizeiForm, PolizeiForm);
   Application.Run;
 end.
