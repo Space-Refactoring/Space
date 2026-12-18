@@ -6,7 +6,7 @@ uses
   Interfaces,
   Forms,
   consoletestrunner,
-  DatscTest;
+  DatscTest,
   TestHelloWorld,
   TestPolizei;
 
