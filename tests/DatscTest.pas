@@ -5,7 +5,7 @@
 interface
 
 uses
-  Classes, SysUtils, FileUtil, fpcunit, testregistry, clientunit;
+  Classes, SysUtils, FileUtil, fpcunit, testregistry;
 
 type
   TDatscTest = class(TTestCase)
@@ -13,7 +13,6 @@ type
     FRoot, FPrimary, FSecondary: string;
     function DataText: string;
     function ReadText (const AFile: string): string;
-    procedure WriteText (const AFile, AText: string);
     function PrimaryFile (const AName: string): string;
     function SecondaryFile (const AName: string): string;
   protected
@@ -33,6 +32,8 @@ type
   end;
 
 implementation
+uses
+  clientunit;
 
 function TDatscTest.PrimaryFile (const AName: string): string;
 begin
