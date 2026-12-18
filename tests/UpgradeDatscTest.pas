@@ -118,13 +118,13 @@ end;
 
 function TUpgradeDatscTest.ExpectedData: string;
 begin
-  Result := 'Captain' + LineEnding + 'Mira' + LineEnding +
-    'Raumschiff' + LineEnding + 'Falke' + LineEnding +
-    'Guthaben' + LineEnding + '120' + LineEnding +
-    'Legaler Auftrag' + LineEnding + '3' + LineEnding +
-    'Geladen?' + LineEnding + 'Nein' + LineEnding +
-    'Illegaler Auftrag' + LineEnding + '4' + LineEnding +
-    'Geladen?' + LineEnding + 'Ja' + LineEnding;
+  Result := 'Captain' + sLineBreak + 'Mira' + sLineBreak +
+    'Raumschiff' + sLineBreak + 'Falke' + sLineBreak +
+    'Guthaben' + sLineBreak + '120' + sLineBreak +
+    'Legaler Auftrag' + sLineBreak + '3' + sLineBreak +
+    'Geladen?' + sLineBreak + 'Nein' + sLineBreak +
+    'Illegaler Auftrag' + sLineBreak + '4' + sLineBreak +
+    'Geladen?' + sLineBreak + 'Ja' + sLineBreak;
 end;
 
 procedure TUpgradeDatscTest.TestErstelltDatendatei;
@@ -136,7 +136,7 @@ end;
 
 procedure TUpgradeDatscTest.TestUeberschreibtDatendatei;
 begin
-  WriteText(FDataFile, 'Alter Inhalt' + LineEnding);
+  WriteText(FDataFile, 'Alter Inhalt' + sLineBreak);
   AssertEquals('Rueckgabewert', 1, Integer(upgradeunit.datsc));
   AssertEquals('Alter Inhalt wird ersetzt', ExpectedData, ReadText(FDataFile));
 end;
@@ -146,15 +146,15 @@ begin
   AssertEquals('Rueckgabewert', 1, Integer(upgradeunit.datsc));
   AssertTrue('Logdatei existiert', FileExists(FLogFile));
   AssertEquals('Neue Logdatei mit Trennlinie',
-    '----------------------' + LineEnding + ExpectedData, ReadText(FLogFile));
+    '----------------------' + sLineBreak + ExpectedData, ReadText(FLogFile));
 end;
 
 procedure TUpgradeDatscTest.TestErweitertLogdatei;
 begin
-  WriteText(FLogFile, 'Alter Eintrag' + LineEnding);
+  WriteText(FLogFile, 'Alter Eintrag' + sLineBreak);
   AssertEquals('Rueckgabewert', 1, Integer(upgradeunit.datsc));
   AssertEquals('Alter Eintrag bleibt erhalten',
-    'Alter Eintrag' + LineEnding + '----- Upgrade ------' + LineEnding +
+    'Alter Eintrag' + sLineBreak + '----- Upgrade ------' + sLineBreak +
     ExpectedData, ReadText(FLogFile));
 end;
 
@@ -167,7 +167,7 @@ end;
 
 procedure TUpgradeDatscTest.TestUeberschreibtInfoDatei;
 begin
-  WriteText(FInfoFile, 'Alter Inhalt' + LineEnding);
+  WriteText(FInfoFile, 'Alter Inhalt' + sLineBreak);
   AssertEquals('Rueckgabewert', 1, Integer(upgradeunit.datsc));
   AssertEquals('Alter Inhalt wird ersetzt', ExpectedData, ReadText(FInfoFile));
 end;
@@ -201,7 +201,7 @@ begin
   AssertFalse('Info-Datei fehlt', FileExists(FInfoFile));
   AssertEquals('Datendatei wird geschrieben', ExpectedData, ReadText(FDataFile));
   AssertEquals('Logdatei wird geschrieben',
-    '----------------------' + LineEnding + ExpectedData, ReadText(FLogFile));
+    '----------------------' + sLineBreak + ExpectedData, ReadText(FLogFile));
 end;
 
 procedure TUpgradeDatscTest.TestUngewoehnlicheGueltigeWerte;
@@ -210,13 +210,13 @@ var
 begin
   upgradeunit.Schiff.Captain := '';
   upgradeunit.Schiff.Guthaben := 0;
-  ExpectedContent := 'Captain' + LineEnding + LineEnding +
-    'Raumschiff' + LineEnding + 'Falke' + LineEnding +
-    'Guthaben' + LineEnding + '0' + LineEnding +
-    'Legaler Auftrag' + LineEnding + '3' + LineEnding +
-    'Geladen?' + LineEnding + 'Nein' + LineEnding +
-    'Illegaler Auftrag' + LineEnding + '4' + LineEnding +
-    'Geladen?' + LineEnding + 'Ja' + LineEnding;
+  ExpectedContent := 'Captain' + sLineBreak + sLineBreak +
+    'Raumschiff' + sLineBreak + 'Falke' + sLineBreak +
+    'Guthaben' + sLineBreak + '0' + sLineBreak +
+    'Legaler Auftrag' + sLineBreak + '3' + sLineBreak +
+    'Geladen?' + sLineBreak + 'Nein' + sLineBreak +
+    'Illegaler Auftrag' + sLineBreak + '4' + sLineBreak +
+    'Geladen?' + sLineBreak + 'Ja' + sLineBreak;
   AssertEquals('Rueckgabewert bei Randwerten', 1, Integer(upgradeunit.datsc));
   AssertEquals('Randwerte in Datendatei', ExpectedContent, ReadText(FDataFile));
   AssertEquals('Randwerte in Info-Datei', ExpectedContent, ReadText(FInfoFile));
