@@ -39,6 +39,10 @@ implementation
 uses
   clientunit;
 
+const
+  UsedFlagText = 'true';
+  UnusedFlagText = 'false';
+
 procedure TUseLesenTest.WriteFile (const FILENAME: string; const Lines: array of string);
 
 var
@@ -63,8 +67,8 @@ var
 begin
   Prefix := IntToStr(SektorNum);
 
-  WriteFile(Prefix + '_CA_use.txt', ['True', 'False']);
-  WriteFile(Prefix + '_CB_use.txt', ['False', 'True']);
+  WriteFile(Prefix + '_CA_use.txt', [UsedFlagText, UnusedFlagText]);
+  WriteFile(Prefix + '_CB_use.txt', [UnusedFlagText, UsedFlagText]);
 
   ServerPath := FTestDir;
   Sektor := SektorNum;
@@ -125,7 +129,7 @@ end;
 procedure TUseLesenTest.MissingAFileResetsAAndStillReadsB;
 begin
 
-  WriteFile('5_CB_use.txt', ['True', 'False']);
+  WriteFile('5_CB_use.txt', [UsedFlagText, UnusedFlagText]);
   ServerPath := FTestDir;
   Sektor := 5;
   A_Code_vb := 2;
@@ -145,7 +149,7 @@ end;
 
 procedure TUseLesenTest.MissingBFileResetsBAndStillReadsA;
 begin
-  WriteFile('5_CA_use.txt', ['False', 'True']);
+  WriteFile('5_CA_use.txt', [UnusedFlagText, UsedFlagText]);
   ServerPath := FTestDir;
   Sektor := 5;
   A_Code_vb := 2;
@@ -166,8 +170,8 @@ end;
 procedure TUseLesenTest.ShortFilesLeaveRemainingFlagsFalse;
 begin
 
-  WriteFile('5_CA_use.txt', ['True']);
-  WriteFile('5_CB_use.txt', ['False']);
+  WriteFile('5_CA_use.txt', [UsedFlagText]);
+  WriteFile('5_CB_use.txt', [UnusedFlagText]);
   ServerPath := FTestDir;
   Sektor := 5;
   A_Code_vb := 3;
@@ -191,9 +195,8 @@ end;
 
 procedure TUseLesenTest.OnlyExactTrueMarksCodeAsUsed;
 begin
-  //UseLesen checks the spelling
-  WriteFile('5_CA_use.txt', ['True', 'True', ' True', 'True ']);
-  WriteFile('5_CB_use.txt', ['False', '', 'True', 'True']);
+  WriteFile('5_CA_use.txt', [UsedFlagText, 'True', ' ' + UsedFlagText, UsedFlagText + ' ']);
+  WriteFile('5_CB_use.txt', [UnusedFlagText, '', UsedFlagText, 'True']);
   ServerPath := FTestDir;
   Sektor := 5;
   A_Code_vb := 4;
@@ -201,13 +204,13 @@ begin
 
   UseLesen;
 
-  AssertTrue('A1: exakt True', ACodeUse[1]);
+  AssertTrue('A1: exakt ' + UsedFlagText, ACodeUse[1]);
   AssertFalse('A2: True', ACodeUse[2]);
   AssertFalse('A3: fuehrendes Leerzeichen', ACodeUse[3]);
   AssertFalse('A4: folgendes Leerzeichen', ACodeUse[4]);
   AssertFalse('B1: False', BCodeUse[1]);
   AssertFalse('B2: leere Zeile', BCodeUse[2]);
-  AssertTrue('B3: exakt True', BCodeUse[3]);
+  AssertTrue('B3: exakt ' + UsedFlagText, BCodeUse[3]);
   AssertFalse('B4: True', BCodeUse[4]);
 end;
 
@@ -236,14 +239,14 @@ begin
   Sektor := 5;
   A_Code_vb := 2;
   B_Code_vb := 2;
-  WriteFile('5_CA_use.txt', ['True', 'False']);
-  WriteFile('5_CB_use.txt', ['False', 'True']);
+  WriteFile('5_CA_use.txt', [UsedFlagText, UnusedFlagText]);
+  WriteFile('5_CB_use.txt', [UnusedFlagText, UsedFlagText]);
   UseLesen;
   AssertTrue('Erster Aufruf: A1', ACodeUse[1]);
   AssertTrue('Erster Aufruf: B2', BCodeUse[2]);
 
-  WriteFile('5_CA_use.txt', ['False', 'True']);
-  WriteFile('5_CB_use.txt', ['True', 'False']);
+  WriteFile('5_CA_use.txt', [UnusedFlagText, UsedFlagText]);
+  WriteFile('5_CB_use.txt', [UsedFlagText, UnusedFlagText]);
   UseLesen;
 
   AssertFalse('Zweiter Aufruf: A1', ACodeUse[1]);
