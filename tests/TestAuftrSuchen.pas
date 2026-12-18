@@ -141,14 +141,25 @@ end;
 procedure TTestAuftrSuchen.TestSchifftyp1;
 var
   I, Auftrag_Nr: Integer;
+  ErwarteteReihenfolge: array[1..4] of Integer;
+  RandSeedSpeicher: LongInt;
 begin
   Schiff.Typ := '1';
+
+  RandSeedSpeicher := RandSeed;
+  for I := 1 to 4 do
+    repeat
+      ErwarteteReihenfolge[I] := Random(A_Auftr_vb);
+    until ErwarteteReihenfolge[I] > 0;
+  RandSeed := RandSeedSpeicher;
 
   AuftrSuchen;
 
   for I := 1 to 4 do
   begin
     Auftrag_Nr := W_Auftr[I].nr;
+    AssertEquals('Reihenfolge der Auftraege muss richtig sein',
+    ErwarteteReihenfolge[I], Auftrag_Nr);
     AssertTrue('Auftrage muessen aus Liste A gewaehlt werden',
     AuftraegeSindGleich(A_Auftr[Auftrag_Nr], W_Auftr[I]));
   end;
@@ -157,14 +168,25 @@ end;
 procedure TTestAuftrSuchen.TestSchifftyp2;
 var
   I, Auftrag_Nr: Integer;
+  ErwarteteReihenfolge: array[1..4] of Integer;
+  RandSeedSpeicher: LongInt;
 begin
   Schiff.Typ := '2';
+
+  RandSeedSpeicher := RandSeed;
+  for I := 1 to 4 do
+    repeat
+      ErwarteteReihenfolge[I] := Random(B_Auftr_vb);
+    until ErwarteteReihenfolge[I] > 0;
+  RandSeed := RandSeedSpeicher;
 
   AuftrSuchen;
 
   for I := 1 to 4 do
   begin
     Auftrag_Nr := W_Auftr[I].nr;
+    AssertEquals('Reihenfolge der Auftraege muss richtig sein',
+    ErwarteteReihenfolge[I], Auftrag_Nr);
     AssertTrue('Auftrage muessen aus Liste B gewaehlt werden',
     AuftraegeSindGleich(B_Auftr[Auftrag_Nr], W_Auftr[I]));
   end;
@@ -173,14 +195,25 @@ end;
 procedure TTestAuftrSuchen.TestLeererSchiffstyp;
 var
   I, Auftrag_Nr: Integer;
+  ErwarteteReihenfolge: array[1..4] of Integer;
+  RandSeedSpeicher: LongInt;
 begin
   Schiff.Typ := '';
+
+  RandSeedSpeicher := RandSeed;
+  for I := 1 to 4 do
+    repeat
+      ErwarteteReihenfolge[I] := Random(B_Auftr_vb);
+    until ErwarteteReihenfolge[I] > 0;
+  RandSeed := RandSeedSpeicher;
 
   AuftrSuchen;
 
   for I := 1 to 4 do
   begin
     Auftrag_Nr := W_Auftr[I].nr;
+    AssertEquals('Reihenfolge der Auftraege muss richtig sein',
+    ErwarteteReihenfolge[I], Auftrag_Nr);
     AssertTrue('Auftrage muessen aus Liste B gewaehlt werden',
     AuftraegeSindGleich(B_Auftr[Auftrag_Nr], W_Auftr[I]));
   end;
@@ -224,14 +257,25 @@ end;
 procedure TTestAuftrSuchen.TestVierAuftraegeVerfuegbar;
 var
   I, Auftrag_Nr: Integer;
+  ErwarteteReihenfolge: array[1..4] of Integer;
+  RandSeedSpeicher: LongInt;
 begin
   A_Auftr_vb := 5;
+
+  RandSeedSpeicher := RandSeed;
+  for I := 1 to 4 do
+    repeat
+      ErwarteteReihenfolge[I] := Random(A_Auftr_vb);
+    until ErwarteteReihenfolge[I] > 0;
+  RandSeed := RandSeedSpeicher;
 
   AuftrSuchen;
 
   for I := 1 to 4 do
   begin
     Auftrag_Nr := W_Auftr[I].nr;
+    AssertEquals('Reihenfolge der Auftraege muss richtig sein',
+    ErwarteteReihenfolge[I], Auftrag_Nr);
     AssertTrue('Auftragsnummer muss zwischen 1 und 4 liegen',
     (Auftrag_Nr >= 1) and (Auftrag_Nr <= 4));
   end;
