@@ -136,7 +136,7 @@ end;
 
 procedure TUpgradeDatscTest.TestUeberschreibtDatendatei;
 begin
-  WriteText(FDataFile, 'Alter Inhalt' + sLineBreak);
+  WriteText(FDataFile, string('Alter Inhalt' + sLineBreak));
   AssertEquals('Rueckgabewert', 1, Integer(upgradeunit.datsc));
   AssertEquals('Alter Inhalt wird ersetzt', ExpectedData, ReadText(FDataFile));
 end;
