@@ -84,19 +84,6 @@ begin
   end;
 end;
 
-procedure WriteFixtureText (const AFile, AText: string);
-var
-  Lines: TStringList;
-begin
-  Lines := TStringList.Create;
-  try
-    Lines.Text := AText;
-    Lines.SaveToFile(AFile);
-  finally
-    Lines.Free;
-  end;
-end;
-
 procedure TDatscTest.SetUp;
 begin
   inherited SetUp;
@@ -146,8 +133,17 @@ begin
 end;
 
 procedure TDatscTest.AppendsSectorEntryToExistingLog;
+var
+  ExistingLog: TStringList;
 begin
-  WriteFixtureText(PrimaryFile('Log_42.txt'), 'alter Eintrag' + LineEnding);
+  ExistingLog := TStringList.Create;
+  try
+    ExistingLog.Add('alter Eintrag');
+    ExistingLog.SaveToFile(PrimaryFile('Log_42.txt'));
+  finally
+    ExistingLog.Free;
+  end;
+
   AssertEquals('Rueckgabewert', 1, Integer(datsc));
   AssertEquals('Bestehendes Log bleibt erhalten',
   'alter Eintrag' + LineEnding + '----- Sektor:5 ------' + LineEnding + DataText,
@@ -155,8 +151,17 @@ begin
 end;
 
 procedure TDatscTest.OverwritesExistingDataFile;
+var
+  ExistingData: TStringList;
 begin
-  WriteFixtureText(PrimaryFile('Dat_42.txt'), 'veraltete Daten' + LineEnding);
+  ExistingData := TStringList.Create;
+  try
+    ExistingData.Add('veraltete Daten');
+    ExistingData.SaveToFile(PrimaryFile('Dat_42.txt'));
+  finally
+    ExistingData.Free;
+  end;
+
   AssertEquals('Rueckgabewert', 1, Integer(datsc));
   AssertEquals('Dat-Datei wird ersetzt', DataText, ReadText(PrimaryFile('Dat_42.txt')));
 end;
