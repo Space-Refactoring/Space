@@ -84,7 +84,7 @@ begin
   end;
 end;
 
-procedure TDatscTest.WriteText (const AFile, AText: string);
+procedure WriteFixtureText (const AFile, AText: string);
 var
   Lines: TStringList;
 begin
@@ -147,7 +147,7 @@ end;
 
 procedure TDatscTest.AppendsSectorEntryToExistingLog;
 begin
-  WriteText(PrimaryFile('Log_42.txt'), 'alter Eintrag' + LineEnding);
+  WriteFixtureText(PrimaryFile('Log_42.txt'), 'alter Eintrag' + LineEnding);
   AssertEquals('Rueckgabewert', 1, Integer(datsc));
   AssertEquals('Bestehendes Log bleibt erhalten',
   'alter Eintrag' + LineEnding + '----- Sektor:5 ------' + LineEnding + DataText,
@@ -156,7 +156,7 @@ end;
 
 procedure TDatscTest.OverwritesExistingDataFile;
 begin
-  WriteText(PrimaryFile('Dat_42.txt'), 'veraltete Daten' + LineEnding);
+  WriteFixtureText(PrimaryFile('Dat_42.txt'), 'veraltete Daten' + LineEnding);
   AssertEquals('Rueckgabewert', 1, Integer(datsc));
   AssertEquals('Dat-Datei wird ersetzt', DataText, ReadText(PrimaryFile('Dat_42.txt')));
 end;

@@ -10,9 +10,9 @@ uses
 
 type
 
-  { TForm1 }
+  { TPolizeiForm }
 
-  TForm1 = class(TForm)
+  TPolizeiForm = class(TForm)
     Edit1: TEdit;
     Image1: TImage;
     Label1: TLabel;
@@ -34,7 +34,7 @@ type
   end;
 
 var
-  Form1: TForm1;
+  PolizeiForm: TPolizeiForm;
 
 type
   str10 = string[10];
@@ -262,41 +262,41 @@ var
   i: integer;
 begin
   erg := 0;
-  Form1.Label1.Visible := false;
-  Form1.Edit1.Visible := false;
-  Form1.Edit1.Text := '';;
-  Form1.Memo1.Clear;
-  Form1.Memo1.Text := 'Polizei';
-  Form1.Memo1.Color := clBlack;
-  Form1.Memo1.Visible := true;
-  Form1.Memo1.Lines.Add('');
-  Form1.Memo1.Lines.Add(AnsiToUTF8('Captain: ' + Schiff.Captain));
-  Form1.Memo1.Lines.Add(AnsiToUTF8('Raumschiff: Space Car ' + Schiff.Typ));
-  Form1.Memo1.Lines.Add(AnsiToUTF8(''));
-  Form1.Memo1.Lines.Add(AnsiToUTF8('Credits: ' + inttostr(Schiff.Guthaben)));
+  PolizeiForm.Label1.Visible := false;
+  PolizeiForm.Edit1.Visible := false;
+  PolizeiForm.Edit1.Text := '';;
+  PolizeiForm.Memo1.Clear;
+  PolizeiForm.Memo1.Text := 'Polizei';
+  PolizeiForm.Memo1.Color := clBlack;
+  PolizeiForm.Memo1.Visible := true;
+  PolizeiForm.Memo1.Lines.Add('');
+  PolizeiForm.Memo1.Lines.Add(AnsiToUTF8('Captain: ' + Schiff.Captain));
+  PolizeiForm.Memo1.Lines.Add(AnsiToUTF8('Raumschiff: Space Car ' + Schiff.Typ));
+  PolizeiForm.Memo1.Lines.Add(AnsiToUTF8(''));
+  PolizeiForm.Memo1.Lines.Add(AnsiToUTF8('Credits: ' + inttostr(Schiff.Guthaben)));
 
-  Form1.Memo1.Lines.Add(AnsiToUTF8('Legaler Auftrag: ' + inttostr(Schiff.Legal)));
-  Form1.Memo1.Lines.Add(AnsiToUTF8('Geladen: ' + Schiff.LadLegal));
-  Form1.Memo1.Lines.Add(AnsiToUTF8(''));
-  Form1.Memo1.Lines.Add(AnsiToUTF8('Illegaler Auftrag: ' + inttostr(Schiff.Illegal)));
-  Form1.Memo1.Lines.Add(AnsiToUTF8('Geladen: ' + Schiff.LadIlleg));
+  PolizeiForm.Memo1.Lines.Add(AnsiToUTF8('Legaler Auftrag: ' + inttostr(Schiff.Legal)));
+  PolizeiForm.Memo1.Lines.Add(AnsiToUTF8('Geladen: ' + Schiff.LadLegal));
+  PolizeiForm.Memo1.Lines.Add(AnsiToUTF8(''));
+  PolizeiForm.Memo1.Lines.Add(AnsiToUTF8('Illegaler Auftrag: ' + inttostr(Schiff.Illegal)));
+  PolizeiForm.Memo1.Lines.Add(AnsiToUTF8('Geladen: ' + Schiff.LadIlleg));
 
   if (Schiff.Illegal > 0) then
   begin
-    Form1.Memo1.Color := clRed;
-    Form1.Label1.Color := clRed;
-    Form1.Edit1.Color := clRed;
-    Form1.Label1.Visible := true;
-    Form1.Edit1.Visible := true;
-    if Form1.Visible then Form1.Edit1.SetFocus;
+    PolizeiForm.Memo1.Color := clRed;
+    PolizeiForm.Label1.Color := clRed;
+    PolizeiForm.Edit1.Color := clRed;
+    PolizeiForm.Label1.Visible := true;
+    PolizeiForm.Edit1.Visible := true;
+    if PolizeiForm.Visible then PolizeiForm.Edit1.SetFocus;
   end
   else begin
-    Form1.Memo1.Color := clGreen;
-    Form1.Label1.Color := clGreen;
-    Form1.Edit1.Color := clGreen;
-    Form1.Label1.Visible := true;
-    Form1.Edit1.Visible := true;
-    if Form1.Visible then Form1.Edit1.SetFocus;
+    PolizeiForm.Memo1.Color := clGreen;
+    PolizeiForm.Label1.Color := clGreen;
+    PolizeiForm.Edit1.Color := clGreen;
+    PolizeiForm.Label1.Visible := true;
+    PolizeiForm.Edit1.Visible := true;
+    if PolizeiForm.Visible then PolizeiForm.Edit1.SetFocus;
   end;
 end;
 //******************************************************************************
@@ -363,7 +363,7 @@ begin
     else begin                                                         //N Nummer
       if (key >= 13) and (key <= ord('z')) then
       begin                     //? Tastertureingabe
-        Form1.Memo1.Visible := false;
+        PolizeiForm.Memo1.Visible := false;
         if (length(rfid) = 10) then
         begin
           erg := 1;
@@ -384,16 +384,16 @@ begin
   end;                                                                          //E case: Taste
 end;                                                                            //E procedure
 
-{ TForm1 }
+{ TPolizeiForm }
 
-procedure TForm1.FormCreate (Sender: TObject);
+procedure TPolizeiForm.FormCreate (Sender: TObject);
 begin
   PrgPathLesen;                                                                 //  Startpfad lesen
   IniLesen;                                                                     //  Ini-File lesen
-  Form1.Image1.Picture.LoadFromFile(ProgrammPath + '\Polizei.bmp');
+  PolizeiForm.Image1.Picture.LoadFromFile(ProgrammPath + '\Polizei.bmp');
 end;
 
-procedure TForm1.Edit1KeyDown (Sender: TObject; var Key: Word; Shift: TShiftState);
+procedure TPolizeiForm.Edit1KeyDown (Sender: TObject; var Key: Word; Shift: TShiftState);
 var
   s: string;
   zahl: boolean;
@@ -401,14 +401,14 @@ var
 begin
   case key of                                                                   //> Taste
   $1b: begin                                                                  //C ESC
-    Form1.Label1.Visible := false;
-    Form1.Edit1.Visible := false;
-    Form1.Memo1.Visible := false;
-    Form1.Edit1.Text := '';;
-    Form1.Memo1.Clear;
+    PolizeiForm.Label1.Visible := false;
+    PolizeiForm.Edit1.Visible := false;
+    PolizeiForm.Memo1.Visible := false;
+    PolizeiForm.Edit1.Text := '';;
+    PolizeiForm.Memo1.Clear;
     Memo2.Visible := false;
     memo2.Clear;
-    Form1.SetFocus;
+    PolizeiForm.SetFocus;
   end;
   $0d: begin                                                                  //C Enter
     s := Edit1.Text;
@@ -450,37 +450,37 @@ begin
   end;
 end;
 
-procedure TForm1.FormKeyDown (Sender: TObject; var Key: Word; Shift: TShiftState);
+procedure TPolizeiForm.FormKeyDown (Sender: TObject; var Key: Word; Shift: TShiftState);
 begin
   Tastenaw(Key);                                                                     //  Tasten auswerten
 end;
 
-procedure TForm1.FormKeyPress (Sender: TObject; var Key: char);
+procedure TPolizeiForm.FormKeyPress (Sender: TObject; var Key: char);
 begin
 
 end;
 
-procedure TForm1.GroupBox1Click (Sender: TObject);
+procedure TPolizeiForm.GroupBox1Click (Sender: TObject);
 begin
 
 end;
 
-procedure TForm1.Memo1Change (Sender: TObject);
+procedure TPolizeiForm.Memo1Change (Sender: TObject);
 begin
 
 end;
 
-procedure TForm1.Memo1KeyDown (Sender: TObject; var Key: Word; Shift: TShiftState);
+procedure TPolizeiForm.Memo1KeyDown (Sender: TObject; var Key: Word; Shift: TShiftState);
 begin
-  Form1.Memo1.Visible := true;
+  PolizeiForm.Memo1.Visible := true;
 end;
 
-procedure TForm1.Memo2KeyDown (Sender: TObject; var Key: Word; Shift: TShiftState);
+procedure TPolizeiForm.Memo2KeyDown (Sender: TObject; var Key: Word; Shift: TShiftState);
 begin
   Edit1.SetFocus;
 end;
 
-procedure TForm1.Timer1Timer (Sender: TObject);
+procedure TPolizeiForm.Timer1Timer (Sender: TObject);
 begin
 end;
 
