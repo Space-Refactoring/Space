@@ -114,13 +114,13 @@ end;
 
 function TPolizeiDatscTest.ExpectedData: string;
 begin
-  Result := 'Captain' + LineEnding + 'Mira' + LineEnding +
-    'Raumschiff' + LineEnding + 'Falke' + LineEnding +
-    'Guthaben' + LineEnding + '120' + LineEnding +
-    'Legaler Auftrag' + LineEnding + '3' + LineEnding +
-    'Geladen?' + LineEnding + 'Nein' + LineEnding +
-    'Illegaler Auftrag' + LineEnding + '4' + LineEnding +
-    'Geladen?' + LineEnding + 'Ja' + LineEnding;
+  Result := 'Captain' + sLineBreak + 'Mira' + sLineBreak +
+    'Raumschiff' + sLineBreak + 'Falke' + sLineBreak +
+    'Guthaben' + sLineBreak + '120' + sLineBreak +
+    'Legaler Auftrag' + sLineBreak + '3' + sLineBreak +
+    'Geladen?' + sLineBreak + 'Nein' + sLineBreak +
+    'Illegaler Auftrag' + sLineBreak + '4' + sLineBreak +
+    'Geladen?' + sLineBreak + 'Ja' + sLineBreak;
 end;
 
 procedure TPolizeiDatscTest.TestErstelltDatendatei;
@@ -132,7 +132,7 @@ end;
 
 procedure TPolizeiDatscTest.TestUeberschreibtDatendatei;
 begin
-  WriteText(FDataFile, 'Alter Inhalt' + LineEnding);
+  WriteText(FDataFile, string('Alter Inhalt' + sLineBreak));
   AssertEquals('Rueckgabewert', 1, Integer(polizeiunit.datsc));
   AssertEquals('Alter Inhalt wird ersetzt', ExpectedData, ReadText(FDataFile));
 end;
@@ -142,15 +142,15 @@ begin
   AssertEquals('Rueckgabewert', 1, Integer(polizeiunit.datsc));
   AssertTrue('Logdatei existiert', FileExists(FLogFile));
   AssertEquals('Neue Logdatei mit Trennlinie',
-    '----------------------' + LineEnding + ExpectedData, ReadText(FLogFile));
+    '----------------------' + sLineBreak + ExpectedData, ReadText(FLogFile));
 end;
 
 procedure TPolizeiDatscTest.TestErweitertLogdatei;
 begin
-  WriteText(FLogFile, 'Alter Eintrag' + LineEnding);
+  WriteText(FLogFile, 'Alter Eintrag' + sLineBreak);
   AssertEquals('Rueckgabewert', 1, Integer(polizeiunit.datsc));
   AssertEquals('Alter Eintrag bleibt erhalten',
-    'Alter Eintrag' + LineEnding + '----- Polizei ------' + LineEnding +
+    'Alter Eintrag' + sLineBreak + '----- Polizei ------' + sLineBreak +
     ExpectedData, ReadText(FLogFile));
 end;
 
@@ -163,7 +163,7 @@ end;
 
 procedure TPolizeiDatscTest.TestUeberschreibtInfoDatei;
 begin
-  WriteText(FInfoFile, 'Alter Inhalt' + LineEnding);
+  WriteText(FInfoFile, 'Alter Inhalt' + sLineBreak);
   AssertEquals('Rueckgabewert', 1, Integer(polizeiunit.datsc));
   AssertEquals('Alter Inhalt wird ersetzt', ExpectedData, ReadText(FInfoFile));
 end;
@@ -197,7 +197,7 @@ begin
   AssertFalse('Info-Datei fehlt', FileExists(FInfoFile));
   AssertEquals('Datendatei wird geschrieben', ExpectedData, ReadText(FDataFile));
   AssertEquals('Logdatei wird geschrieben',
-    '----------------------' + LineEnding + ExpectedData, ReadText(FLogFile));
+    '----------------------' + sLineBreak + ExpectedData, ReadText(FLogFile));
 end;
 
 procedure TPolizeiDatscTest.TestUngewoehnlicheGueltigeWerte;
@@ -206,13 +206,13 @@ var
 begin
   polizeiunit.Schiff.Captain := '';
   polizeiunit.Schiff.Guthaben := 0;
-  ExpectedContent := 'Captain' + LineEnding + LineEnding +
-    'Raumschiff' + LineEnding + 'Falke' + LineEnding +
-    'Guthaben' + LineEnding + '0' + LineEnding +
-    'Legaler Auftrag' + LineEnding + '3' + LineEnding +
-    'Geladen?' + LineEnding + 'Nein' + LineEnding +
-    'Illegaler Auftrag' + LineEnding + '4' + LineEnding +
-    'Geladen?' + LineEnding + 'Ja' + LineEnding;
+  ExpectedContent := 'Captain' + sLineBreak + sLineBreak +
+    'Raumschiff' + sLineBreak + 'Falke' + sLineBreak +
+    'Guthaben' + sLineBreak + '0' + sLineBreak +
+    'Legaler Auftrag' + sLineBreak + '3' + sLineBreak +
+    'Geladen?' + sLineBreak + 'Nein' + sLineBreak +
+    'Illegaler Auftrag' + sLineBreak + '4' + sLineBreak +
+    'Geladen?' + sLineBreak + 'Ja' + sLineBreak;
   AssertEquals('Rueckgabewert bei Randwerten', 1, Integer(polizeiunit.datsc));
   AssertEquals('Randwerte in Datendatei', ExpectedContent, ReadText(FDataFile));
   AssertEquals('Randwerte in Info-Datei', ExpectedContent, ReadText(FInfoFile));
