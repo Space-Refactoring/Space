@@ -16,16 +16,16 @@ type
     FPreviousSchiff: Dock;
     FPreviousLegalOrder: auftr;
     FPreviousIllegalOrder: auftr;
-    FPreviousSektor: byte;
-    FPreviousPrgwo: byte;
-    FPreviousBServerDa: boolean;
+    FPreviousSektor: Byte;
+    FPreviousPrgwo: Byte;
+    FPreviousBServerDa: Boolean;
     FPreviousMessageBoxFunction: TMessageBoxFunction;
-    procedure RunScenario (CurrentSector: byte; const ShipType: string;
-    IsStartSector: boolean);
+    procedure RunScenario (CurrentSector: Byte; const ShipType: string;
+    IsStartSector: Boolean);
     procedure AssertNotLoaded (const StartLocation: string;
-    StartSector: byte; StatusLine: integer);
+    StartSector: Byte; StatusLine: Integer);
     procedure AssertLoaded (const Cargo, Destination: string;
-    DestinationSector: byte; StatusLine: integer);
+    DestinationSector: Byte; StatusLine: Integer);
   protected
     procedure SetUp; override;
     procedure TearDown; override;
@@ -44,10 +44,10 @@ type
 implementation
 
 var
-  MessageBoxWasShown: boolean;
+  MessageBoxWasShown: Boolean;
   MessageBoxText: string;
 
-function CaptureMessageBox (Text, Caption: PChar; Flags: Longint): Integer;
+function CaptureMessageBox (Text, Caption: PChar; Flags: LongInt): Integer;
 begin
   MessageBoxWasShown := True;
   MessageBoxText := StrPas(Text);
@@ -112,10 +112,10 @@ begin
   inherited TearDown;
 end;
 
-procedure TTestBeladen.RunScenario (CurrentSector: byte;
-const ShipType: string; IsStartSector: boolean);
+procedure TTestBeladen.RunScenario (CurrentSector: Byte;
+const ShipType: string; IsStartSector: Boolean);
 var
-  StartSector: byte;
+  StartSector: Byte;
 begin
   Sektor := CurrentSector;
   Schiff.Nr := 88;
@@ -191,7 +191,7 @@ begin
 end;
 
 procedure TTestBeladen.AssertNotLoaded (const StartLocation: string;
-StartSector: byte; StatusLine: integer);
+StartSector: Byte; StatusLine: Integer);
 begin
   AssertEquals('Erster Hinweis auf den Startort',
   AnsiToUTF8('Bitte fliegen Sie zum Beladen nach ' + StartLocation),
@@ -204,11 +204,11 @@ begin
 end;
 
 procedure TTestBeladen.AssertLoaded (const Cargo, Destination: string;
-DestinationSector: byte; StatusLine: integer);
+DestinationSector: Byte; StatusLine: Integer);
 var
-  I: integer;
-  FoundCargo: boolean;
-  FoundDestination: boolean;
+  I: Integer;
+  FoundCargo: Boolean;
+  FoundDestination: Boolean;
 begin
   FoundCargo := False;
   FoundDestination := False;
@@ -268,7 +268,7 @@ end;
 
 procedure TTestBeladen.TestBeladenFehlerBeiServerkommunikation;
 var
-  Ergebnis: byte;
+  Ergebnis: Byte;
 begin
   Sektor := 5;
   Schiff.Nr := 88;
