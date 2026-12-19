@@ -22,6 +22,8 @@ type
     FPreviousMessageBoxFunction: TMessageBoxFunction;
     procedure RunScenario (CurrentSector: Byte; const ShipType: string;
     IsStartSector: Boolean);
+    procedure PrepScenario (CurrentSector: Byte; const ShipType: string;
+    IsStartSector: Boolean);
     procedure AssertNotLoaded (const StartLocation: string;
     StartSector: Byte; StatusLine: Integer);
     procedure AssertLoaded (const Cargo, Destination: string;
@@ -114,33 +116,8 @@ end;
 
 procedure TTestBeladen.RunScenario (CurrentSector: Byte;
 const ShipType: string; IsStartSector: Boolean);
-var
-  StartSector: Byte;
 begin
-  Sektor := CurrentSector;
-  Schiff.Nr := 88;
-  Schiff.Captain := 'Testkapitaen';
-  Schiff.Typ := ShipType;
-  Schiff.Guthaben := 100;
-  Schiff.Legal := 1;
-  Schiff.LadLegal := 'nein';
-  Schiff.Illegal := 1;
-  Schiff.LadIlleg := 'nein';
-
-  StartSector := CurrentSector + 1;
-  if IsStartSector then
-    StartSector := CurrentSector;
-
-  A_Auftr[1].startsek := StartSector;
-  A_Auftr[1].startort := 'Legaler Start';
-  A_Auftr[1].zielsek := 3;
-  A_Auftr[1].zielort := 'Legales Ziel';
-  A_Auftr[1].ladung := 'Legale Fracht';
-  B_Auftr[1].startsek := StartSector;
-  B_Auftr[1].startort := 'Illegaler Start';
-  B_Auftr[1].zielsek := 7;
-  B_Auftr[1].zielort := 'Illegales Ziel';
-  B_Auftr[1].ladung := 'Illegale Fracht';
+  PrepScenario(CurrentSector, ShipType, IsStartSector);
 
   AssertEquals('Beladen-Rueckgabewert', 1, beladen(True));
   AssertTrue('Beladeanzeige ist sichtbar', ClientForm.P_BeEntl.Visible);
@@ -188,6 +165,37 @@ begin
     else
       AssertNotLoaded(B_Auftr[1].startort, B_Auftr[1].startsek, 4);
   end;
+end;
+
+procedure TTestBeladen.PrepScenario (CurrentSector: Byte;
+const ShipType: string; IsStartSector: Boolean);
+var
+  StartSector: Byte;
+begin
+  Sektor := CurrentSector;
+  Schiff.Nr := 88;
+  Schiff.Captain := 'Testkapitaen';
+  Schiff.Typ := ShipType;
+  Schiff.Guthaben := 100;
+  Schiff.Legal := 1;
+  Schiff.LadLegal := 'nein';
+  Schiff.Illegal := 1;
+  Schiff.LadIlleg := 'nein';
+
+  StartSector := CurrentSector + 1;
+  if IsStartSector then
+    StartSector := CurrentSector;
+
+  A_Auftr[1].startsek := StartSector;
+  A_Auftr[1].startort := 'Legaler Start';
+  A_Auftr[1].zielsek := 3;
+  A_Auftr[1].zielort := 'Legales Ziel';
+  A_Auftr[1].ladung := 'Legale Fracht';
+  B_Auftr[1].startsek := StartSector;
+  B_Auftr[1].startort := 'Illegaler Start';
+  B_Auftr[1].zielsek := 7;
+  B_Auftr[1].zielort := 'Illegales Ziel';
+  B_Auftr[1].ladung := 'Illegale Fracht';
 end;
 
 procedure TTestBeladen.AssertNotLoaded (const StartLocation: string;
