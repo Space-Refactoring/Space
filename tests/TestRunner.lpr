@@ -6,8 +6,8 @@ uses
   Interfaces,
   Forms,
   consoletestrunner,
-  TestHelloWorld,
-  TestPolizei;
+  TestPolizei,
+  DatleTest;
 
 var
   Application: TTestRunner;
