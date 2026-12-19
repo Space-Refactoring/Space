@@ -24,6 +24,8 @@ type
     IsStartSector: Boolean);
     procedure PrepScenario (CurrentSector: Byte; const ShipType: string;
     IsStartSector: Boolean);
+    procedure IsStartScenario (CurrentSector: Byte; const ShipType: string);
+    procedure NotStartScenario (CurrentSector: Byte; const ShipType: string);
     procedure AssertNotLoaded (const StartLocation: string;
     StartSector: Byte; StatusLine: Integer);
     procedure AssertLoaded (const Cargo, Destination: string;
@@ -123,48 +125,9 @@ begin
   AssertTrue('Beladeanzeige ist sichtbar', ClientForm.P_BeEntl.Visible);
 
   if IsStartSector then
-  begin
-    if CurrentSector <= 4 then
-    begin
-      AssertEquals('Legaler Auftrag ist geladen', 'ja', Schiff.LadLegal);
-      AssertEquals('Illegaler Auftrag bleibt unveraendert', 'nein',
-      Schiff.LadIlleg);
-      if ShipType = '1' then
-        AssertLoaded(A_Auftr[1].ladung, A_Auftr[1].zielort,
-        A_Auftr[1].zielsek, 1)
-      else
-        AssertLoaded(B_Auftr[1].ladung, B_Auftr[1].zielort,
-        B_Auftr[1].zielsek, 1);
-    end
-    else begin
-      AssertEquals('Illegaler Auftrag ist geladen', 'ja', Schiff.LadIlleg);
-      AssertEquals('Legaler Auftrag bleibt unveraendert', 'nein',
-      Schiff.LadLegal);
-      if ShipType = '1' then
-        AssertLoaded(A_Auftr[1].ladung, A_Auftr[1].zielort,
-        A_Auftr[1].zielsek, 4)
-      else
-        AssertLoaded(B_Auftr[1].ladung, B_Auftr[1].zielort,
-        B_Auftr[1].zielsek, 4);
-    end;
-  end
-  else if CurrentSector <= 4 then
-  begin
-    AssertEquals('Legaler Auftrag bleibt unveraendert', 'nein',
-    Schiff.LadLegal);
-    if ShipType = '1' then
-      AssertNotLoaded(A_Auftr[1].startort, A_Auftr[1].startsek, 1)
-    else
-      AssertNotLoaded(B_Auftr[1].startort, B_Auftr[1].startsek, 1);
-  end
-  else begin
-    AssertEquals('Illegaler Auftrag bleibt unveraendert', 'nein',
-    Schiff.LadIlleg);
-    if ShipType = '1' then
-      AssertNotLoaded(A_Auftr[1].startort, A_Auftr[1].startsek, 4)
-    else
-      AssertNotLoaded(B_Auftr[1].startort, B_Auftr[1].startsek, 4);
-  end;
+    IsStartScenario(CurrentSector, ShipType)
+  else
+    NotStartScenario(CurrentSector, ShipType);
 end;
 
 procedure TTestBeladen.PrepScenario (CurrentSector: Byte;
@@ -196,6 +159,56 @@ begin
   B_Auftr[1].zielsek := 7;
   B_Auftr[1].zielort := 'Illegales Ziel';
   B_Auftr[1].ladung := 'Illegale Fracht';
+end;
+
+procedure TTestBeladen.IsStartScenario (CurrentSector: Byte;
+const ShipType: string);
+begin
+  if CurrentSector <= 4 then
+  begin
+    AssertEquals('Legaler Auftrag ist geladen', 'ja', Schiff.LadLegal);
+    AssertEquals('Illegaler Auftrag bleibt unveraendert', 'nein',
+    Schiff.LadIlleg);
+    if ShipType = '1' then
+      AssertLoaded(A_Auftr[1].ladung, A_Auftr[1].zielort,
+      A_Auftr[1].zielsek, 1)
+    else
+      AssertLoaded(B_Auftr[1].ladung, B_Auftr[1].zielort,
+      B_Auftr[1].zielsek, 1);
+  end
+  else begin
+    AssertEquals('Illegaler Auftrag ist geladen', 'ja', Schiff.LadIlleg);
+    AssertEquals('Legaler Auftrag bleibt unveraendert', 'nein',
+    Schiff.LadLegal);
+    if ShipType = '1' then
+      AssertLoaded(A_Auftr[1].ladung, A_Auftr[1].zielort,
+      A_Auftr[1].zielsek, 4)
+    else
+      AssertLoaded(B_Auftr[1].ladung, B_Auftr[1].zielort,
+      B_Auftr[1].zielsek, 4);
+  end;
+end;
+
+procedure TTestBeladen.NotStartScenario (CurrentSector: Byte;
+const ShipType: string);
+begin
+  if CurrentSector <= 4 then
+  begin
+    AssertEquals('Legaler Auftrag bleibt unveraendert', 'nein',
+    Schiff.LadLegal);
+    if ShipType = '1' then
+      AssertNotLoaded(A_Auftr[1].startort, A_Auftr[1].startsek, 1)
+    else
+      AssertNotLoaded(B_Auftr[1].startort, B_Auftr[1].startsek, 1);
+  end
+  else begin
+    AssertEquals('Illegaler Auftrag bleibt unveraendert', 'nein',
+    Schiff.LadIlleg);
+    if ShipType = '1' then
+      AssertNotLoaded(A_Auftr[1].startort, A_Auftr[1].startsek, 4)
+    else
+      AssertNotLoaded(B_Auftr[1].startort, B_Auftr[1].startsek, 4);
+  end;
 end;
 
 procedure TTestBeladen.AssertNotLoaded (const StartLocation: string;
