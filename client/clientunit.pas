@@ -84,15 +84,10 @@ var
   einn: string[30];                   { name der eingabedatei }
   einf: text;                         { filediskriptor        }
   ausn: string[30];                   { name der eingabedatei }
-  ausf: text;                         { filediskriptor        }
 
   ProgrammPath: string;                                                         //  Pfad des Programm's
-  ServerPath: string;                                                           //  Pfad des Serververzeichnisses
-  BServerPath: string;                                                          //  Pfad des Serververzeichnisses
-  BServerDa: boolean;                   //  2. Server da
   DiskPath: string;                                                             //  Pfad der Disk
 
-  Sektor: byte;                         { Sektor des Rechners }
   IniSektor: byte;                         { Sektor aus der Ini-Datei }
 
   bef: char;
@@ -111,23 +106,17 @@ var
   Ereign_vb: integer;                    { Ereignisliste voll bis ... }
   Ereig_Akt: integer;                    { aktives Ereignis }
   A_Code: array[1..500] of str10;     { Code f�r Schiff A }
-  A_Code_vb: integer;                    { Codeliste voll bis ... }
   B_Code: array[1..500] of str10;     { Code f�r Schiff B }
-  B_Code_vb: integer;                    { Codeliste voll bis ... }
 
   W_Auftr: array[1..4] of wauftr;      { Auftr�ge zur Auswahl}
   W_Aktiv: byte;                       { gew�hlter Auftrag }
   W_Max: byte;                       { maximale Auftragsanzahl }
 
   Schiff: Dock;                       { Schiff das angelegt hat }
-  ACodeUse: array[1..500] of boolean;
-  BCodeUse: array[1..500] of boolean;
   rfid: string;                     { Nr vom RFID }
 
 function StrToIntDW (egstr: string): integer;
 procedure UseLesen;
-procedure AUseSchreiben;
-procedure BUseSchreiben;
 procedure AuftrSuchen;
 function AuftrAnz (init: boolean): byte;
 function datsc: byte;
@@ -147,6 +136,9 @@ procedure SetSektor (egSektor: integer);
 procedure Tastenaw (Key: Word);
 function OLActiveCaption: string;
 implementation
+
+uses
+  datenspeicherung;
 
 {$R *.lfm}
 
@@ -228,106 +220,6 @@ begin
       close(einf);                            {  Datei schlie�en }
     end;                                      {E if: Datei vorhanden }
   end;                                                                          //E if: Illegaler Sektro
-end;
-//******************************************************************************
-procedure AUseSchreiben;                                                         //  Use-Flags schreiben
-var
-  nr: word;
-begin
-  if (sektor >= 5) and (sektor <= 7) then
-  begin                                 //? Illegaler Sektor
-    case sektor of                                                              //> Sektor
-    5: assign(ausf, ServerPath + '\5_CA_use.txt');//  Dateiname festlegen
-
-    6: assign(ausf, ServerPath + '\6_CA_use.txt');//  Dateiname festlegen
-
-    7: assign(ausf, ServerPath + '\7_CA_use.txt');//  Dateiname festlegen
-
-    end;                                                                        //E case Sektor
-    {$I-}
-    rewrite(ausf);                            {  Auftragsdatei schreiben }
-    {$I+}
-    if IOResult = 0 then
-    begin                {? Datei vorhanden }
-      for nr := 1 to A_Code_vb do
-        if ACodeUse[nr] then writeln(ausf, 'true')//? Code benutzt
-        else writeln(ausf, 'false')//S ... F�r alle Codes
-      ;
-      close(ausf);                            {  Datei schlie�en }
-    end;                                      {E if: Datei vorhanden }
-  end;                                                                          //E if: Illegaler Sektro
-  if BServerDa then
-  begin                                                       //? Server B
-    case sektor of                                                              //> Sektor
-    5: assign(ausf, BServerPath + '\5_CA_use.txt');//  Dateiname festlegen
-
-    6: assign(ausf, BServerPath + '\6_CA_use.txt');//  Dateiname festlegen
-
-    7: assign(ausf, BServerPath + '\7_CA_use.txt');//  Dateiname festlegen
-
-    end;                                                                        //E case Sektor
-    {$I-}
-    rewrite(ausf);                            {  Auftragsdatei schreiben }
-    {$I+}
-    if IOResult = 0 then
-    begin                {? Datei vorhanden }
-      for nr := 1 to A_Code_vb do
-        if ACodeUse[nr] then writeln(ausf, 'true')//? Code benutzt
-        else writeln(ausf, 'false')//S ... F�r alle Codes
-      ;
-      close(ausf);                            {  Datei schlie�en }
-    end;                                      {E if: Datei vorhanden }
-  end;
-end;
-//******************************************************************************
-procedure BUseSchreiben;                                                         //  Use-Flags schreiben
-var
-  nr: word;
-begin
-  if (sektor >= 5) and (sektor <= 7) then
-  begin                                 //? Illegaler Sektor
-    case sektor of                                                              //> Sektor
-    5: assign(ausf, ServerPath + '\5_CB_use.txt');//  Dateiname festlegen
-
-    6: assign(ausf, ServerPath + '\6_CB_use.txt');//  Dateiname festlegen
-
-    7: assign(ausf, ServerPath + '\7_CB_use.txt');//  Dateiname festlegen
-
-    end;                                                                        //E case Sektor
-    {$I-}
-    rewrite(ausf);                            {  Auftragsdatei schreiben }
-    {$I+}
-    if IOResult = 0 then
-    begin                {? Datei vorhanden }
-      for nr := 1 to B_Code_vb do
-        if BCodeUse[nr] then writeln(ausf, 'true')//? Code benutzt
-        else writeln(ausf, 'false')//S ... F�r alle Codes
-      ;
-      close(ausf);                            {  Datei schlie�en }
-    end;                                      {E if: Datei vorhanden }
-    if BServerDa then
-    begin                                                       //? Server B
-      case sektor of                                                              //> Sektor
-      5: assign(ausf, BServerPath + '\5_CB_use.txt');//  Dateiname festlegen
-
-      6: assign(ausf, BServerPath + '\6_CB_use.txt');//  Dateiname festlegen
-
-      7: assign(ausf, BServerPath + '\7_CB_use.txt');//  Dateiname festlegen
-
-      end;                                                                        //E case Sektor
-      {$I-}
-      rewrite(ausf);                            {  Auftragsdatei schreiben }
-      {$I+}
-      if IOResult = 0 then
-      begin                {? Datei vorhanden }
-        for nr := 1 to B_Code_vb do
-          if BCodeUse[nr] then writeln(ausf, 'true')//? Code benutzt
-          else writeln(ausf, 'false')//S ... F�r alle Codes
-        ;
-        close(ausf);                            {  Datei schlie�en }
-      end;                                      {E if: Datei vorhanden }
-    end;                                                                          //E if: Illegaler Sektro
-  end;
 end;
 //******************************************************************************
 procedure AuftrSuchen;

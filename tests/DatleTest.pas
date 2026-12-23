@@ -5,7 +5,7 @@ unit DatleTest;
 interface
 
 uses
-  SysUtils, fpcunit, testregistry, clientunit;
+  SysUtils, fpcunit, testregistry, clientunit, datenspeicherung;
 
 type
   TDatleTest = class(TTestCase)
