@@ -1,4 +1,4 @@
-﻿program TestRunner;
+program TestRunner;
 
 {$mode objfpc}{$H+}
 
@@ -7,7 +7,8 @@ uses
   Forms,
   consoletestrunner,
   TestPolizei,
-  DatleTest;
+  DatleTest,
+  ClientEntladenTest;
 
 var
   Application: TTestRunner;
