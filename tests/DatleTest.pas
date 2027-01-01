@@ -5,7 +5,7 @@ unit DatleTest;
 interface
 
 uses
-  SysUtils, fpcunit, testregistry, clientunit, datenspeicherung;
+  SysUtils, fpcunit, testregistry, clientunit;
 
 type
   TDatleTest = class(TTestCase)
@@ -40,6 +40,9 @@ type
   end;
 
 implementation
+
+uses
+  Datenspeicherung;
 
 procedure TDatleTest.SetUp;
 var
