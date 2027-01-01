@@ -1,4 +1,4 @@
-FROM debian:bookworm-slim AS base
+FROM debian:trixie-slim AS base
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
@@ -71,3 +71,21 @@ ENV WINEPREFIX=/opt/wine \
 USER appuser:appgroup
 
 RUN wineboot --init && wineserver --wait
+
+
+FROM compiler AS coverage
+
+USER root
+
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+        libgtk2.0-dev \
+        xvfb \
+        xauth \
+        kcov && \
+    LAZDIR="$(readlink -f /usr/lib/lazarus/default)" && \
+    lazbuild --ws=gtk2 "${LAZDIR}/lcl/interfaces/lcl.lpk" && \
+    rm -rf /tmp/.lazarus /tmp/.config /tmp/.fppkg && \
+    rm -rf /var/lib/apt/lists/*
+
+USER appuser:appgroup

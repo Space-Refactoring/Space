@@ -6,6 +6,10 @@ uses
   Interfaces,
   Forms,
   consoletestrunner,
+  clientunit,
+  polizeiunit,
+  upgradeunit,
+  auswertungunit,
   TestPolizei,
   DatleTest,
   TestPolizeiDatle;

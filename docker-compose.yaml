@@ -35,6 +35,24 @@ services:
         lazbuild --build-mode=Docker --os=win32 --cpu=i386 --ws=win32 tests/TestRunner.lpr
         wine /tmp/build/TestRunner.exe --all --format=plain
 
+  coverage:
+    build:
+      context: Docker
+      target: coverage
+    image: space-coverage
+    platform: linux/amd64
+    user: "${APP_UID:-1000}:${APP_GID:-1000}"
+    security_opt:
+      - seccomp=unconfined
+    volumes:
+      - ${LOCAL_WORKSPACE_FOLDER:-.}:/app
+    entrypoint: ["sh", "-ec"]
+    command:
+      - |
+        lazbuild --build-mode=Coverage tests/TestRunner.lpr
+        trap 'sed "s#/app/##" /tmp/kcov/TestRunner/sonarqube.xml > coverage.xml' EXIT
+        xvfb-run -a kcov --include-path=/app --exclude-path=/app/tests /tmp/kcov /tmp/coverage/TestRunner --all --format=plain
+
   runner:
     build: *wine-build
     image: space-wine

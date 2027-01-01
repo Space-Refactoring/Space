@@ -62,7 +62,30 @@ jobs:
           EOF
           cp .sonar_stub/source/rtl/sys/SysInit.pas .sonar_stub/source/rtl/sys/sysinit.pas
 
+      - name: Use runner UID/GID
+        run: |
+          echo "APP_UID=$(id -u)" >> "$GITHUB_ENV"
+          echo "APP_GID=$(id -g)" >> "$GITHUB_ENV"
+
+      - name: Set up Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build coverage image
+        uses: docker/bake-action@v6
+        with:
+          source: .
+          files: docker-compose.yaml
+          targets: coverage
+          load: true
+          set: |
+            *.cache-from=type=gha,scope=coverage
+            *.cache-to=type=gha,scope=coverage,mode=max,ignore-error=true
+
+      - name: Run tests with coverage
+        run: docker compose run --rm coverage
+
       - name: Scan
+        if: ${{ !cancelled() }}
         uses: SonarSource/sonarqube-scan-action@v8
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
@@ -71,8 +94,10 @@ jobs:
           args: >
             -Dsonar.projectKey=${{ secrets.SONAR_PROJECT_KEY }}
             -Dsonar.delphi.installationPath=.sonar_stub
+            -Dsonar.coverageReportPaths=coverage.xml
 
       - name: Check quality gate
+        if: ${{ !cancelled() }}
         uses: SonarSource/sonarqube-quality-gate-action@v1
         timeout-minutes: 5
         env:

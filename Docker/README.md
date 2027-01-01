@@ -26,7 +26,7 @@ lazbuild --build-all --os=win32 --cpu=i386 --ws=win32 space.lpi
 
 ## Option B - Docker Container
 
-Wer keine Lust hat, das ganze Pascal-Zeug lokal zu installieren, kann einfach Docker Compose nutzen. Wir haben das Setup in drei Services aufgeteilt: einen zum Kompilieren, einen zum direkten Ausführen und einen zum Testen.
+Wer keine Lust hat, das ganze Pascal-Zeug lokal zu installieren, kann einfach Docker Compose nutzen. Wir haben das Setup in vier Services aufgeteilt: einen zum Kompilieren, einen zum direkten Ausführen, einen zum Testen und einen zum Messen der Testabdeckung.
 
 Die Images enthalten nur die Werkzeuge (alles in `Docker/Dockerfile`), der Code wird beim Start eingebunden. Nach einer Codeänderung muss also nichts neu gebaut werden, sondern nur der Befehl erneut ausgeführt werden.
 
@@ -92,6 +92,24 @@ Die automatischen Tests können wie folgt ausgeführt werden:
 ```
 
 Die Tests werden für `Win32`/`i386` kompiliert und im Container unter Wine ausgeführt. Kompiliert wird nach `/tmp` im Container.
+
+### Test-Coverage
+
+Die Testabdeckung misst der `coverage`-Service:
+
+```shell
+    docker compose run --rm coverage
+```
+
+Das Ergebnis landet in `coverage.xml` (Coverage-Format von SonarQube) und wird im `Analyze`-Workflow an SonarQube übergeben.
+
+Gemessen wird mit [kcov](https://github.com/SimonKagstrom/kcov). Das kann nur Linux-Programme messen, deshalb werden die Tests hier für Linux (GTK2) gebaut. Die normalen Tests laufen weiter als `Win32`-Programm unter Wine.
+
+Ein paar Dinge, die man wissen sollte:
+
+- Neue Units müssen in `tests/TestRunner.lpr` unter `uses` eingetragen werden. Dann zählen sie auch ohne Tests mit, nämlich als nicht abgedeckt.
+- Code, der nur unter Windows kompiliert, gehört in `{$IFDEF MSWINDOWS}`. Er wird nicht gemessen.
+- Es wird nur Zeilenabdeckung gemessen, keine Verzweigungen.
 
 ### Dateirechte (Linux)
 
