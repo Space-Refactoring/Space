@@ -41,6 +41,9 @@ type
 
 implementation
 
+uses
+  Datenspeicherung;
+
 procedure TDatleTest.SetUp;
 var
   Guid: TGUID;
