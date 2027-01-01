@@ -7,6 +7,7 @@ uses
   Forms,
   consoletestrunner,
   TestPolizei,
+  TestIniLesen,
   DatleTest,
   TestPolizeiDatle;
 
