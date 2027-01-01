@@ -5,7 +5,12 @@
 interface
 
 uses
-  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
+  {$IFDEF MSWINDOWS}
+  Windows,
+  {$ELSE}
+  LCLType,
+  {$ENDIF}
+  Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
   Dialogs, ExtCtrls, StdCtrls;
 
 type
@@ -145,7 +150,9 @@ procedure AuftrSchr;
 procedure PrgPathLesen;
 procedure SetSektor (egSektor: integer);
 procedure Tastenaw (Key: Word);
+{$IFDEF MSWINDOWS}
 function OLActiveCaption: string;
+{$ENDIF}
 implementation
 
 {$R *.lfm}
@@ -1860,6 +1867,7 @@ begin
   end;                                                                          //E case: Taste
 end;                                                                            //E procedure
 //******************************************************************************
+{$IFDEF MSWINDOWS}
 function OLActiveCaption: string;
 var
   Handle: THandle;
@@ -1872,19 +1880,24 @@ begin
   GetWindowText(Handle, PChar(Title), Len);
   OLActiveCaption := TrimRight(Title);
 end;
+{$ENDIF}
 //******************************************************************************
 procedure TClientForm.FormCreate (Sender: TObject);
+{$IFDEF MSWINDOWS}
 var
   h: THandle;
+{$ENDIF}
 begin
   Randomize;
   keypreview := true;
+  {$IFDEF MSWINDOWS}
   h := GetSystemMenu(Handle, False);
   if h <> 0 then
   begin
     DeleteMenu(h, SC_CLOSE, MF_BYCOMMAND);
     DrawMenuBar(Handle);
   end;
+  {$ENDIF}
   //Fehler:=$0000;                                                                //  Kein Fehler
   PrgPathLesen;                                                                 //  Startpfad lesen
   IniLesen;                                                                     //  Ini-File lesen

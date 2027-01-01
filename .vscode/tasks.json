@@ -34,6 +34,19 @@
       "problemMatcher": []
     },
     {
+      "label": "Space: Test-Coverage",
+      "type": "shell",
+      "command": "docker",
+      "args": [
+        "compose",
+        "run",
+        "--rm",
+        "coverage"
+      ],
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
       "label": "Space: App starten",
       "type": "shell",
       "command": "docker",

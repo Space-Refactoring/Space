@@ -42,6 +42,7 @@ __recovery/
 bin/
 build/
 out/
+coverage.xml
 *.exe
 *.dll
 *.so
@@ -62,4 +63,3 @@ out/
 # ============================
 .env
 .env.local
-
